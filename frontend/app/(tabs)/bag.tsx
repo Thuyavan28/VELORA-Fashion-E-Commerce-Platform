@@ -44,7 +44,7 @@ function BagRow({ item }: { item: BagItem }) {
       quantity?: number;
       variantId?: string;
     }) => {
-      if (action === 'remove') await api.delete(`/bag/items/${item._id}`, mutationHeaders());
+      if (action === 'remove') await api.delete(`/bag/items/${item._id}`, { ...mutationHeaders(), data: { version: item.version } });
       else if (action === 'quantity' || action === 'variant')
         await api.patch(
           `/bag/items/${item._id}`,

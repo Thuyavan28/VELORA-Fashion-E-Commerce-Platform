@@ -18,6 +18,8 @@ export function useSync() {
     let alive = true;
     const socket = io(SOCKET_URL, {
       withCredentials: true,
+      // Vercel can route successive polling requests to different instances.
+      transports: ['websocket'],
       autoConnect: false,
       auth: async (callback) => callback({ token: (await getCredentials())?.accessToken }),
     });
@@ -31,10 +33,11 @@ export function useSync() {
         });
     };
     const events: Record<string, string[]> = {
+      'catalogue:changed': ['products', 'product', 'categories', 'activity', 'recommendations', 'bag', 'wishlist'],
       'activity:updated': ['activity'],
       'bag:updated': ['bag'],
       'wishlist:updated': ['wishlist'],
-      'order:updated': ['orders', 'order', 'bag', 'notifications'],
+      'order:updated': ['orders', 'order', 'bag', 'notifications', 'activity'],
       'notification:read': ['notifications'],
       'notification:deleted': ['notifications'],
       'recommendations:invalidated': ['recommendations'],
