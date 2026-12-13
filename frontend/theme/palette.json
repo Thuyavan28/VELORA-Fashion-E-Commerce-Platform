@@ -1,0 +1,26 @@
+{
+  "canvas": "#FFFFFF",
+  "ink": "#000000",
+  "primary": "#329DD2",
+  "accent": "#FF4C2B",
+  "light": {
+    "surface": "#F8FAFC",
+    "text": "#111827",
+    "secondary": "#64748B",
+    "border": "#E2E8F0",
+    "input": "#F1F5F9",
+    "success": "#16A34A",
+    "warning": "#D97706",
+    "error": "#DC2626"
+  },
+  "dark": {
+    "surface": "#121212",
+    "text": "#F9FAFB",
+    "secondary": "#A1A1AA",
+    "border": "#27272A",
+    "input": "#18181B",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "error": "#F87171"
+  }
+}

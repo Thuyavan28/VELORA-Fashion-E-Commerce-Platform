@@ -1,0 +1,5113 @@
+[
+  {
+    "slug": "women-1",
+    "name": "Moto jacket",
+    "brand": "Velora Studio",
+    "description": "A cropped biker cut with wide lapels, styled over a simple white tee.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/model-wearing-leather-jacket-and-tan-pants.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/close-up-leather-jacket-over-shoulders.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/model-with-leather-jacket-over-shoulders.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 399000,
+    "originalPrice": 439900,
+    "variants": [
+      {
+        "sku": "VL-1-XS",
+        "size": "XS",
+        "color": "Black",
+        "stock": 4
+      },
+      {
+        "sku": "VL-1-S",
+        "size": "S",
+        "color": "Black",
+        "stock": 11
+      },
+      {
+        "sku": "VL-1-M",
+        "size": "M",
+        "color": "Black",
+        "stock": 18
+      },
+      {
+        "sku": "VL-1-L",
+        "size": "L",
+        "color": "Black",
+        "stock": 25
+      },
+      {
+        "sku": "VL-1-XL",
+        "size": "XL",
+        "color": "Black",
+        "stock": 3
+      }
+    ],
+    "popularity": 0,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-1",
+    "name": "Contrast lapel blazer",
+    "brand": "North & Form",
+    "description": "A contrasting satin lapel sets off a crisp white pocket square.",
+    "category": "men",
+    "images": [
+      "https://burst.shopifycdn.com/photos/mens-business-fashion.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/suit-and-tie.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 469900,
+    "originalPrice": 579900,
+    "variants": [
+      {
+        "sku": "VL-2-XS",
+        "size": "XS",
+        "color": "Marine",
+        "stock": 17
+      },
+      {
+        "sku": "VL-2-S",
+        "size": "S",
+        "color": "Marine",
+        "stock": 24
+      },
+      {
+        "sku": "VL-2-M",
+        "size": "M",
+        "color": "Marine",
+        "stock": 2
+      },
+      {
+        "sku": "VL-2-L",
+        "size": "L",
+        "color": "Marine",
+        "stock": 9
+      },
+      {
+        "sku": "VL-2-XL",
+        "size": "XL",
+        "color": "Marine",
+        "stock": 16
+      }
+    ],
+    "popularity": 17,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-1",
+    "name": "Sprig play dress",
+    "brand": "Little Kite",
+    "description": "A small floral print across a sleeveless flared dress.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/toddler-cherry-dress.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/girl-in-dress.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 89900,
+    "originalPrice": 119900,
+    "variants": [
+      {
+        "sku": "VL-3-XS",
+        "size": "2-3Y",
+        "color": "Navy",
+        "stock": 1
+      },
+      {
+        "sku": "VL-3-S",
+        "size": "4-5Y",
+        "color": "Navy",
+        "stock": 8
+      },
+      {
+        "sku": "VL-3-M",
+        "size": "6-7Y",
+        "color": "Navy",
+        "stock": 15
+      },
+      {
+        "sku": "VL-3-L",
+        "size": "8-9Y",
+        "color": "Navy",
+        "stock": 22
+      },
+      {
+        "sku": "VL-3-XL",
+        "size": "10-11Y",
+        "color": "Navy",
+        "stock": 0
+      }
+    ],
+    "popularity": 34,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-1",
+    "name": "Polished lace-ups",
+    "brand": "Stride Works",
+    "description": "Slim black dress shoes with a tapered toe and smooth finish.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/mens-leather-dress-shoes.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 329900,
+    "originalPrice": 364900,
+    "variants": [
+      {
+        "sku": "VL-4-6",
+        "size": "6",
+        "color": "Black",
+        "stock": 14
+      },
+      {
+        "sku": "VL-4-7",
+        "size": "7",
+        "color": "Black",
+        "stock": 21
+      },
+      {
+        "sku": "VL-4-8",
+        "size": "8",
+        "color": "Black",
+        "stock": 28
+      },
+      {
+        "sku": "VL-4-9",
+        "size": "9",
+        "color": "Black",
+        "stock": 6
+      },
+      {
+        "sku": "VL-4-10",
+        "size": "10",
+        "color": "Black",
+        "stock": 13
+      }
+    ],
+    "popularity": 51,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-1",
+    "name": "Chain mini bag",
+    "brand": "Atelier Nine",
+    "description": "A gold-tone clasp and fine chain lift this compact shoulder bag.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/bright-red-purse-with-gold.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/red-purse-with-gold-chain.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/red-handbag-with-gold-detail.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 149900,
+    "originalPrice": 184900,
+    "variants": [
+      {
+        "sku": "VL-5-One size",
+        "size": "One size",
+        "color": "Red",
+        "stock": 27
+      }
+    ],
+    "popularity": 68,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-1",
+    "name": "Contour leggings",
+    "brand": "Pace Lab",
+    "description": "Sweeping side stripes follow the leg through a high-rise fit.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/female-yoga-fashion-with-yoga-mat.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 149900,
+    "originalPrice": 204900,
+    "variants": [
+      {
+        "sku": "VL-6-XS",
+        "size": "XS",
+        "color": "Black",
+        "stock": 11
+      },
+      {
+        "sku": "VL-6-S",
+        "size": "S",
+        "color": "Black",
+        "stock": 18
+      },
+      {
+        "sku": "VL-6-M",
+        "size": "M",
+        "color": "Black",
+        "stock": 25
+      },
+      {
+        "sku": "VL-6-L",
+        "size": "L",
+        "color": "Black",
+        "stock": 3
+      },
+      {
+        "sku": "VL-6-XL",
+        "size": "XL",
+        "color": "Black",
+        "stock": 10
+      }
+    ],
+    "popularity": 85,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-1",
+    "name": "Breton crew tee",
+    "brand": "District Supply",
+    "description": "Fine black and white stripes finish at a neat crew neck.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/striped-fashion-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/striped-t-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 77900,
+    "originalPrice": 84900,
+    "variants": [
+      {
+        "sku": "VL-7-XS",
+        "size": "XS",
+        "color": "Striped",
+        "stock": 24
+      },
+      {
+        "sku": "VL-7-S",
+        "size": "S",
+        "color": "Striped",
+        "stock": 2
+      },
+      {
+        "sku": "VL-7-M",
+        "size": "M",
+        "color": "Striped",
+        "stock": 9
+      },
+      {
+        "sku": "VL-7-L",
+        "size": "L",
+        "color": "Striped",
+        "stock": 16
+      },
+      {
+        "sku": "VL-7-XL",
+        "size": "XL",
+        "color": "Striped",
+        "stock": 23
+      }
+    ],
+    "popularity": 2,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-1",
+    "name": "Mist border saree",
+    "brand": "Amara Weaves",
+    "description": "A pale blue drape with a softly contrasting border.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/27719401/pexels-photo-27719401.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 285000,
+    "originalPrice": 349900,
+    "variants": [
+      {
+        "sku": "VL-8-XS",
+        "size": "Blouse XS",
+        "color": "Cloud",
+        "stock": 8
+      },
+      {
+        "sku": "VL-8-S",
+        "size": "Blouse S",
+        "color": "Cloud",
+        "stock": 15
+      },
+      {
+        "sku": "VL-8-M",
+        "size": "Blouse M",
+        "color": "Cloud",
+        "stock": 22
+      },
+      {
+        "sku": "VL-8-L",
+        "size": "Blouse L",
+        "color": "Cloud",
+        "stock": 0
+      },
+      {
+        "sku": "VL-8-XL",
+        "size": "Blouse XL",
+        "color": "Cloud",
+        "stock": 7
+      }
+    ],
+    "popularity": 19,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-1",
+    "name": "Studio colour palette",
+    "brand": "Vela Beauty",
+    "description": "A selection of vivid round pans for experimenting with eye colour.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/bright-eye-makeup-brushes.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 119900,
+    "originalPrice": 164900,
+    "variants": [
+      {
+        "sku": "VL-9-One size",
+        "size": "One size",
+        "color": "Multi",
+        "stock": 21
+      }
+    ],
+    "popularity": 36,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-2",
+    "name": "Meadow midi dress",
+    "brand": "Velora Studio",
+    "description": "A gathered waist brings shape to this bright, floaty skirt.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/woman-in-red-in-yellow-field.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 229000,
+    "originalPrice": 249900,
+    "variants": [
+      {
+        "sku": "VL-10-XS",
+        "size": "XS",
+        "color": "Poppy",
+        "stock": 5
+      },
+      {
+        "sku": "VL-10-S",
+        "size": "S",
+        "color": "Poppy",
+        "stock": 12
+      },
+      {
+        "sku": "VL-10-M",
+        "size": "M",
+        "color": "Poppy",
+        "stock": 19
+      },
+      {
+        "sku": "VL-10-L",
+        "size": "L",
+        "color": "Poppy",
+        "stock": 26
+      },
+      {
+        "sku": "VL-10-XL",
+        "size": "XL",
+        "color": "Poppy",
+        "stock": 4
+      },
+      {
+        "sku": "VL-10-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 9
+      },
+      {
+        "sku": "VL-10-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 14
+      },
+      {
+        "sku": "VL-10-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 2
+      },
+      {
+        "sku": "VL-10-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 7
+      },
+      {
+        "sku": "VL-10-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 12
+      }
+    ],
+    "popularity": 53,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-2",
+    "name": "Camp collar shirt",
+    "brand": "North & Form",
+    "description": "An open collar and short sleeves give this button-up a boxy shape.",
+    "category": "men",
+    "images": [
+      "https://burst.shopifycdn.com/photos/man-dressed-in-monochrome-by-white-wall.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 145000,
+    "originalPrice": 179900,
+    "variants": [
+      {
+        "sku": "VL-11-XS",
+        "size": "XS",
+        "color": "Charcoal",
+        "stock": 18
+      },
+      {
+        "sku": "VL-11-S",
+        "size": "S",
+        "color": "Charcoal",
+        "stock": 25
+      },
+      {
+        "sku": "VL-11-M",
+        "size": "M",
+        "color": "Charcoal",
+        "stock": 3
+      },
+      {
+        "sku": "VL-11-L",
+        "size": "L",
+        "color": "Charcoal",
+        "stock": 10
+      },
+      {
+        "sku": "VL-11-XL",
+        "size": "XL",
+        "color": "Charcoal",
+        "stock": 17
+      },
+      {
+        "sku": "VL-11-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 10
+      },
+      {
+        "sku": "VL-11-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 15
+      },
+      {
+        "sku": "VL-11-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 3
+      },
+      {
+        "sku": "VL-11-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 8
+      },
+      {
+        "sku": "VL-11-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 13
+      }
+    ],
+    "popularity": 70,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-2",
+    "name": "Boardwalk stripe dress",
+    "brand": "Little Kite",
+    "description": "Wide nautical stripes and a full skirt for days by the sea.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/girl-by-brick-wall.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/girl-framed-by-heart.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 97900,
+    "originalPrice": 134900,
+    "variants": [
+      {
+        "sku": "VL-12-XS",
+        "size": "2-3Y",
+        "color": "Blue",
+        "stock": 2
+      },
+      {
+        "sku": "VL-12-S",
+        "size": "4-5Y",
+        "color": "Blue",
+        "stock": 9
+      },
+      {
+        "sku": "VL-12-M",
+        "size": "6-7Y",
+        "color": "Blue",
+        "stock": 16
+      },
+      {
+        "sku": "VL-12-L",
+        "size": "8-9Y",
+        "color": "Blue",
+        "stock": 23
+      },
+      {
+        "sku": "VL-12-XL",
+        "size": "10-11Y",
+        "color": "Blue",
+        "stock": 1
+      }
+    ],
+    "popularity": 87,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-2",
+    "name": "Market ankle boots",
+    "brand": "Stride Works",
+    "description": "Brown leather-look uppers finish just above the ankle.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/brown-boots-on-the-curb.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 289000,
+    "originalPrice": 319900,
+    "variants": [
+      {
+        "sku": "VL-13-6",
+        "size": "6",
+        "color": "Cognac",
+        "stock": 15
+      },
+      {
+        "sku": "VL-13-7",
+        "size": "7",
+        "color": "Cognac",
+        "stock": 22
+      },
+      {
+        "sku": "VL-13-8",
+        "size": "8",
+        "color": "Cognac",
+        "stock": 0
+      },
+      {
+        "sku": "VL-13-9",
+        "size": "9",
+        "color": "Cognac",
+        "stock": 7
+      },
+      {
+        "sku": "VL-13-10",
+        "size": "10",
+        "color": "Cognac",
+        "stock": 14
+      }
+    ],
+    "popularity": 4,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-2",
+    "name": "Foldover backpack",
+    "brand": "Atelier Nine",
+    "description": "A structured flap and front pocket keep daily essentials close.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/black-gold-fashion-backpack.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/gold-zipper-on-black-fashion-backpack.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/black-fashion-backpack.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/woman-holding-black-fashion-bag.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 249900,
+    "originalPrice": 304900,
+    "variants": [
+      {
+        "sku": "VL-14-One size",
+        "size": "One size",
+        "color": "Black",
+        "stock": 28
+      }
+    ],
+    "popularity": 21,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-2",
+    "name": "Core training tee",
+    "brand": "Pace Lab",
+    "description": "A simple crew neck and short sleeves leave the shoulders free.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/fitness-workout.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 84900,
+    "originalPrice": 114900,
+    "variants": [
+      {
+        "sku": "VL-15-XS",
+        "size": "XS",
+        "color": "Graphite",
+        "stock": 12
+      },
+      {
+        "sku": "VL-15-S",
+        "size": "S",
+        "color": "Graphite",
+        "stock": 19
+      },
+      {
+        "sku": "VL-15-M",
+        "size": "M",
+        "color": "Graphite",
+        "stock": 26
+      },
+      {
+        "sku": "VL-15-L",
+        "size": "L",
+        "color": "Graphite",
+        "stock": 4
+      },
+      {
+        "sku": "VL-15-XL",
+        "size": "XL",
+        "color": "Graphite",
+        "stock": 11
+      },
+      {
+        "sku": "VL-15-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 14
+      },
+      {
+        "sku": "VL-15-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 2
+      },
+      {
+        "sku": "VL-15-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 7
+      },
+      {
+        "sku": "VL-15-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 12
+      },
+      {
+        "sku": "VL-15-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 0
+      }
+    ],
+    "popularity": 38,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-2",
+    "name": "Contrast trim tee",
+    "brand": "District Supply",
+    "description": "Coloured edging on the collar and sleeves gives a retro look.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/ladies-white-t-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/simple-t-shirt-back.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/white-t-shirt-with-colored-edges.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 69900,
+    "originalPrice": 74900,
+    "variants": [
+      {
+        "sku": "VL-16-XS",
+        "size": "XS",
+        "color": "White",
+        "stock": 25
+      },
+      {
+        "sku": "VL-16-S",
+        "size": "S",
+        "color": "White",
+        "stock": 3
+      },
+      {
+        "sku": "VL-16-M",
+        "size": "M",
+        "color": "White",
+        "stock": 10
+      },
+      {
+        "sku": "VL-16-L",
+        "size": "L",
+        "color": "White",
+        "stock": 17
+      },
+      {
+        "sku": "VL-16-XL",
+        "size": "XL",
+        "color": "White",
+        "stock": 24
+      },
+      {
+        "sku": "VL-16-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 15
+      },
+      {
+        "sku": "VL-16-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 3
+      },
+      {
+        "sku": "VL-16-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 8
+      },
+      {
+        "sku": "VL-16-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 13
+      },
+      {
+        "sku": "VL-16-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 1
+      }
+    ],
+    "popularity": 55,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-2",
+    "name": "Midnight drape saree",
+    "brand": "Amara Weaves",
+    "description": "A deep wine drape layered over a contrasting dark blouse.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/11629757/pexels-photo-11629757.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 369900,
+    "originalPrice": 454900,
+    "variants": [
+      {
+        "sku": "VL-17-XS",
+        "size": "Blouse XS",
+        "color": "Wine",
+        "stock": 9
+      },
+      {
+        "sku": "VL-17-S",
+        "size": "Blouse S",
+        "color": "Wine",
+        "stock": 16
+      },
+      {
+        "sku": "VL-17-M",
+        "size": "Blouse M",
+        "color": "Wine",
+        "stock": 23
+      },
+      {
+        "sku": "VL-17-L",
+        "size": "Blouse L",
+        "color": "Wine",
+        "stock": 1
+      },
+      {
+        "sku": "VL-17-XL",
+        "size": "Blouse XL",
+        "color": "Wine",
+        "stock": 8
+      }
+    ],
+    "popularity": 72,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-2",
+    "name": "Soft shadow palette",
+    "brand": "Vela Beauty",
+    "description": "Muted earthy shades and warm blush tones in a compact tray.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/makeup-shadows-and-blushes.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 149000,
+    "originalPrice": 204900,
+    "variants": [
+      {
+        "sku": "VL-18-One size",
+        "size": "One size",
+        "color": "Earth",
+        "stock": 22
+      }
+    ],
+    "popularity": 89,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-3",
+    "name": "Plunge evening gown",
+    "brand": "Velora Studio",
+    "description": "A deep neckline and slender straps frame a sweeping green skirt.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/green-summer-fashion-in-park.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 429900,
+    "originalPrice": 474900,
+    "variants": [
+      {
+        "sku": "VL-19-XS",
+        "size": "XS",
+        "color": "Emerald",
+        "stock": 6
+      },
+      {
+        "sku": "VL-19-S",
+        "size": "S",
+        "color": "Emerald",
+        "stock": 13
+      },
+      {
+        "sku": "VL-19-M",
+        "size": "M",
+        "color": "Emerald",
+        "stock": 20
+      },
+      {
+        "sku": "VL-19-L",
+        "size": "L",
+        "color": "Emerald",
+        "stock": 27
+      },
+      {
+        "sku": "VL-19-XL",
+        "size": "XL",
+        "color": "Emerald",
+        "stock": 5
+      }
+    ],
+    "popularity": 6,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-3",
+    "name": "City oxford shirt",
+    "brand": "North & Form",
+    "description": "Roll back the cuffs of this pale blue work shirt for a relaxed fit.",
+    "category": "men",
+    "images": [
+      "https://burst.shopifycdn.com/photos/mens-fashion-close-up-shirt-tucked-in-leaning.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 159900,
+    "originalPrice": 194900,
+    "variants": [
+      {
+        "sku": "VL-20-XS",
+        "size": "XS",
+        "color": "Sky",
+        "stock": 19
+      },
+      {
+        "sku": "VL-20-S",
+        "size": "S",
+        "color": "Sky",
+        "stock": 26
+      },
+      {
+        "sku": "VL-20-M",
+        "size": "M",
+        "color": "Sky",
+        "stock": 4
+      },
+      {
+        "sku": "VL-20-L",
+        "size": "L",
+        "color": "Sky",
+        "stock": 11
+      },
+      {
+        "sku": "VL-20-XL",
+        "size": "XL",
+        "color": "Sky",
+        "stock": 18
+      }
+    ],
+    "popularity": 23,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-3",
+    "name": "Whale print T-shirt",
+    "brand": "Little Kite",
+    "description": "A playful whale illustration on a dark crew neck tee.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/kids-whale-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 42900,
+    "originalPrice": 59900,
+    "variants": [
+      {
+        "sku": "VL-21-XS",
+        "size": "2-3Y",
+        "color": "Navy",
+        "stock": 3
+      },
+      {
+        "sku": "VL-21-S",
+        "size": "4-5Y",
+        "color": "Navy",
+        "stock": 10
+      },
+      {
+        "sku": "VL-21-M",
+        "size": "6-7Y",
+        "color": "Navy",
+        "stock": 17
+      },
+      {
+        "sku": "VL-21-L",
+        "size": "8-9Y",
+        "color": "Navy",
+        "stock": 24
+      },
+      {
+        "sku": "VL-21-XL",
+        "size": "10-11Y",
+        "color": "Navy",
+        "stock": 2
+      }
+    ],
+    "popularity": 40,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-3",
+    "name": "Strap pumps",
+    "brand": "Stride Works",
+    "description": "A slender strap crosses the instep above a high heel.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/tattoo-high-heels.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 214900,
+    "originalPrice": 234900,
+    "variants": [
+      {
+        "sku": "VL-22-6",
+        "size": "6",
+        "color": "Black",
+        "stock": 16
+      },
+      {
+        "sku": "VL-22-7",
+        "size": "7",
+        "color": "Black",
+        "stock": 23
+      },
+      {
+        "sku": "VL-22-8",
+        "size": "8",
+        "color": "Black",
+        "stock": 1
+      },
+      {
+        "sku": "VL-22-9",
+        "size": "9",
+        "color": "Black",
+        "stock": 8
+      },
+      {
+        "sku": "VL-22-10",
+        "size": "10",
+        "color": "Black",
+        "stock": 15
+      }
+    ],
+    "popularity": 57,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-3",
+    "name": "Fine strap watch",
+    "brand": "Atelier Nine",
+    "description": "A crisp white dial with slim markers on a warm brown strap.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/watch-with-leather-strap-near-leaves.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 279000,
+    "originalPrice": 344900,
+    "variants": [
+      {
+        "sku": "VL-23-One size",
+        "size": "One size",
+        "color": "Tan",
+        "stock": 0
+      }
+    ],
+    "popularity": 74,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-3",
+    "name": "Barbell tank",
+    "brand": "Pace Lab",
+    "description": "An open armhole cut for overhead lifts and gym sessions.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/arm-workout.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 79900,
+    "originalPrice": 109900,
+    "variants": [
+      {
+        "sku": "VL-24-XS",
+        "size": "XS",
+        "color": "White",
+        "stock": 13
+      },
+      {
+        "sku": "VL-24-S",
+        "size": "S",
+        "color": "White",
+        "stock": 20
+      },
+      {
+        "sku": "VL-24-M",
+        "size": "M",
+        "color": "White",
+        "stock": 27
+      },
+      {
+        "sku": "VL-24-L",
+        "size": "L",
+        "color": "White",
+        "stock": 5
+      },
+      {
+        "sku": "VL-24-XL",
+        "size": "XL",
+        "color": "White",
+        "stock": 12
+      }
+    ],
+    "popularity": 91,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-3",
+    "name": "Sandstone T-shirt",
+    "brand": "District Supply",
+    "description": "A plain warm neutral crew with a relaxed short sleeve.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/simple-beige-mens-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 64500,
+    "originalPrice": 69900,
+    "variants": [
+      {
+        "sku": "VL-25-XS",
+        "size": "XS",
+        "color": "Cream",
+        "stock": 26
+      },
+      {
+        "sku": "VL-25-S",
+        "size": "S",
+        "color": "Cream",
+        "stock": 4
+      },
+      {
+        "sku": "VL-25-M",
+        "size": "M",
+        "color": "Cream",
+        "stock": 11
+      },
+      {
+        "sku": "VL-25-L",
+        "size": "L",
+        "color": "Cream",
+        "stock": 18
+      },
+      {
+        "sku": "VL-25-XL",
+        "size": "XL",
+        "color": "Cream",
+        "stock": 25
+      }
+    ],
+    "popularity": 8,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-3",
+    "name": "Marigold saree",
+    "brand": "Amara Weaves",
+    "description": "A golden orange weave pairs with a warm red blouse.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/28943474/pexels-photo-28943474.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 314900,
+    "originalPrice": 384900,
+    "variants": [
+      {
+        "sku": "VL-26-XS",
+        "size": "Blouse XS",
+        "color": "Saffron",
+        "stock": 10
+      },
+      {
+        "sku": "VL-26-S",
+        "size": "Blouse S",
+        "color": "Saffron",
+        "stock": 17
+      },
+      {
+        "sku": "VL-26-M",
+        "size": "Blouse M",
+        "color": "Saffron",
+        "stock": 24
+      },
+      {
+        "sku": "VL-26-L",
+        "size": "Blouse L",
+        "color": "Saffron",
+        "stock": 2
+      },
+      {
+        "sku": "VL-26-XL",
+        "size": "Blouse XL",
+        "color": "Saffron",
+        "stock": 9
+      }
+    ],
+    "popularity": 25,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-3",
+    "name": "Fan brush duo",
+    "brand": "Vela Beauty",
+    "description": "Two contrasting brush shapes for sweeping powder and highlight.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/hand-holds-two-make-up-brushes-up.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 49000,
+    "originalPrice": 64900,
+    "variants": [
+      {
+        "sku": "VL-27-One size",
+        "size": "One size",
+        "color": "Mint",
+        "stock": 23
+      }
+    ],
+    "popularity": 42,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-4",
+    "name": "Satin slip dress",
+    "brand": "Velora Studio",
+    "description": "Soft metallic shine catches the light along the low back.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/woman-in-silk.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/woman-in-pink-silk.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 269900,
+    "originalPrice": 294900,
+    "variants": [
+      {
+        "sku": "VL-28-XS",
+        "size": "XS",
+        "color": "Copper",
+        "stock": 7
+      },
+      {
+        "sku": "VL-28-S",
+        "size": "S",
+        "color": "Copper",
+        "stock": 14
+      },
+      {
+        "sku": "VL-28-M",
+        "size": "M",
+        "color": "Copper",
+        "stock": 21
+      },
+      {
+        "sku": "VL-28-L",
+        "size": "L",
+        "color": "Copper",
+        "stock": 28
+      },
+      {
+        "sku": "VL-28-XL",
+        "size": "XL",
+        "color": "Copper",
+        "stock": 6
+      },
+      {
+        "sku": "VL-28-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 10
+      },
+      {
+        "sku": "VL-28-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 15
+      },
+      {
+        "sku": "VL-28-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 3
+      },
+      {
+        "sku": "VL-28-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 8
+      },
+      {
+        "sku": "VL-28-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 13
+      }
+    ],
+    "popularity": 59,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-4",
+    "name": "Cafe racer jacket",
+    "brand": "North & Form",
+    "description": "A lean collar and warm brown finish give this jacket a vintage feel.",
+    "category": "men",
+    "images": [
+      "https://burst.shopifycdn.com/photos/dark-haired-man-in-brown-leather-jacket.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 545000,
+    "originalPrice": 669900,
+    "variants": [
+      {
+        "sku": "VL-29-XS",
+        "size": "XS",
+        "color": "Chestnut",
+        "stock": 20
+      },
+      {
+        "sku": "VL-29-S",
+        "size": "S",
+        "color": "Chestnut",
+        "stock": 27
+      },
+      {
+        "sku": "VL-29-M",
+        "size": "M",
+        "color": "Chestnut",
+        "stock": 5
+      },
+      {
+        "sku": "VL-29-L",
+        "size": "L",
+        "color": "Chestnut",
+        "stock": 12
+      },
+      {
+        "sku": "VL-29-XL",
+        "size": "XL",
+        "color": "Chestnut",
+        "stock": 19
+      },
+      {
+        "sku": "VL-29-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 11
+      },
+      {
+        "sku": "VL-29-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 16
+      },
+      {
+        "sku": "VL-29-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 4
+      },
+      {
+        "sku": "VL-29-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 9
+      },
+      {
+        "sku": "VL-29-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 14
+      }
+    ],
+    "popularity": 76,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-4",
+    "name": "Mini print tee",
+    "brand": "Little Kite",
+    "description": "Scattered yellow motifs brighten up the blue marl background.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/kids-t-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 49500,
+    "originalPrice": 64900,
+    "variants": [
+      {
+        "sku": "VL-30-XS",
+        "size": "2-3Y",
+        "color": "Sky",
+        "stock": 4
+      },
+      {
+        "sku": "VL-30-S",
+        "size": "4-5Y",
+        "color": "Sky",
+        "stock": 11
+      },
+      {
+        "sku": "VL-30-M",
+        "size": "6-7Y",
+        "color": "Sky",
+        "stock": 18
+      },
+      {
+        "sku": "VL-30-L",
+        "size": "8-9Y",
+        "color": "Sky",
+        "stock": 25
+      },
+      {
+        "sku": "VL-30-XL",
+        "size": "10-11Y",
+        "color": "Sky",
+        "stock": 3
+      }
+    ],
+    "popularity": 93,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-4",
+    "name": "Court high-tops",
+    "brand": "Stride Works",
+    "description": "Colour-block ankle panels sit above a chunky white sole.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/new-shoes.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 279900,
+    "originalPrice": 309900,
+    "variants": [
+      {
+        "sku": "VL-31-6",
+        "size": "6",
+        "color": "Red",
+        "stock": 17
+      },
+      {
+        "sku": "VL-31-7",
+        "size": "7",
+        "color": "Red",
+        "stock": 24
+      },
+      {
+        "sku": "VL-31-8",
+        "size": "8",
+        "color": "Red",
+        "stock": 2
+      },
+      {
+        "sku": "VL-31-9",
+        "size": "9",
+        "color": "Red",
+        "stock": 9
+      },
+      {
+        "sku": "VL-31-10",
+        "size": "10",
+        "color": "Red",
+        "stock": 16
+      }
+    ],
+    "popularity": 10,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-4",
+    "name": "Classic round watch",
+    "brand": "Atelier Nine",
+    "description": "A light strap and vintage numeral dial in a slender case.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/modern-bamboo-wristwatch.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 329000,
+    "originalPrice": 404900,
+    "variants": [
+      {
+        "sku": "VL-32-One size",
+        "size": "One size",
+        "color": "Honey",
+        "stock": 1
+      }
+    ],
+    "popularity": 27,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-4",
+    "name": "Studio leggings",
+    "brand": "Pace Lab",
+    "description": "Full-length leggings with a broad waist for floor work.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/young-woman-in-yoga-pose.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 129000,
+    "originalPrice": 174900,
+    "variants": [
+      {
+        "sku": "VL-33-XS",
+        "size": "XS",
+        "color": "Black",
+        "stock": 14
+      },
+      {
+        "sku": "VL-33-S",
+        "size": "S",
+        "color": "Black",
+        "stock": 21
+      },
+      {
+        "sku": "VL-33-M",
+        "size": "M",
+        "color": "Black",
+        "stock": 28
+      },
+      {
+        "sku": "VL-33-L",
+        "size": "L",
+        "color": "Black",
+        "stock": 6
+      },
+      {
+        "sku": "VL-33-XL",
+        "size": "XL",
+        "color": "Black",
+        "stock": 13
+      },
+      {
+        "sku": "VL-33-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 15
+      },
+      {
+        "sku": "VL-33-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 3
+      },
+      {
+        "sku": "VL-33-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 8
+      },
+      {
+        "sku": "VL-33-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 13
+      },
+      {
+        "sku": "VL-33-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 1
+      }
+    ],
+    "popularity": 44,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-4",
+    "name": "Weekend polo",
+    "brand": "District Supply",
+    "description": "A soft folded collar gives this casual navy top a tidy finish.",
+    "category": "casual",
+    "images": [
+      "https://images.pexels.com/photos/15994973/pexels-photo-15994973.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 114900,
+    "originalPrice": 124900,
+    "variants": [
+      {
+        "sku": "VL-34-XS",
+        "size": "XS",
+        "color": "Navy",
+        "stock": 27
+      },
+      {
+        "sku": "VL-34-S",
+        "size": "S",
+        "color": "Navy",
+        "stock": 5
+      },
+      {
+        "sku": "VL-34-M",
+        "size": "M",
+        "color": "Navy",
+        "stock": 12
+      },
+      {
+        "sku": "VL-34-L",
+        "size": "L",
+        "color": "Navy",
+        "stock": 19
+      },
+      {
+        "sku": "VL-34-XL",
+        "size": "XL",
+        "color": "Navy",
+        "stock": 26
+      },
+      {
+        "sku": "VL-34-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 16
+      },
+      {
+        "sku": "VL-34-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 4
+      },
+      {
+        "sku": "VL-34-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 9
+      },
+      {
+        "sku": "VL-34-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 14
+      },
+      {
+        "sku": "VL-34-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 2
+      }
+    ],
+    "popularity": 61,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-4",
+    "name": "Celebration kurta",
+    "brand": "Amara Weaves",
+    "description": "A bright straight kurta with a slim collar and side openings.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/8489652/pexels-photo-8489652.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 179900,
+    "originalPrice": 219900,
+    "variants": [
+      {
+        "sku": "VL-35-XS",
+        "size": "XS",
+        "color": "Mustard",
+        "stock": 11
+      },
+      {
+        "sku": "VL-35-S",
+        "size": "S",
+        "color": "Mustard",
+        "stock": 18
+      },
+      {
+        "sku": "VL-35-M",
+        "size": "M",
+        "color": "Mustard",
+        "stock": 25
+      },
+      {
+        "sku": "VL-35-L",
+        "size": "L",
+        "color": "Mustard",
+        "stock": 3
+      },
+      {
+        "sku": "VL-35-XL",
+        "size": "XL",
+        "color": "Mustard",
+        "stock": 10
+      }
+    ],
+    "popularity": 78,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-4",
+    "name": "Rouge lipstick edit",
+    "brand": "Vela Beauty",
+    "description": "Classic red shades in twist-up black cases.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/lipstick.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 89900,
+    "originalPrice": 119900,
+    "variants": [
+      {
+        "sku": "VL-36-One size",
+        "size": "One size",
+        "color": "Scarlet",
+        "stock": 24
+      }
+    ],
+    "popularity": 95,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-5",
+    "name": "Stripe skirt co-ord",
+    "brand": "Velora Studio",
+    "description": "A plain camisole balances the bold lines of this two-piece set.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/fashion-portrait.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 184900,
+    "originalPrice": 204900,
+    "variants": [
+      {
+        "sku": "VL-37-XS",
+        "size": "XS",
+        "color": "Black",
+        "stock": 8
+      },
+      {
+        "sku": "VL-37-S",
+        "size": "S",
+        "color": "Black",
+        "stock": 15
+      },
+      {
+        "sku": "VL-37-M",
+        "size": "M",
+        "color": "Black",
+        "stock": 22
+      },
+      {
+        "sku": "VL-37-L",
+        "size": "L",
+        "color": "Black",
+        "stock": 0
+      },
+      {
+        "sku": "VL-37-XL",
+        "size": "XL",
+        "color": "Black",
+        "stock": 7
+      }
+    ],
+    "popularity": 12,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-5",
+    "name": "Fitted mock neck",
+    "brand": "North & Form",
+    "description": "The short stand collar layers neatly under a jacket.",
+    "category": "men",
+    "images": [
+      "https://burst.shopifycdn.com/photos/black-and-white-portrait-mens-fashion.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 119000,
+    "originalPrice": 144900,
+    "variants": [
+      {
+        "sku": "VL-38-XS",
+        "size": "XS",
+        "color": "Black",
+        "stock": 21
+      },
+      {
+        "sku": "VL-38-S",
+        "size": "S",
+        "color": "Black",
+        "stock": 28
+      },
+      {
+        "sku": "VL-38-M",
+        "size": "M",
+        "color": "Black",
+        "stock": 6
+      },
+      {
+        "sku": "VL-38-L",
+        "size": "L",
+        "color": "Black",
+        "stock": 13
+      },
+      {
+        "sku": "VL-38-XL",
+        "size": "XL",
+        "color": "Black",
+        "stock": 20
+      }
+    ],
+    "popularity": 29,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-5",
+    "name": "Ruffle collar dress",
+    "brand": "Little Kite",
+    "description": "A soft frill around the neckline tops a gathered skirt.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/young-child-in-a-green-and-white-dress-looks-down.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 109900,
+    "originalPrice": 149900,
+    "variants": [
+      {
+        "sku": "VL-39-XS",
+        "size": "6-9M",
+        "color": "Lime",
+        "stock": 5
+      },
+      {
+        "sku": "VL-39-S",
+        "size": "9-12M",
+        "color": "Lime",
+        "stock": 12
+      },
+      {
+        "sku": "VL-39-M",
+        "size": "12-18M",
+        "color": "Lime",
+        "stock": 19
+      },
+      {
+        "sku": "VL-39-L",
+        "size": "18-24M",
+        "color": "Lime",
+        "stock": 26
+      },
+      {
+        "sku": "VL-39-XL",
+        "size": "2-3Y",
+        "color": "Lime",
+        "stock": 4
+      }
+    ],
+    "popularity": 46,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-5",
+    "name": "Low court sneakers",
+    "brand": "Stride Works",
+    "description": "A black upper with a clean white sidewall and tonal laces.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/black-sneakers-with-white-sole.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 179900,
+    "originalPrice": 199900,
+    "variants": [
+      {
+        "sku": "VL-40-6",
+        "size": "6",
+        "color": "Black",
+        "stock": 18
+      },
+      {
+        "sku": "VL-40-7",
+        "size": "7",
+        "color": "Black",
+        "stock": 25
+      },
+      {
+        "sku": "VL-40-8",
+        "size": "8",
+        "color": "Black",
+        "stock": 3
+      },
+      {
+        "sku": "VL-40-9",
+        "size": "9",
+        "color": "Black",
+        "stock": 10
+      },
+      {
+        "sku": "VL-40-10",
+        "size": "10",
+        "color": "Black",
+        "stock": 17
+      }
+    ],
+    "popularity": 63,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-5",
+    "name": "Lock crossbody",
+    "brand": "Atelier Nine",
+    "description": "A dark burgundy flap bag with a centred metal lock.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/brown-purse-with-black-detail.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/brown-purse-worn-over-the-shoulder.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 159000,
+    "originalPrice": 194900,
+    "variants": [
+      {
+        "sku": "VL-41-One size",
+        "size": "One size",
+        "color": "Merlot",
+        "stock": 2
+      }
+    ],
+    "popularity": 80,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-5",
+    "name": "Sprint tights",
+    "brand": "Pace Lab",
+    "description": "Deep red fitted training tights with a smooth waistband.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/woman-jumping-workout.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/squatting-exercise.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 159900,
+    "originalPrice": 214900,
+    "variants": [
+      {
+        "sku": "VL-42-XS",
+        "size": "XS",
+        "color": "Claret",
+        "stock": 15
+      },
+      {
+        "sku": "VL-42-S",
+        "size": "S",
+        "color": "Claret",
+        "stock": 22
+      },
+      {
+        "sku": "VL-42-M",
+        "size": "M",
+        "color": "Claret",
+        "stock": 0
+      },
+      {
+        "sku": "VL-42-L",
+        "size": "L",
+        "color": "Claret",
+        "stock": 7
+      },
+      {
+        "sku": "VL-42-XL",
+        "size": "XL",
+        "color": "Claret",
+        "stock": 14
+      }
+    ],
+    "popularity": 97,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-5",
+    "name": "Skyline hoodie",
+    "brand": "District Supply",
+    "description": "A light blue pullover with a roomy hood and front pocket.",
+    "category": "casual",
+    "images": [
+      "https://images.pexels.com/photos/2314992/pexels-photo-2314992.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 189900,
+    "originalPrice": 209900,
+    "variants": [
+      {
+        "sku": "VL-43-XS",
+        "size": "XS",
+        "color": "Sky",
+        "stock": 28
+      },
+      {
+        "sku": "VL-43-S",
+        "size": "S",
+        "color": "Sky",
+        "stock": 6
+      },
+      {
+        "sku": "VL-43-M",
+        "size": "M",
+        "color": "Sky",
+        "stock": 13
+      },
+      {
+        "sku": "VL-43-L",
+        "size": "L",
+        "color": "Sky",
+        "stock": 20
+      },
+      {
+        "sku": "VL-43-XL",
+        "size": "XL",
+        "color": "Sky",
+        "stock": 27
+      }
+    ],
+    "popularity": 14,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-5",
+    "name": "Ivory kurta set",
+    "brand": "Amara Weaves",
+    "description": "A long pale kurta with a coordinated formal waistcoat.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/8217656/pexels-photo-8217656.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 349900,
+    "originalPrice": 429900,
+    "variants": [
+      {
+        "sku": "VL-44-XS",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 12
+      },
+      {
+        "sku": "VL-44-S",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 19
+      },
+      {
+        "sku": "VL-44-M",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 26
+      },
+      {
+        "sku": "VL-44-L",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 4
+      },
+      {
+        "sku": "VL-44-XL",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 11
+      }
+    ],
+    "popularity": 31,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-5",
+    "name": "Bronze powder kit",
+    "brand": "Vela Beauty",
+    "description": "Warm pressed powders with a brush for a sunlit finish.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/makeup-powder-foundation-brushes.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 129900,
+    "originalPrice": 174900,
+    "variants": [
+      {
+        "sku": "VL-45-One size",
+        "size": "One size",
+        "color": "Bronze",
+        "stock": 25
+      }
+    ],
+    "popularity": 48,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-6",
+    "name": "Wide-leg stripe trousers",
+    "brand": "Velora Studio",
+    "description": "Vertical stripes run through these generously cut legs.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/urban-fashion-modeled-on-the-street.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 149000,
+    "originalPrice": 164900,
+    "variants": [
+      {
+        "sku": "VL-46-XS",
+        "size": "XS",
+        "color": "Slate",
+        "stock": 9
+      },
+      {
+        "sku": "VL-46-S",
+        "size": "S",
+        "color": "Slate",
+        "stock": 16
+      },
+      {
+        "sku": "VL-46-M",
+        "size": "M",
+        "color": "Slate",
+        "stock": 23
+      },
+      {
+        "sku": "VL-46-L",
+        "size": "L",
+        "color": "Slate",
+        "stock": 1
+      },
+      {
+        "sku": "VL-46-XL",
+        "size": "XL",
+        "color": "Slate",
+        "stock": 8
+      },
+      {
+        "sku": "VL-46-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 11
+      },
+      {
+        "sku": "VL-46-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 16
+      },
+      {
+        "sku": "VL-46-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 4
+      },
+      {
+        "sku": "VL-46-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 9
+      },
+      {
+        "sku": "VL-46-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 14
+      }
+    ],
+    "popularity": 65,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-6",
+    "name": "Straight wash jeans",
+    "brand": "North & Form",
+    "description": "A light blue wash with a straight leg and an ankle-length hem.",
+    "category": "men",
+    "images": [
+      "https://images.pexels.com/photos/16069736/pexels-photo-16069736.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 199900,
+    "originalPrice": 244900,
+    "variants": [
+      {
+        "sku": "VL-47-XS",
+        "size": "XS",
+        "color": "Ice",
+        "stock": 22
+      },
+      {
+        "sku": "VL-47-S",
+        "size": "S",
+        "color": "Ice",
+        "stock": 0
+      },
+      {
+        "sku": "VL-47-M",
+        "size": "M",
+        "color": "Ice",
+        "stock": 7
+      },
+      {
+        "sku": "VL-47-L",
+        "size": "L",
+        "color": "Ice",
+        "stock": 14
+      },
+      {
+        "sku": "VL-47-XL",
+        "size": "XL",
+        "color": "Ice",
+        "stock": 21
+      },
+      {
+        "sku": "VL-47-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 12
+      },
+      {
+        "sku": "VL-47-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 0
+      },
+      {
+        "sku": "VL-47-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 5
+      },
+      {
+        "sku": "VL-47-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 10
+      },
+      {
+        "sku": "VL-47-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 15
+      }
+    ],
+    "popularity": 82,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-6",
+    "name": "Colour block tee",
+    "brand": "Little Kite",
+    "description": "A contrasting chest pocket breaks up the red and white panels.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/happy-boy-poses.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 59900,
+    "originalPrice": 79900,
+    "variants": [
+      {
+        "sku": "VL-48-XS",
+        "size": "2-3Y",
+        "color": "Red",
+        "stock": 6
+      },
+      {
+        "sku": "VL-48-S",
+        "size": "4-5Y",
+        "color": "Red",
+        "stock": 13
+      },
+      {
+        "sku": "VL-48-M",
+        "size": "6-7Y",
+        "color": "Red",
+        "stock": 20
+      },
+      {
+        "sku": "VL-48-L",
+        "size": "8-9Y",
+        "color": "Red",
+        "stock": 27
+      },
+      {
+        "sku": "VL-48-XL",
+        "size": "10-11Y",
+        "color": "Red",
+        "stock": 5
+      }
+    ],
+    "popularity": 99,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-6",
+    "name": "Urban combat boots",
+    "brand": "Stride Works",
+    "description": "A tall lace-up boot with a substantial tread and padded top.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/right-foot-all-black-sneaker.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 319000,
+    "originalPrice": 349900,
+    "variants": [
+      {
+        "sku": "VL-49-6",
+        "size": "6",
+        "color": "Black",
+        "stock": 19
+      },
+      {
+        "sku": "VL-49-7",
+        "size": "7",
+        "color": "Black",
+        "stock": 26
+      },
+      {
+        "sku": "VL-49-8",
+        "size": "8",
+        "color": "Black",
+        "stock": 4
+      },
+      {
+        "sku": "VL-49-9",
+        "size": "9",
+        "color": "Black",
+        "stock": 11
+      },
+      {
+        "sku": "VL-49-10",
+        "size": "10",
+        "color": "Black",
+        "stock": 18
+      }
+    ],
+    "popularity": 16,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-6",
+    "name": "Amber aviators",
+    "brand": "Atelier Nine",
+    "description": "Tinted lenses set in a slim frame with a double bridge.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/blonde-model-portrait.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 94900,
+    "originalPrice": 114900,
+    "variants": [
+      {
+        "sku": "VL-50-One size",
+        "size": "One size",
+        "color": "Amber",
+        "stock": 3
+      }
+    ],
+    "popularity": 33,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-6",
+    "name": "Climb training shorts",
+    "brand": "Pace Lab",
+    "description": "Short fitted hems allow a full range of movement on the ropes.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/cross-fit-rope-workout.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 99000,
+    "originalPrice": 134900,
+    "variants": [
+      {
+        "sku": "VL-51-XS",
+        "size": "XS",
+        "color": "Steel",
+        "stock": 16
+      },
+      {
+        "sku": "VL-51-S",
+        "size": "S",
+        "color": "Steel",
+        "stock": 23
+      },
+      {
+        "sku": "VL-51-M",
+        "size": "M",
+        "color": "Steel",
+        "stock": 1
+      },
+      {
+        "sku": "VL-51-L",
+        "size": "L",
+        "color": "Steel",
+        "stock": 8
+      },
+      {
+        "sku": "VL-51-XL",
+        "size": "XL",
+        "color": "Steel",
+        "stock": 15
+      },
+      {
+        "sku": "VL-51-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 16
+      },
+      {
+        "sku": "VL-51-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 4
+      },
+      {
+        "sku": "VL-51-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 9
+      },
+      {
+        "sku": "VL-51-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 14
+      },
+      {
+        "sku": "VL-51-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 2
+      }
+    ],
+    "popularity": 50,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-6",
+    "name": "Cut-off denim shorts",
+    "brand": "District Supply",
+    "description": "Faded denim shorts with a high waist and casual hem.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/young-woman-in-casual-fashion.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 119900,
+    "originalPrice": 129900,
+    "variants": [
+      {
+        "sku": "VL-52-XS",
+        "size": "XS",
+        "color": "Blue",
+        "stock": 0
+      },
+      {
+        "sku": "VL-52-S",
+        "size": "S",
+        "color": "Blue",
+        "stock": 7
+      },
+      {
+        "sku": "VL-52-M",
+        "size": "M",
+        "color": "Blue",
+        "stock": 14
+      },
+      {
+        "sku": "VL-52-L",
+        "size": "L",
+        "color": "Blue",
+        "stock": 21
+      },
+      {
+        "sku": "VL-52-XL",
+        "size": "XL",
+        "color": "Blue",
+        "stock": 28
+      },
+      {
+        "sku": "VL-52-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 0
+      },
+      {
+        "sku": "VL-52-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 5
+      },
+      {
+        "sku": "VL-52-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 10
+      },
+      {
+        "sku": "VL-52-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 15
+      },
+      {
+        "sku": "VL-52-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 3
+      }
+    ],
+    "popularity": 67,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-6",
+    "name": "Monochrome kurta",
+    "brand": "Amara Weaves",
+    "description": "A dark button placket and clean front to pair with white pyjamas.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/33785213/pexels-photo-33785213.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 179000,
+    "originalPrice": 219900,
+    "variants": [
+      {
+        "sku": "VL-53-XS",
+        "size": "XS",
+        "color": "Black",
+        "stock": 13
+      },
+      {
+        "sku": "VL-53-S",
+        "size": "S",
+        "color": "Black",
+        "stock": 20
+      },
+      {
+        "sku": "VL-53-M",
+        "size": "M",
+        "color": "Black",
+        "stock": 27
+      },
+      {
+        "sku": "VL-53-L",
+        "size": "L",
+        "color": "Black",
+        "stock": 5
+      },
+      {
+        "sku": "VL-53-XL",
+        "size": "XL",
+        "color": "Black",
+        "stock": 12
+      }
+    ],
+    "popularity": 84,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-6",
+    "name": "Artist brush roll",
+    "brand": "Vela Beauty",
+    "description": "A graduated set of eye and face brushes with light handles.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/makeup-brush-tips.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 159000,
+    "originalPrice": 214900,
+    "variants": [
+      {
+        "sku": "VL-54-One size",
+        "size": "One size",
+        "color": "Natural",
+        "stock": 26
+      }
+    ],
+    "popularity": 1,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-7",
+    "name": "Sleeveless jumpsuit",
+    "brand": "Velora Studio",
+    "description": "An easy one-piece with a relaxed waist and a wide hem.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/fall-fashion-on-black-brick.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 215000,
+    "originalPrice": 234900,
+    "variants": [
+      {
+        "sku": "VL-55-XS",
+        "size": "XS",
+        "color": "Blue",
+        "stock": 10
+      },
+      {
+        "sku": "VL-55-S",
+        "size": "S",
+        "color": "Blue",
+        "stock": 17
+      },
+      {
+        "sku": "VL-55-M",
+        "size": "M",
+        "color": "Blue",
+        "stock": 24
+      },
+      {
+        "sku": "VL-55-L",
+        "size": "L",
+        "color": "Blue",
+        "stock": 2
+      },
+      {
+        "sku": "VL-55-XL",
+        "size": "XL",
+        "color": "Blue",
+        "stock": 9
+      }
+    ],
+    "popularity": 18,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-7",
+    "name": "Bow tie dinner suit",
+    "brand": "North & Form",
+    "description": "An evening jacket and matching trousers with a sharp tailored line.",
+    "category": "men",
+    "images": [
+      "https://burst.shopifycdn.com/photos/stylish-man-in-bow-tie.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/man-in-suit-bowtie.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 729000,
+    "originalPrice": 910000,
+    "variants": [
+      {
+        "sku": "VL-56-XS",
+        "size": "XS",
+        "color": "Navy",
+        "stock": 23
+      },
+      {
+        "sku": "VL-56-S",
+        "size": "S",
+        "color": "Navy",
+        "stock": 1
+      },
+      {
+        "sku": "VL-56-M",
+        "size": "M",
+        "color": "Navy",
+        "stock": 8
+      },
+      {
+        "sku": "VL-56-L",
+        "size": "L",
+        "color": "Navy",
+        "stock": 15
+      },
+      {
+        "sku": "VL-56-XL",
+        "size": "XL",
+        "color": "Navy",
+        "stock": 22
+      }
+    ],
+    "popularity": 35,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-7",
+    "name": "Party tulle dress",
+    "brand": "Little Kite",
+    "description": "A layered party skirt with a soft pink sleeveless bodice.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/young-boy-pushes-sister-on-swing.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 169900,
+    "originalPrice": 229900,
+    "variants": [
+      {
+        "sku": "VL-57-XS",
+        "size": "2-3Y",
+        "color": "Peach",
+        "stock": 7
+      },
+      {
+        "sku": "VL-57-S",
+        "size": "4-5Y",
+        "color": "Peach",
+        "stock": 14
+      },
+      {
+        "sku": "VL-57-M",
+        "size": "6-7Y",
+        "color": "Peach",
+        "stock": 21
+      },
+      {
+        "sku": "VL-57-L",
+        "size": "8-9Y",
+        "color": "Peach",
+        "stock": 28
+      },
+      {
+        "sku": "VL-57-XL",
+        "size": "10-11Y",
+        "color": "Peach",
+        "stock": 6
+      }
+    ],
+    "popularity": 52,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-7",
+    "name": "Deck shoes",
+    "brand": "Stride Works",
+    "description": "Tan laces stand out against a navy upper and white sole.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/pair-of-navy-blue-skate-shoes.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 189900,
+    "originalPrice": 209900,
+    "variants": [
+      {
+        "sku": "VL-58-6",
+        "size": "6",
+        "color": "Navy",
+        "stock": 20
+      },
+      {
+        "sku": "VL-58-7",
+        "size": "7",
+        "color": "Navy",
+        "stock": 27
+      },
+      {
+        "sku": "VL-58-8",
+        "size": "8",
+        "color": "Navy",
+        "stock": 5
+      },
+      {
+        "sku": "VL-58-9",
+        "size": "9",
+        "color": "Navy",
+        "stock": 12
+      },
+      {
+        "sku": "VL-58-10",
+        "size": "10",
+        "color": "Navy",
+        "stock": 19
+      }
+    ],
+    "popularity": 69,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-7",
+    "name": "Citrus round purse",
+    "brand": "Atelier Nine",
+    "description": "A playful lemon slice with a long matching strap.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/lemon-purse.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/lemon-purse-being-worn.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 99000,
+    "originalPrice": 119900,
+    "variants": [
+      {
+        "sku": "VL-59-One size",
+        "size": "One size",
+        "color": "Yellow",
+        "stock": 4
+      }
+    ],
+    "popularity": 86,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-7",
+    "name": "Power vest",
+    "brand": "Pace Lab",
+    "description": "A sleeveless gym layer with open sides for warm sessions.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/core-strength-workout.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 89000,
+    "originalPrice": 119900,
+    "variants": [
+      {
+        "sku": "VL-60-XS",
+        "size": "XS",
+        "color": "Navy",
+        "stock": 17
+      },
+      {
+        "sku": "VL-60-S",
+        "size": "S",
+        "color": "Navy",
+        "stock": 24
+      },
+      {
+        "sku": "VL-60-M",
+        "size": "M",
+        "color": "Navy",
+        "stock": 2
+      },
+      {
+        "sku": "VL-60-L",
+        "size": "L",
+        "color": "Navy",
+        "stock": 9
+      },
+      {
+        "sku": "VL-60-XL",
+        "size": "XL",
+        "color": "Navy",
+        "stock": 16
+      }
+    ],
+    "popularity": 3,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-7",
+    "name": "Essential V-neck",
+    "brand": "District Supply",
+    "description": "A shallow V and fitted sleeves keep this white tee understated.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/white-tshirt-template.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/back-of-mens-white-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 59900,
+    "originalPrice": 64900,
+    "variants": [
+      {
+        "sku": "VL-61-XS",
+        "size": "XS",
+        "color": "White",
+        "stock": 1
+      },
+      {
+        "sku": "VL-61-S",
+        "size": "S",
+        "color": "White",
+        "stock": 8
+      },
+      {
+        "sku": "VL-61-M",
+        "size": "M",
+        "color": "White",
+        "stock": 15
+      },
+      {
+        "sku": "VL-61-L",
+        "size": "L",
+        "color": "White",
+        "stock": 22
+      },
+      {
+        "sku": "VL-61-XL",
+        "size": "XL",
+        "color": "White",
+        "stock": 0
+      }
+    ],
+    "popularity": 20,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-7",
+    "name": "Sunlit suit set",
+    "brand": "Amara Weaves",
+    "description": "A vivid yellow kameez finished with a light patterned dupatta.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/33824984/pexels-photo-33824984.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 239000,
+    "originalPrice": 294900,
+    "variants": [
+      {
+        "sku": "VL-62-XS",
+        "size": "XS",
+        "color": "Yellow",
+        "stock": 14
+      },
+      {
+        "sku": "VL-62-S",
+        "size": "S",
+        "color": "Yellow",
+        "stock": 21
+      },
+      {
+        "sku": "VL-62-M",
+        "size": "M",
+        "color": "Yellow",
+        "stock": 28
+      },
+      {
+        "sku": "VL-62-L",
+        "size": "L",
+        "color": "Yellow",
+        "stock": 6
+      },
+      {
+        "sku": "VL-62-XL",
+        "size": "XL",
+        "color": "Yellow",
+        "stock": 13
+      }
+    ],
+    "popularity": 37,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-7",
+    "name": "Berry lip collection",
+    "brand": "Vela Beauty",
+    "description": "Deep berry shades in a set of retractable lipstick cases.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/lipstick-shade-of-red.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 179000,
+    "originalPrice": 244900,
+    "variants": [
+      {
+        "sku": "VL-63-One size",
+        "size": "One size",
+        "color": "Berry",
+        "stock": 27
+      }
+    ],
+    "popularity": 54,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-8",
+    "name": "Printed wrap layer",
+    "brand": "Velora Studio",
+    "description": "Loose sleeves and a patterned open front for poolside afternoons.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/womens-boho-dress.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 139900,
+    "originalPrice": 154900,
+    "variants": [
+      {
+        "sku": "VL-64-XS",
+        "size": "XS",
+        "color": "Ocean",
+        "stock": 11
+      },
+      {
+        "sku": "VL-64-S",
+        "size": "S",
+        "color": "Ocean",
+        "stock": 18
+      },
+      {
+        "sku": "VL-64-M",
+        "size": "M",
+        "color": "Ocean",
+        "stock": 25
+      },
+      {
+        "sku": "VL-64-L",
+        "size": "L",
+        "color": "Ocean",
+        "stock": 3
+      },
+      {
+        "sku": "VL-64-XL",
+        "size": "XL",
+        "color": "Ocean",
+        "stock": 10
+      }
+    ],
+    "popularity": 71,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-8",
+    "name": "Pique polo shirt",
+    "brand": "North & Form",
+    "description": "A short button placket sits under a structured sports collar.",
+    "category": "men",
+    "images": [
+      "https://images.pexels.com/photos/17984122/pexels-photo-17984122.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 99900,
+    "originalPrice": 124900,
+    "variants": [
+      {
+        "sku": "VL-65-XS",
+        "size": "XS",
+        "color": "Grey",
+        "stock": 24
+      },
+      {
+        "sku": "VL-65-S",
+        "size": "S",
+        "color": "Grey",
+        "stock": 2
+      },
+      {
+        "sku": "VL-65-M",
+        "size": "M",
+        "color": "Grey",
+        "stock": 9
+      },
+      {
+        "sku": "VL-65-L",
+        "size": "L",
+        "color": "Grey",
+        "stock": 16
+      },
+      {
+        "sku": "VL-65-XL",
+        "size": "XL",
+        "color": "Grey",
+        "stock": 23
+      }
+    ],
+    "popularity": 88,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-8",
+    "name": "Playground check shirt",
+    "brand": "Little Kite",
+    "description": "A bright tartan button-up that works open over a tee.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/boy-hanging-at-playground.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 76900,
+    "originalPrice": 104900,
+    "variants": [
+      {
+        "sku": "VL-66-XS",
+        "size": "2-3Y",
+        "color": "Red",
+        "stock": 8
+      },
+      {
+        "sku": "VL-66-S",
+        "size": "4-5Y",
+        "color": "Red",
+        "stock": 15
+      },
+      {
+        "sku": "VL-66-M",
+        "size": "6-7Y",
+        "color": "Red",
+        "stock": 22
+      },
+      {
+        "sku": "VL-66-L",
+        "size": "8-9Y",
+        "color": "Red",
+        "stock": 0
+      },
+      {
+        "sku": "VL-66-XL",
+        "size": "10-11Y",
+        "color": "Red",
+        "stock": 7
+      }
+    ],
+    "popularity": 5,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-8",
+    "name": "Beach flip-flops",
+    "brand": "Stride Works",
+    "description": "A light thong sandal with a simple flat footbed.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/sandals-in-sand.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 49900,
+    "originalPrice": 54900,
+    "variants": [
+      {
+        "sku": "VL-67-6",
+        "size": "6",
+        "color": "White",
+        "stock": 21
+      },
+      {
+        "sku": "VL-67-7",
+        "size": "7",
+        "color": "White",
+        "stock": 28
+      },
+      {
+        "sku": "VL-67-8",
+        "size": "8",
+        "color": "White",
+        "stock": 6
+      },
+      {
+        "sku": "VL-67-9",
+        "size": "9",
+        "color": "White",
+        "stock": 13
+      },
+      {
+        "sku": "VL-67-10",
+        "size": "10",
+        "color": "White",
+        "stock": 20
+      }
+    ],
+    "popularity": 22,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-8",
+    "name": "Heritage pocket watch",
+    "brand": "Atelier Nine",
+    "description": "An old-fashioned numeral face suspended from a fine chain.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/hanging-pocket-watch.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 224900,
+    "originalPrice": 274900,
+    "variants": [
+      {
+        "sku": "VL-68-One size",
+        "size": "One size",
+        "color": "Gold",
+        "stock": 5
+      }
+    ],
+    "popularity": 39,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-8",
+    "name": "Racerback crop",
+    "brand": "Pace Lab",
+    "description": "A bright training crop with slim straps across the shoulders.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/woman-in-vibrant-red-reaches-arms-up-in-a-stretch-outdoors.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 109900,
+    "originalPrice": 149900,
+    "variants": [
+      {
+        "sku": "VL-69-XS",
+        "size": "XS",
+        "color": "Red",
+        "stock": 18
+      },
+      {
+        "sku": "VL-69-S",
+        "size": "S",
+        "color": "Red",
+        "stock": 25
+      },
+      {
+        "sku": "VL-69-M",
+        "size": "M",
+        "color": "Red",
+        "stock": 3
+      },
+      {
+        "sku": "VL-69-L",
+        "size": "L",
+        "color": "Red",
+        "stock": 10
+      },
+      {
+        "sku": "VL-69-XL",
+        "size": "XL",
+        "color": "Red",
+        "stock": 17
+      }
+    ],
+    "popularity": 56,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-8",
+    "name": "Jersey lounge set",
+    "brand": "District Supply",
+    "description": "A loose crew and matching shorts for slow weekends.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/woman-dressed-in-white-leans-against-a-wall.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 154900,
+    "originalPrice": 169900,
+    "variants": [
+      {
+        "sku": "VL-70-XS",
+        "size": "XS",
+        "color": "White",
+        "stock": 2
+      },
+      {
+        "sku": "VL-70-S",
+        "size": "S",
+        "color": "White",
+        "stock": 9
+      },
+      {
+        "sku": "VL-70-M",
+        "size": "M",
+        "color": "White",
+        "stock": 16
+      },
+      {
+        "sku": "VL-70-L",
+        "size": "L",
+        "color": "White",
+        "stock": 23
+      },
+      {
+        "sku": "VL-70-XL",
+        "size": "XL",
+        "color": "White",
+        "stock": 1
+      }
+    ],
+    "popularity": 73,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-8",
+    "name": "Apricot salwar suit",
+    "brand": "Amara Weaves",
+    "description": "A soft salwar silhouette with a coordinating scarf and tunic.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/30196701/pexels-photo-30196701.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 279900,
+    "originalPrice": 344900,
+    "variants": [
+      {
+        "sku": "VL-71-XS",
+        "size": "XS",
+        "color": "Peach",
+        "stock": 15
+      },
+      {
+        "sku": "VL-71-S",
+        "size": "S",
+        "color": "Peach",
+        "stock": 22
+      },
+      {
+        "sku": "VL-71-M",
+        "size": "M",
+        "color": "Peach",
+        "stock": 0
+      },
+      {
+        "sku": "VL-71-L",
+        "size": "L",
+        "color": "Peach",
+        "stock": 7
+      },
+      {
+        "sku": "VL-71-XL",
+        "size": "XL",
+        "color": "Peach",
+        "stock": 14
+      }
+    ],
+    "popularity": 90,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-8",
+    "name": "Flat powder brush",
+    "brand": "Vela Beauty",
+    "description": "A flat white brush head with a gold-tone ferrule and a pale handle.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/makeup-brush-lays-on-vibrant-red-lipstick-color.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 39900,
+    "originalPrice": 54900,
+    "variants": [
+      {
+        "sku": "VL-72-One size",
+        "size": "One size",
+        "color": "Blush",
+        "stock": 28
+      }
+    ],
+    "popularity": 7,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-9",
+    "name": "Draped maxi dress",
+    "brand": "Velora Studio",
+    "description": "A full skirt gives this long green dress plenty of movement.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/flowing-summer-green-dress.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 319900,
+    "originalPrice": 349900,
+    "variants": [
+      {
+        "sku": "VL-73-XS",
+        "size": "XS",
+        "color": "Forest",
+        "stock": 12
+      },
+      {
+        "sku": "VL-73-S",
+        "size": "S",
+        "color": "Forest",
+        "stock": 19
+      },
+      {
+        "sku": "VL-73-M",
+        "size": "M",
+        "color": "Forest",
+        "stock": 26
+      },
+      {
+        "sku": "VL-73-L",
+        "size": "L",
+        "color": "Forest",
+        "stock": 4
+      },
+      {
+        "sku": "VL-73-XL",
+        "size": "XL",
+        "color": "Forest",
+        "stock": 11
+      },
+      {
+        "sku": "VL-73-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 4
+      },
+      {
+        "sku": "VL-73-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 9
+      },
+      {
+        "sku": "VL-73-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 14
+      },
+      {
+        "sku": "VL-73-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 2
+      },
+      {
+        "sku": "VL-73-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 7
+      }
+    ],
+    "popularity": 24,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-9",
+    "name": "Stone overshirt",
+    "brand": "North & Form",
+    "description": "An open button front and roomy shoulders fit over a fine knit.",
+    "category": "men",
+    "images": [
+      "https://burst.shopifycdn.com/photos/man-poses-in-light-colored-overcoat.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 234900,
+    "originalPrice": 289900,
+    "variants": [
+      {
+        "sku": "VL-74-XS",
+        "size": "XS",
+        "color": "Sand",
+        "stock": 25
+      },
+      {
+        "sku": "VL-74-S",
+        "size": "S",
+        "color": "Sand",
+        "stock": 3
+      },
+      {
+        "sku": "VL-74-M",
+        "size": "M",
+        "color": "Sand",
+        "stock": 10
+      },
+      {
+        "sku": "VL-74-L",
+        "size": "L",
+        "color": "Sand",
+        "stock": 17
+      },
+      {
+        "sku": "VL-74-XL",
+        "size": "XL",
+        "color": "Sand",
+        "stock": 24
+      },
+      {
+        "sku": "VL-74-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 5
+      },
+      {
+        "sku": "VL-74-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 10
+      },
+      {
+        "sku": "VL-74-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 15
+      },
+      {
+        "sku": "VL-74-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 3
+      },
+      {
+        "sku": "VL-74-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 8
+      }
+    ],
+    "popularity": 41,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-9",
+    "name": "Snow day jacket",
+    "brand": "Little Kite",
+    "description": "A quilted zip-up jacket with a hood for chilly playground mornings.",
+    "category": "kids",
+    "images": [
+      "https://images.pexels.com/photos/9511985/pexels-photo-9511985.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 119900,
+    "originalPrice": 164900,
+    "variants": [
+      {
+        "sku": "VL-75-XS",
+        "size": "2-3Y",
+        "color": "White",
+        "stock": 9
+      },
+      {
+        "sku": "VL-75-S",
+        "size": "4-5Y",
+        "color": "White",
+        "stock": 16
+      },
+      {
+        "sku": "VL-75-M",
+        "size": "6-7Y",
+        "color": "White",
+        "stock": 23
+      },
+      {
+        "sku": "VL-75-L",
+        "size": "8-9Y",
+        "color": "White",
+        "stock": 1
+      },
+      {
+        "sku": "VL-75-XL",
+        "size": "10-11Y",
+        "color": "White",
+        "stock": 8
+      }
+    ],
+    "popularity": 58,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-9",
+    "name": "Pointed party heels",
+    "brand": "Stride Works",
+    "description": "A vivid pointed toe adds a bright finish to evening looks.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/woman-perches-atop-a-giant-shoe-facing-the-ceiling.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 209000,
+    "originalPrice": 229900,
+    "variants": [
+      {
+        "sku": "VL-76-6",
+        "size": "6",
+        "color": "Lemon",
+        "stock": 22
+      },
+      {
+        "sku": "VL-76-7",
+        "size": "7",
+        "color": "Lemon",
+        "stock": 0
+      },
+      {
+        "sku": "VL-76-8",
+        "size": "8",
+        "color": "Lemon",
+        "stock": 7
+      },
+      {
+        "sku": "VL-76-9",
+        "size": "9",
+        "color": "Lemon",
+        "stock": 14
+      },
+      {
+        "sku": "VL-76-10",
+        "size": "10",
+        "color": "Lemon",
+        "stock": 21
+      }
+    ],
+    "popularity": 75,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-9",
+    "name": "Anchor wrap bracelet",
+    "brand": "Atelier Nine",
+    "description": "Navy cords wrap around the wrist and fasten with a metal anchor.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/anchor-bracelet-mens.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 64900,
+    "originalPrice": 79900,
+    "variants": [
+      {
+        "sku": "VL-77-One size",
+        "size": "One size",
+        "color": "Navy",
+        "stock": 6
+      }
+    ],
+    "popularity": 92,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-9",
+    "name": "Balance sports top",
+    "brand": "Pace Lab",
+    "description": "A pale, close-fitting crop with a wide supporting band.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/young-woman-in-yoga-pose-against-exposed-brick.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 119000,
+    "originalPrice": 159900,
+    "variants": [
+      {
+        "sku": "VL-78-XS",
+        "size": "XS",
+        "color": "Mist",
+        "stock": 19
+      },
+      {
+        "sku": "VL-78-S",
+        "size": "S",
+        "color": "Mist",
+        "stock": 26
+      },
+      {
+        "sku": "VL-78-M",
+        "size": "M",
+        "color": "Mist",
+        "stock": 4
+      },
+      {
+        "sku": "VL-78-L",
+        "size": "L",
+        "color": "Mist",
+        "stock": 11
+      },
+      {
+        "sku": "VL-78-XL",
+        "size": "XL",
+        "color": "Mist",
+        "stock": 18
+      },
+      {
+        "sku": "VL-78-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 9
+      },
+      {
+        "sku": "VL-78-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 14
+      },
+      {
+        "sku": "VL-78-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 2
+      },
+      {
+        "sku": "VL-78-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 7
+      },
+      {
+        "sku": "VL-78-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 12
+      }
+    ],
+    "popularity": 9,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-9",
+    "name": "Ribbed crop top",
+    "brand": "District Supply",
+    "description": "A fitted grey sleeveless top cut just above the waist.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/woman-in-summer-fashion.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 67900,
+    "originalPrice": 74900,
+    "variants": [
+      {
+        "sku": "VL-79-XS",
+        "size": "XS",
+        "color": "Grey",
+        "stock": 3
+      },
+      {
+        "sku": "VL-79-S",
+        "size": "S",
+        "color": "Grey",
+        "stock": 10
+      },
+      {
+        "sku": "VL-79-M",
+        "size": "M",
+        "color": "Grey",
+        "stock": 17
+      },
+      {
+        "sku": "VL-79-L",
+        "size": "L",
+        "color": "Grey",
+        "stock": 24
+      },
+      {
+        "sku": "VL-79-XL",
+        "size": "XL",
+        "color": "Grey",
+        "stock": 2
+      },
+      {
+        "sku": "VL-79-XS-B",
+        "size": "XS",
+        "color": "Ivory",
+        "stock": 10
+      },
+      {
+        "sku": "VL-79-S-B",
+        "size": "S",
+        "color": "Ivory",
+        "stock": 15
+      },
+      {
+        "sku": "VL-79-M-B",
+        "size": "M",
+        "color": "Ivory",
+        "stock": 3
+      },
+      {
+        "sku": "VL-79-L-B",
+        "size": "L",
+        "color": "Ivory",
+        "stock": 8
+      },
+      {
+        "sku": "VL-79-XL-B",
+        "size": "XL",
+        "color": "Ivory",
+        "stock": 13
+      }
+    ],
+    "popularity": 26,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-9",
+    "name": "Jade printed suit",
+    "brand": "Amara Weaves",
+    "description": "A fine repeat print with a tonal dupatta framing the neckline.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/33363057/pexels-photo-33363057.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 249000,
+    "originalPrice": 304900,
+    "variants": [
+      {
+        "sku": "VL-80-XS",
+        "size": "XS",
+        "color": "Teal",
+        "stock": 16
+      },
+      {
+        "sku": "VL-80-S",
+        "size": "S",
+        "color": "Teal",
+        "stock": 23
+      },
+      {
+        "sku": "VL-80-M",
+        "size": "M",
+        "color": "Teal",
+        "stock": 1
+      },
+      {
+        "sku": "VL-80-L",
+        "size": "L",
+        "color": "Teal",
+        "stock": 8
+      },
+      {
+        "sku": "VL-80-XL",
+        "size": "XL",
+        "color": "Teal",
+        "stock": 15
+      }
+    ],
+    "popularity": 43,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-9",
+    "name": "Blush travel kit",
+    "brand": "Vela Beauty",
+    "description": "A slim compact and lip colour for quick touch-ups.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/makeup-and-beauty-products.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 79000,
+    "originalPrice": 104900,
+    "variants": [
+      {
+        "sku": "VL-81-One size",
+        "size": "One size",
+        "color": "Peach",
+        "stock": 0
+      }
+    ],
+    "popularity": 60,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-10",
+    "name": "Scoop neck top",
+    "brand": "Velora Studio",
+    "description": "A close fit and elbow-length sleeves make a neat base for layering.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/young-model-smiles-and-looks-down.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 89000,
+    "originalPrice": 99900,
+    "variants": [
+      {
+        "sku": "VL-82-XS",
+        "size": "XS",
+        "color": "Cocoa",
+        "stock": 13
+      },
+      {
+        "sku": "VL-82-S",
+        "size": "S",
+        "color": "Cocoa",
+        "stock": 20
+      },
+      {
+        "sku": "VL-82-M",
+        "size": "M",
+        "color": "Cocoa",
+        "stock": 27
+      },
+      {
+        "sku": "VL-82-L",
+        "size": "L",
+        "color": "Cocoa",
+        "stock": 5
+      },
+      {
+        "sku": "VL-82-XL",
+        "size": "XL",
+        "color": "Cocoa",
+        "stock": 12
+      }
+    ],
+    "popularity": 77,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-10",
+    "name": "Abstract print shirt",
+    "brand": "North & Form",
+    "description": "A lively all-over print on a dark ground with sleeves made for rolling.",
+    "category": "men",
+    "images": [
+      "https://burst.shopifycdn.com/photos/young-man-in-bright-fashion.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 174900,
+    "originalPrice": 214900,
+    "variants": [
+      {
+        "sku": "VL-83-XS",
+        "size": "XS",
+        "color": "Ink",
+        "stock": 26
+      },
+      {
+        "sku": "VL-83-S",
+        "size": "S",
+        "color": "Ink",
+        "stock": 4
+      },
+      {
+        "sku": "VL-83-M",
+        "size": "M",
+        "color": "Ink",
+        "stock": 11
+      },
+      {
+        "sku": "VL-83-L",
+        "size": "L",
+        "color": "Ink",
+        "stock": 18
+      },
+      {
+        "sku": "VL-83-XL",
+        "size": "XL",
+        "color": "Ink",
+        "stock": 25
+      }
+    ],
+    "popularity": 94,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-10",
+    "name": "Weekend shirt set",
+    "brand": "Little Kite",
+    "description": "A short-sleeved blue shirt paired with easy pale trousers.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/cute-kid-on-steps.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 129900,
+    "originalPrice": 174900,
+    "variants": [
+      {
+        "sku": "VL-84-XS",
+        "size": "2-3Y",
+        "color": "Teal",
+        "stock": 10
+      },
+      {
+        "sku": "VL-84-S",
+        "size": "4-5Y",
+        "color": "Teal",
+        "stock": 17
+      },
+      {
+        "sku": "VL-84-M",
+        "size": "6-7Y",
+        "color": "Teal",
+        "stock": 24
+      },
+      {
+        "sku": "VL-84-L",
+        "size": "8-9Y",
+        "color": "Teal",
+        "stock": 2
+      },
+      {
+        "sku": "VL-84-XL",
+        "size": "10-11Y",
+        "color": "Teal",
+        "stock": 9
+      }
+    ],
+    "popularity": 11,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-10",
+    "name": "Trail trainers",
+    "brand": "Stride Works",
+    "description": "Neutral walking shoes with a cushioned collar for daily outings.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/close-up-of-person-tying-their-shoe.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 224900,
+    "originalPrice": 244900,
+    "variants": [
+      {
+        "sku": "VL-85-6",
+        "size": "6",
+        "color": "Stone",
+        "stock": 23
+      },
+      {
+        "sku": "VL-85-7",
+        "size": "7",
+        "color": "Stone",
+        "stock": 1
+      },
+      {
+        "sku": "VL-85-8",
+        "size": "8",
+        "color": "Stone",
+        "stock": 8
+      },
+      {
+        "sku": "VL-85-9",
+        "size": "9",
+        "color": "Stone",
+        "stock": 15
+      },
+      {
+        "sku": "VL-85-10",
+        "size": "10",
+        "color": "Stone",
+        "stock": 22
+      }
+    ],
+    "popularity": 28,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-10",
+    "name": "Seven bead bracelet",
+    "brand": "Atelier Nine",
+    "description": "A row of coloured beads punctuates a band of matte black spheres.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/7-chakra-bracelet.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 44900,
+    "originalPrice": 54900,
+    "variants": [
+      {
+        "sku": "VL-86-One size",
+        "size": "One size",
+        "color": "Onyx",
+        "stock": 7
+      }
+    ],
+    "popularity": 45,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-10",
+    "name": "Track shorts",
+    "brand": "Pace Lab",
+    "description": "Knee-length training shorts with a loose leg for deep stretches.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/kneeling-workout.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 94900,
+    "originalPrice": 124900,
+    "variants": [
+      {
+        "sku": "VL-87-XS",
+        "size": "XS",
+        "color": "Grey",
+        "stock": 20
+      },
+      {
+        "sku": "VL-87-S",
+        "size": "S",
+        "color": "Grey",
+        "stock": 27
+      },
+      {
+        "sku": "VL-87-M",
+        "size": "M",
+        "color": "Grey",
+        "stock": 5
+      },
+      {
+        "sku": "VL-87-L",
+        "size": "L",
+        "color": "Grey",
+        "stock": 12
+      },
+      {
+        "sku": "VL-87-XL",
+        "size": "XL",
+        "color": "Grey",
+        "stock": 19
+      }
+    ],
+    "popularity": 62,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-10",
+    "name": "Retro ringer T-shirt",
+    "brand": "District Supply",
+    "description": "A contrasting neckband frames a bold scarlet body.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/womens-red-t-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/simple-red-t-shirt.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 79900,
+    "originalPrice": 89900,
+    "variants": [
+      {
+        "sku": "VL-88-XS",
+        "size": "XS",
+        "color": "Red",
+        "stock": 4
+      },
+      {
+        "sku": "VL-88-S",
+        "size": "S",
+        "color": "Red",
+        "stock": 11
+      },
+      {
+        "sku": "VL-88-M",
+        "size": "M",
+        "color": "Red",
+        "stock": 18
+      },
+      {
+        "sku": "VL-88-L",
+        "size": "L",
+        "color": "Red",
+        "stock": 25
+      },
+      {
+        "sku": "VL-88-XL",
+        "size": "XL",
+        "color": "Red",
+        "stock": 3
+      }
+    ],
+    "popularity": 79,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-10",
+    "name": "Mirrorwork lehenga",
+    "brand": "Amara Weaves",
+    "description": "A flared skirt and embroidered blouse with a sheer drape.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/33343591/pexels-photo-33343591.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 629900,
+    "originalPrice": 774900,
+    "variants": [
+      {
+        "sku": "VL-89-XS",
+        "size": "XS",
+        "color": "Coral",
+        "stock": 17
+      },
+      {
+        "sku": "VL-89-S",
+        "size": "S",
+        "color": "Coral",
+        "stock": 24
+      },
+      {
+        "sku": "VL-89-M",
+        "size": "M",
+        "color": "Coral",
+        "stock": 2
+      },
+      {
+        "sku": "VL-89-L",
+        "size": "L",
+        "color": "Coral",
+        "stock": 9
+      },
+      {
+        "sku": "VL-89-XL",
+        "size": "XL",
+        "color": "Coral",
+        "stock": 16
+      }
+    ],
+    "popularity": 96,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-10",
+    "name": "Eye detail brush",
+    "brand": "Vela Beauty",
+    "description": "A soft rounded tip for blending colour along the eyelid.",
+    "category": "beauty",
+    "images": [
+      "https://burst.shopifycdn.com/photos/blue-eyes-getting-makeup-close-up.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 29900,
+    "originalPrice": 39900,
+    "variants": [
+      {
+        "sku": "VL-90-One size",
+        "size": "One size",
+        "color": "Mint",
+        "stock": 1
+      }
+    ],
+    "popularity": 13,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-11",
+    "name": "High collar plush coat",
+    "brand": "Velora Studio",
+    "description": "An oversized collar and soft pile bring texture to winter outfits.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/pink-fur-fabulous-fashion.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/high-fashion-in-fur.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 489000,
+    "originalPrice": 539900,
+    "variants": [
+      {
+        "sku": "VL-91-XS",
+        "size": "XS",
+        "color": "Oat",
+        "stock": 14
+      },
+      {
+        "sku": "VL-91-S",
+        "size": "S",
+        "color": "Oat",
+        "stock": 21
+      },
+      {
+        "sku": "VL-91-M",
+        "size": "M",
+        "color": "Oat",
+        "stock": 28
+      },
+      {
+        "sku": "VL-91-L",
+        "size": "L",
+        "color": "Oat",
+        "stock": 6
+      },
+      {
+        "sku": "VL-91-XL",
+        "size": "XL",
+        "color": "Oat",
+        "stock": 13
+      }
+    ],
+    "popularity": 30,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-11",
+    "name": "Tapered chinos",
+    "brand": "North & Form",
+    "description": "A neutral twill trouser cut with room through the thigh and a narrow ankle.",
+    "category": "men",
+    "images": [
+      "https://images.pexels.com/photos/29547631/pexels-photo-29547631.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 169900,
+    "originalPrice": 224900,
+    "variants": [
+      {
+        "sku": "VL-92-XS",
+        "size": "XS",
+        "color": "Khaki",
+        "stock": 27
+      },
+      {
+        "sku": "VL-92-S",
+        "size": "S",
+        "color": "Khaki",
+        "stock": 5
+      },
+      {
+        "sku": "VL-92-M",
+        "size": "M",
+        "color": "Khaki",
+        "stock": 12
+      },
+      {
+        "sku": "VL-92-L",
+        "size": "L",
+        "color": "Khaki",
+        "stock": 19
+      },
+      {
+        "sku": "VL-92-XL",
+        "size": "XL",
+        "color": "Khaki",
+        "stock": 26
+      }
+    ],
+    "popularity": 47,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-11",
+    "name": "Tiny explorer overalls",
+    "brand": "Little Kite",
+    "description": "Bib-front dungarees with adjustable shoulder straps.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/happy-little-boy-sitting-on-bed.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 84900,
+    "originalPrice": 114900,
+    "variants": [
+      {
+        "sku": "VL-93-XS",
+        "size": "6-9M",
+        "color": "Denim",
+        "stock": 11
+      },
+      {
+        "sku": "VL-93-S",
+        "size": "9-12M",
+        "color": "Denim",
+        "stock": 18
+      },
+      {
+        "sku": "VL-93-M",
+        "size": "12-18M",
+        "color": "Denim",
+        "stock": 25
+      },
+      {
+        "sku": "VL-93-L",
+        "size": "18-24M",
+        "color": "Denim",
+        "stock": 3
+      },
+      {
+        "sku": "VL-93-XL",
+        "size": "2-3Y",
+        "color": "Denim",
+        "stock": 10
+      }
+    ],
+    "popularity": 64,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-11",
+    "name": "Tempo running shoes",
+    "brand": "Stride Works",
+    "description": "Pastel running shoes with lace fastening and a sculpted sole.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/athlete-tying-running-shoes.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/woman-athlete-tying-shoes.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 299900,
+    "originalPrice": 329900,
+    "variants": [
+      {
+        "sku": "VL-94-6",
+        "size": "6",
+        "color": "Mint",
+        "stock": 24
+      },
+      {
+        "sku": "VL-94-7",
+        "size": "7",
+        "color": "Mint",
+        "stock": 2
+      },
+      {
+        "sku": "VL-94-8",
+        "size": "8",
+        "color": "Mint",
+        "stock": 9
+      },
+      {
+        "sku": "VL-94-9",
+        "size": "9",
+        "color": "Mint",
+        "stock": 16
+      },
+      {
+        "sku": "VL-94-10",
+        "size": "10",
+        "color": "Mint",
+        "stock": 23
+      }
+    ],
+    "popularity": 81,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-11",
+    "name": "Spectrum bracelet",
+    "brand": "Atelier Nine",
+    "description": "Polished beads form a full circle of jewel tones.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/chakra-bracelet-product-shot.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 59000,
+    "originalPrice": 74900,
+    "variants": [
+      {
+        "sku": "VL-95-One size",
+        "size": "One size",
+        "color": "Multi",
+        "stock": 8
+      }
+    ],
+    "popularity": 98,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-11",
+    "name": "Long sleeve base layer",
+    "brand": "Pace Lab",
+    "description": "A fitted full sleeve top for warming up on cooler mornings.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/fitness-woman-touching-hair.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 124900,
+    "originalPrice": 169900,
+    "variants": [
+      {
+        "sku": "VL-96-XS",
+        "size": "XS",
+        "color": "White",
+        "stock": 21
+      },
+      {
+        "sku": "VL-96-S",
+        "size": "S",
+        "color": "White",
+        "stock": 28
+      },
+      {
+        "sku": "VL-96-M",
+        "size": "M",
+        "color": "White",
+        "stock": 6
+      },
+      {
+        "sku": "VL-96-L",
+        "size": "L",
+        "color": "White",
+        "stock": 13
+      },
+      {
+        "sku": "VL-96-XL",
+        "size": "XL",
+        "color": "White",
+        "stock": 20
+      }
+    ],
+    "popularity": 15,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-11",
+    "name": "Drop shoulder polo",
+    "brand": "District Supply",
+    "description": "An oversized collared tee with a long sleeve cut to the elbow.",
+    "category": "casual",
+    "images": [
+      "https://images.pexels.com/photos/26063373/pexels-photo-26063373.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 129900,
+    "originalPrice": 144900,
+    "variants": [
+      {
+        "sku": "VL-97-XS",
+        "size": "XS",
+        "color": "Stone",
+        "stock": 5
+      },
+      {
+        "sku": "VL-97-S",
+        "size": "S",
+        "color": "Stone",
+        "stock": 12
+      },
+      {
+        "sku": "VL-97-M",
+        "size": "M",
+        "color": "Stone",
+        "stock": 19
+      },
+      {
+        "sku": "VL-97-L",
+        "size": "L",
+        "color": "Stone",
+        "stock": 26
+      },
+      {
+        "sku": "VL-97-XL",
+        "size": "XL",
+        "color": "Stone",
+        "stock": 4
+      }
+    ],
+    "popularity": 32,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-11",
+    "name": "Pearl occasion lehenga",
+    "brand": "Amara Weaves",
+    "description": "Delicate embroidery runs across the pale skirt and fitted choli.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/35637857/pexels-photo-35637857.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 729900,
+    "originalPrice": 899900,
+    "variants": [
+      {
+        "sku": "VL-98-XS",
+        "size": "XS",
+        "color": "Cream",
+        "stock": 18
+      },
+      {
+        "sku": "VL-98-S",
+        "size": "S",
+        "color": "Cream",
+        "stock": 25
+      },
+      {
+        "sku": "VL-98-M",
+        "size": "M",
+        "color": "Cream",
+        "stock": 3
+      },
+      {
+        "sku": "VL-98-L",
+        "size": "L",
+        "color": "Cream",
+        "stock": 10
+      },
+      {
+        "sku": "VL-98-XL",
+        "size": "XL",
+        "color": "Cream",
+        "stock": 17
+      }
+    ],
+    "popularity": 49,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-11",
+    "name": "Amber vanity kit",
+    "brand": "Vela Beauty",
+    "description": "Travel-friendly amber bottles and a pale bar for the bathroom shelf.",
+    "category": "beauty",
+    "images": [
+      "https://images.pexels.com/photos/10574130/pexels-photo-10574130.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 64900,
+    "originalPrice": 89900,
+    "variants": [
+      {
+        "sku": "VL-99-One size",
+        "size": "One size",
+        "color": "Amber",
+        "stock": 2
+      }
+    ],
+    "popularity": 66,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "women-12",
+    "name": "Wine knit blouse",
+    "brand": "Velora Studio",
+    "description": "A round neckline and relaxed sleeves pair well with dark trousers.",
+    "category": "women",
+    "images": [
+      "https://burst.shopifycdn.com/photos/a-model-perched-on-a-stool-smiles.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 119900,
+    "originalPrice": 129900,
+    "variants": [
+      {
+        "sku": "VL-100-XS",
+        "size": "XS",
+        "color": "Burgundy",
+        "stock": 15
+      },
+      {
+        "sku": "VL-100-S",
+        "size": "S",
+        "color": "Burgundy",
+        "stock": 22
+      },
+      {
+        "sku": "VL-100-M",
+        "size": "M",
+        "color": "Burgundy",
+        "stock": 0
+      },
+      {
+        "sku": "VL-100-L",
+        "size": "L",
+        "color": "Burgundy",
+        "stock": 7
+      },
+      {
+        "sku": "VL-100-XL",
+        "size": "XL",
+        "color": "Burgundy",
+        "stock": 14
+      }
+    ],
+    "popularity": 83,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "men-12",
+    "name": "Everyday crew tee",
+    "brand": "North & Form",
+    "description": "A plain white crew with a clean ribbed neckline and close sleeves.",
+    "category": "men",
+    "images": [
+      "https://images.pexels.com/photos/28261878/pexels-photo-28261878.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 74900,
+    "originalPrice": 89900,
+    "variants": [
+      {
+        "sku": "VL-101-XS",
+        "size": "XS",
+        "color": "White",
+        "stock": 28
+      },
+      {
+        "sku": "VL-101-S",
+        "size": "S",
+        "color": "White",
+        "stock": 6
+      },
+      {
+        "sku": "VL-101-M",
+        "size": "M",
+        "color": "White",
+        "stock": 13
+      },
+      {
+        "sku": "VL-101-L",
+        "size": "L",
+        "color": "White",
+        "stock": 20
+      },
+      {
+        "sku": "VL-101-XL",
+        "size": "XL",
+        "color": "White",
+        "stock": 27
+      }
+    ],
+    "popularity": 0,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "kids-12",
+    "name": "Little skipper cap",
+    "brand": "Little Kite",
+    "description": "A soft peaked cap for outdoor play and weekend walks.",
+    "category": "kids",
+    "images": [
+      "https://burst.shopifycdn.com/photos/little-boy-ready-for-school-with-mom.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 39900,
+    "originalPrice": 54900,
+    "variants": [
+      {
+        "sku": "VL-102-XS",
+        "size": "2-3Y",
+        "color": "Grey",
+        "stock": 12
+      },
+      {
+        "sku": "VL-102-S",
+        "size": "4-5Y",
+        "color": "Grey",
+        "stock": 19
+      },
+      {
+        "sku": "VL-102-M",
+        "size": "6-7Y",
+        "color": "Grey",
+        "stock": 26
+      },
+      {
+        "sku": "VL-102-L",
+        "size": "8-9Y",
+        "color": "Grey",
+        "stock": 4
+      },
+      {
+        "sku": "VL-102-XL",
+        "size": "10-11Y",
+        "color": "Grey",
+        "stock": 11
+      }
+    ],
+    "popularity": 17,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "footwear-12",
+    "name": "Weekend canvas sneakers",
+    "brand": "Stride Works",
+    "description": "A slim off-white lace-up to wear with denim or a summer dress.",
+    "category": "footwear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/person-in-pink-and-white-sits-to-tie-their-running-shoes.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 149000,
+    "originalPrice": 164900,
+    "variants": [
+      {
+        "sku": "VL-103-6",
+        "size": "6",
+        "color": "Ivory",
+        "stock": 25
+      },
+      {
+        "sku": "VL-103-7",
+        "size": "7",
+        "color": "Ivory",
+        "stock": 3
+      },
+      {
+        "sku": "VL-103-8",
+        "size": "8",
+        "color": "Ivory",
+        "stock": 10
+      },
+      {
+        "sku": "VL-103-9",
+        "size": "9",
+        "color": "Ivory",
+        "stock": 17
+      },
+      {
+        "sku": "VL-103-10",
+        "size": "10",
+        "color": "Ivory",
+        "stock": 24
+      }
+    ],
+    "popularity": 34,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "accessories-12",
+    "name": "Minimal dial watch",
+    "brand": "Atelier Nine",
+    "description": "A black strap frames a plain white face with a fine two-hand display.",
+    "category": "accessories",
+    "images": [
+      "https://burst.shopifycdn.com/photos/white-faced-watch.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 239900,
+    "originalPrice": 294900,
+    "variants": [
+      {
+        "sku": "VL-104-One size",
+        "size": "One size",
+        "color": "Black",
+        "stock": 9
+      }
+    ],
+    "popularity": 51,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "sportswear-12",
+    "name": "Interval sports watch",
+    "brand": "Pace Lab",
+    "description": "A high-visibility wristband and digital display for timed sets.",
+    "category": "sportswear",
+    "images": [
+      "https://burst.shopifycdn.com/photos/fitness-tracker.jpg?width=1000&format=pjpg&exif=0&iptc=0",
+      "https://burst.shopifycdn.com/photos/womens-smart-watch.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 259900,
+    "originalPrice": 354900,
+    "variants": [
+      {
+        "sku": "VL-105-XS",
+        "size": "14 cm",
+        "color": "Lime",
+        "stock": 22
+      },
+      {
+        "sku": "VL-105-S",
+        "size": "15 cm",
+        "color": "Lime",
+        "stock": 0
+      },
+      {
+        "sku": "VL-105-M",
+        "size": "16 cm",
+        "color": "Lime",
+        "stock": 7
+      },
+      {
+        "sku": "VL-105-L",
+        "size": "17 cm",
+        "color": "Lime",
+        "stock": 14
+      },
+      {
+        "sku": "VL-105-XL",
+        "size": "18 cm",
+        "color": "Lime",
+        "stock": 21
+      }
+    ],
+    "popularity": 68,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "casual-12",
+    "name": "Soft fold sweatshirt",
+    "brand": "District Supply",
+    "description": "Dropped shoulders and a high fold at the neck give a relaxed shape.",
+    "category": "casual",
+    "images": [
+      "https://burst.shopifycdn.com/photos/man-in-white-and-light-tan-outfit.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+    ],
+    "price": 159000,
+    "originalPrice": 174900,
+    "variants": [
+      {
+        "sku": "VL-106-XS",
+        "size": "XS",
+        "color": "Oat",
+        "stock": 6
+      },
+      {
+        "sku": "VL-106-S",
+        "size": "S",
+        "color": "Oat",
+        "stock": 13
+      },
+      {
+        "sku": "VL-106-M",
+        "size": "M",
+        "color": "Oat",
+        "stock": 20
+      },
+      {
+        "sku": "VL-106-L",
+        "size": "L",
+        "color": "Oat",
+        "stock": 27
+      },
+      {
+        "sku": "VL-106-XL",
+        "size": "XL",
+        "color": "Oat",
+        "stock": 5
+      }
+    ],
+    "popularity": 85,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "ethnic-12",
+    "name": "Garden border saree",
+    "brand": "Amara Weaves",
+    "description": "Intricate patterned borders frame a muted green drape.",
+    "category": "ethnic",
+    "images": [
+      "https://images.pexels.com/photos/13237384/pexels-photo-13237384.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 459000,
+    "originalPrice": 564900,
+    "variants": [
+      {
+        "sku": "VL-107-XS",
+        "size": "Blouse XS",
+        "color": "Olive",
+        "stock": 19
+      },
+      {
+        "sku": "VL-107-S",
+        "size": "Blouse S",
+        "color": "Olive",
+        "stock": 26
+      },
+      {
+        "sku": "VL-107-M",
+        "size": "Blouse M",
+        "color": "Olive",
+        "stock": 4
+      },
+      {
+        "sku": "VL-107-L",
+        "size": "Blouse L",
+        "color": "Olive",
+        "stock": 11
+      },
+      {
+        "sku": "VL-107-XL",
+        "size": "Blouse XL",
+        "color": "Olive",
+        "stock": 18
+      }
+    ],
+    "popularity": 2,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  },
+  {
+    "slug": "beauty-12",
+    "name": "Daily skin duo",
+    "brand": "Vela Beauty",
+    "description": "A pair of pump bottles for a simple morning skincare routine.",
+    "category": "beauty",
+    "images": [
+      "https://images.pexels.com/photos/16008945/pexels-photo-16008945.jpeg?auto=compress&cs=tinysrgb&w=1000"
+    ],
+    "price": 59900,
+    "originalPrice": 79900,
+    "variants": [
+      {
+        "sku": "VL-108-One size",
+        "size": "One size",
+        "color": "Natural",
+        "stock": 3
+      }
+    ],
+    "popularity": 19,
+    "salesCount": 0,
+    "active": true,
+    "demonstration": true
+  }
+]

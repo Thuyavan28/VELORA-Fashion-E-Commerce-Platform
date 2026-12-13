@@ -1,0 +1,9 @@
+const router = require('express').Router();
+const Product = require('../models/Product');
+const { optionalAuth } = require('../middleware/auth');
+const { id } = require('../middleware/validate');
+const { recommendations } = require('../services/recommendationService');
+router.get('/trending', async (_req, res) => res.json({ data: await Product.find({ active: true, 'variants.stock': { $gt: 0 } }).sort({ popularity: -1, salesCount: -1 }).limit(20).lean() }));
+router.get('/products/:id', optionalAuth, async (req, res) => res.json(await recommendations(req.user?._id, id.parse(req.params.id))));
+router.get('/', optionalAuth, async (req, res) => res.json(await recommendations(req.user?._id)));
+module.exports = router;

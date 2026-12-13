@@ -1,0 +1,11 @@
+{
+  "name": "velora",
+  "private": true,
+  "scripts": {
+    "backend": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend start",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "check": "npm --prefix frontend run typecheck",
+    "build:web": "npm --prefix frontend run build:web"
+  }
+}

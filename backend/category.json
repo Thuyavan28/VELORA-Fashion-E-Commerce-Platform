@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Women",
+    "slug": "women",
+    "image": "https://burst.shopifycdn.com/photos/woman-models-against-blue-sky.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+  },
+  {
+    "name": "Men",
+    "slug": "men",
+    "image": "https://burst.shopifycdn.com/photos/urban-mens-fashion.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+  },
+  {
+    "name": "Kids",
+    "slug": "kids",
+    "image": "https://burst.shopifycdn.com/photos/hands-on-hips-girls-fashion.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+  },
+  {
+    "name": "Footwear",
+    "slug": "footwear",
+    "image": "https://burst.shopifycdn.com/photos/hightop-lighted-sneakers.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+  },
+  {
+    "name": "Accessories",
+    "slug": "accessories",
+    "image": "https://images.pexels.com/photos/22432991/pexels-photo-22432991.jpeg?auto=compress&cs=tinysrgb&w=1000"
+  },
+  {
+    "name": "Sportswear",
+    "slug": "sportswear",
+    "image": "https://burst.shopifycdn.com/photos/core-strength-fitness.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+  },
+  {
+    "name": "Casual wear",
+    "slug": "casual",
+    "image": "https://images.pexels.com/photos/11340657/pexels-photo-11340657.jpeg?auto=compress&cs=tinysrgb&w=1000"
+  },
+  {
+    "name": "Ethnic wear",
+    "slug": "ethnic",
+    "image": "https://images.pexels.com/photos/37054322/pexels-photo-37054322.jpeg?auto=compress&cs=tinysrgb&w=1000"
+  },
+  {
+    "name": "Beauty & care",
+    "slug": "beauty",
+    "image": "https://burst.shopifycdn.com/photos/makeup-brush-set.jpg?width=1000&format=pjpg&exif=0&iptc=0"
+  }
+]

@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keep Expo's temporary development indicator clear of the mobile tabs. */
+@media (max-width: 959px) {
+  .__expo_fast_refresh {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Leave vertical page scrolling and pinch zoom to the browser. */
+#velora-campaign {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* The hosted checkout can switch between a compact Pay panel and a full
+   form. Centre the actual frame and leave its full-screen backdrop in place. */
+.razorpay-container > iframe.razorpay-checkout-frame {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+@media (max-width: 959px) and (min-height: 510px) {
+  .razorpay-container > iframe.razorpay-checkout-frame {
+    max-width: min(100%, clamp(320px, calc(100% - 24px), 460px)) !important;
+    max-height: min(640px, calc(100% - 48px)) !important;
+    max-height: min(640px, calc(100dvh - 48px)) !important;
+    border-radius: 14px !important;
+  }
+}
+
+/* The provider pins its payment bar over the QR on short landscape screens.
+   Give it a full phone layout, then fit the frame inside the visible height. */
+@media (min-width: 480px) and (max-height: 419px) {
+  .razorpay-container > iframe.razorpay-checkout-frame {
+    --checkout-scale: 0.8;
+    max-width: 480px !important;
+    height: 440px !important;
+    max-height: none !important;
+    top: 50% !important;
+    bottom: auto !important;
+    margin-block: 0 !important;
+    transform: translateY(-50%) scale(var(--checkout-scale)) !important;
+    border-radius: 14px !important;
+  }
+}
+@media (min-width: 480px) and (max-height: 355px) {
+  .razorpay-container > iframe.razorpay-checkout-frame {
+    --checkout-scale: 0.7;
+  }
+}
