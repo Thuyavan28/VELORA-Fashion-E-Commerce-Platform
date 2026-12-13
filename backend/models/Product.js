@@ -24,6 +24,10 @@ const schema = new Schema({
 }, { timestamps: true });
 schema.index({ category: 1, active: 1, 'variants.stock': 1 });
 schema.index({ active: 1, popularity: -1 });
+for (const sort of [{ popularity: -1, salesCount: -1 }, { salesCount: -1, popularity: -1 }]) {
+  schema.index({ active: 1, ...sort, _id: 1 });
+  schema.index({ active: 1, category: 1, ...sort, _id: 1 });
+}
 schema.index({ active: 1, price: 1 });
 schema.index({ name: 'text', brand: 'text', description: 'text' });
 module.exports = model('Product', schema);

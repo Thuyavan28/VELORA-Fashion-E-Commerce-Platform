@@ -24,7 +24,7 @@ async function mergeActivity(userId, records) {
 async function recent(userId, excludePurchased = false) {
   let excluded = [];
   if (excludePurchased) excluded = await Order.distinct('items.productId', { userId, paymentStatus: { $in: ['paid', 'refund_pending', 'refunded'] } });
-  const records = await ProductActivity.find({ userId, productId: { $nin: excluded } }).sort({ viewedAt: -1, _id: -1 }).limit(20).populate('productId').lean();
-  return records.filter(r => r.productId?.active).map(r => ({ ...r.productId, viewedAt: r.viewedAt }));
+  const records = await ProductActivity.find({ userId, productId: { $nin: excluded } }).sort({ viewedAt: -1, _id: -1 }).limit(50).populate('productId').lean();
+  return records.filter(r => r.productId?.active).slice(0, 20).map(r => ({ ...r.productId, viewedAt: r.viewedAt }));
 }
 module.exports = { mergeActivity, recent };

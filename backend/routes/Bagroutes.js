@@ -46,9 +46,11 @@ for (const [action, itemState] of [['save', 'saved'], ['restore', 'active']]) {
     }) });
   });
 }
-router.delete('/items/:id', async (req, res) => {
-  res.json({ data: await mutate(req.user._id, req.get('Idempotency-Key'), { delete: id.parse(req.params.id) }, async session => {
-    await Bag.deleteOne({ _id: req.params.id, userId: req.user._id }, { session }); return { removed: true };
+router.delete('/items/:id', validate(z.object({ version: z.number().int().nonnegative() })), async (req, res) => {
+  res.json({ data: await mutate(req.user._id, req.get('Idempotency-Key'), { delete: id.parse(req.params.id), version: req.body.version }, async session => {
+    const result = await Bag.deleteOne({ _id: req.params.id, userId: req.user._id, version: req.body.version }, { session });
+    assert(result.deletedCount, 409, 'Bag changed. Review the item before removing it.');
+    return { removed: true };
   }) });
 });
 module.exports = router;

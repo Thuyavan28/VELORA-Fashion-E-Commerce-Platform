@@ -1,0 +1,12 @@
+{
+  "light": {
+    "label": "Light mode",
+    "base": "light",
+    "colors": {}
+  },
+  "dark": {
+    "label": "Dark mode",
+    "base": "dark",
+    "colors": {}
+  }
+}

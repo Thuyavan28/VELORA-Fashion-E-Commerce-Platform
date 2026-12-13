@@ -50,12 +50,12 @@ async function quote(userId, session) {
     if (row.itemState === 'active') {
       if (!available) issues.push({ id: row._id, type: 'stock', message: 'Product or quantity unavailable' });
       if (priceChanged) issues.push({ id: row._id, type: 'price', message: 'Price changed', currentPrice: product.price });
-      if (product) { subtotal += product.originalPrice * row.quantity; discount += (product.originalPrice - product.price) * row.quantity; }
+      if (available) { subtotal += product.originalPrice * row.quantity; discount += (product.originalPrice - product.price) * row.quantity; }
     }
     return { ...row, available, priceChanged };
   });
   const active = items.filter(i => i.itemState === 'active');
-  const shippingCharge = active.length && subtotal - discount < 199900 ? 9900 : 0;
+  const shippingCharge = active.some(i => i.available) && subtotal - discount < 199900 ? 9900 : 0;
   const totals = { subtotal, discount, shippingCharge, tax: 0, totalAmount: subtotal - discount + shippingCharge };
   const quoteToken = crypto.createHash('sha256').update(JSON.stringify({ items: active.map(i => [String(i._id), i.version, i.quantity, i.productId?.price, i.available]), totals })).digest('hex');
   return { items, totals, issues, quoteToken };

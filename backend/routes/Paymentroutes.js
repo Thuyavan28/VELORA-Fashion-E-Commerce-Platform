@@ -5,6 +5,17 @@ const { validate, id } = require('../middleware/validate');
 const { assert } = require('../utils/errors');
 const { razorpay } = require('../config/razorpay');
 const Order = require('../models/Order');
+const PaymentEvent = require('../models/PaymentEvent');
+async function logEvent(eventId, event, status) {
+  const entity = event.payload?.payment?.entity || event.payload?.refund?.entity || {};
+  const order = entity.order_id
+    ? await Order.findOne({ razorpayOrderId: entity.order_id }).select('_id').lean()
+    : entity.payment_id ? await Order.findOne({ razorpayPaymentId: entity.payment_id }).select('_id').lean() : null;
+  await PaymentEvent.updateOne({ eventId }, { $setOnInsert: {
+    eventType: event.event, status, orderId: order?._id, paymentId: entity.payment_id || entity.id,
+    audit: { amount: entity.amount, currency: entity.currency, providerStatus: entity.status }
+  } }, { upsert: true });
+}
 const { createCheckout, processPayment, verifySignature, checkDecline } = require('../services/paymentService');
 async function webhook(req, res) {
   assert(verifySignature(req.body, req.get('x-razorpay-signature'), process.env.RAZORPAY_WEBHOOK_SECRET), 400, 'Invalid webhook signature');
@@ -13,8 +24,21 @@ async function webhook(req, res) {
   const eventId = req.get('x-razorpay-event-id');
   assert(eventId && eventId.length <= 200, 400, 'Missing webhook event ID');
   if (['payment.captured', 'payment.failed'].includes(event.event)) {
-    const entity = z.object({ id: z.string(), order_id: z.string(), amount: z.number().int().nonnegative(), currency: z.literal('INR'), status: z.enum(['captured', 'failed']) }).parse(event.payload?.payment?.entity);
-    await processPayment(entity, eventId, event.event);
+    try {
+      const entity = z.object({
+        id: z.string(), method: z.string().max(40).optional(), order_id: z.string(),
+        amount: z.number().int().nonnegative(), currency: z.literal('INR'),
+        status: z.enum(['captured', 'failed'])
+      }).parse(event.payload?.payment?.entity);
+      assert(event.event === 'payment.' + entity.status, 400, 'Payment event status mismatch');
+      await processPayment(entity, eventId, event.event);
+    } catch (error) {
+      // A failed attempt must not consume the event ID needed for a valid retry.
+      await logEvent('rejected:' + eventId, event, 'rejected');
+      throw error;
+    }
+  } else {
+    await logEvent(eventId, event, 'received');
   }
   res.json({ data: { received: true } });
 }
@@ -30,7 +54,7 @@ router.post('/verify', validate(z.object({ razorpay_order_id: z.string().max(100
   assert(verifySignature(`${input.razorpay_order_id}|${input.razorpay_payment_id}`, input.razorpay_signature, process.env.RAZORPAY_KEY_SECRET), 400, 'Invalid payment signature');
   const entity = await razorpay().payments.fetch(input.razorpay_payment_id);
   assert(entity.order_id === order.razorpayOrderId && entity.id === input.razorpay_payment_id, 400, 'Payment reference mismatch');
-  res.json({ data: await processPayment(entity, `verify:${entity.id}`) });
+  res.json({ data: await processPayment(entity, `verify:${entity.id}`, 'payment.' + entity.status) });
 });
 router.post('/:id/check-decline', async (req, res) => {
   await checkDecline(req.user._id, id.parse(req.params.id));

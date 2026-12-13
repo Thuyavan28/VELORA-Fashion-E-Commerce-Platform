@@ -11,6 +11,7 @@ const schema = new Schema({
   }],
   shippingAddress: { recipientName: String, phone: String, line1: String, line2: String, city: String, state: String, postalCode: String, country: String },
   subtotal: Number, discount: Number, shippingCharge: Number, tax: Number, totalAmount: Number,
+  paymentInstrument: String,
   paymentMethod: { type: String, default: 'razorpay' },
   paymentStatus: { type: String, enum: ['pending', 'paid', 'failed', 'refund_pending', 'refunded'], default: 'pending' },
   orderStatus: { type: String, enum: ['pending_payment', 'confirmed', 'processing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled', 'return_requested', 'returned', 'refunded'], default: 'pending_payment' },
@@ -24,5 +25,7 @@ const schema = new Schema({
 schema.index({ userId: 1, requestKey: 1 }, { unique: true });
 schema.index({ userId: 1, createdAt: -1 });
 schema.index({ userId: 1, orderStatus: 1, createdAt: -1 });
+schema.index({ userId: 1, paymentStatus: 1, createdAt: -1 });
+schema.index({ userId: 1, paymentInstrument: 1, createdAt: -1 });
 schema.index({ allocation: 1, expiresAt: 1 });
 module.exports = model('Order', schema);

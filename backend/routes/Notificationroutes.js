@@ -2,6 +2,7 @@ const router = require('express').Router();
 const { z } = require('zod');
 const Notification = require('../models/Notification');
 const NotificationPreference = require('../models/NotificationPreference');
+const { protect } = require('../services/pushTokens');
 const DeviceToken = require('../models/DeviceToken');
 const { Expo } = require('../config/expo');
 const { categories, visibleNotification } = require('../services/notificationService');
@@ -23,8 +24,9 @@ router.post('/devices', validate(z.object({
   token: z.string().refine(Expo.isExpoPushToken, 'Invalid Expo push token'), platform: z.enum(['ios', 'android']),
   deviceIdentifier: z.string().max(200).optional()
 })), async (req, res) => {
-  const device = await DeviceToken.findOneAndUpdate({ token: req.body.token }, {
-    $set: { ...req.body, userId: req.user._id, sessionId: req.sessionId, isActive: true, lastActiveAt: new Date() }
+  const protectedToken = protect(req.body.token);
+  const device = await DeviceToken.findOneAndUpdate({ token: protectedToken.token }, {
+    $set: { ...req.body, ...protectedToken, userId: req.user._id, sessionId: req.sessionId, isActive: true, lastActiveAt: new Date() }
   }, { upsert: true, new: true });
   res.json({ data: { _id: device._id } });
 });
@@ -58,8 +60,11 @@ router.delete('/:id', async (req, res) => {
   res.status(204).end();
 });
 router.patch('/:id/read', async (req, res) => {
-  await Notification.updateOne({ _id: id.parse(req.params.id), userId: req.user._id }, { readAt: new Date() });
+  const row = await Notification.findOneAndUpdate({
+    ...visibleNotification, _id: id.parse(req.params.id), userId: req.user._id, status: { $ne: 'suppressed' }
+  }, { readAt: new Date() }, { new: true }).select('entityType relatedEntityId').lean();
+  if (!row) return res.status(404).json({ error: { message: 'Notification unavailable' } });
   emit(req.user._id, 'notification:read');
-  res.json({ data: { read: true } });
+  res.json({ data: { read: true, entityType: row.entityType, entityId: row.relatedEntityId } });
 });
 module.exports = router;

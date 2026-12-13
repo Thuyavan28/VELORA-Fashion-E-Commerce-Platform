@@ -5,6 +5,7 @@ const Wishlist = require('../models/Wishlist');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const Payment = require('../models/Payment');
+const PaymentEvent = require('../models/PaymentEvent');
 const ReturnRequest = require('../models/ReturnRequest');
 const { auth, admin } = require('../middleware/auth');
 const { validate, id } = require('../middleware/validate');
@@ -13,7 +14,7 @@ const { assert } = require('../utils/errors');
 const { enqueue } = require('../services/notificationService');
 const { updateStatus, transitions } = require('../services/orderService');
 const { razorpay } = require('../config/razorpay');
-const { emit } = require('../sockets');
+const { emit, catalogueChanged } = require('../sockets');
 router.use(auth, admin);
 router.patch('/products/:id', validate(z.object({
   price: z.number().int().positive().optional(), originalPrice: z.number().int().positive().optional(),
@@ -47,6 +48,7 @@ router.patch('/products/:id', validate(z.object({
     }
     return product;
   });
+  catalogueChanged();
   res.json({ data: result });
 });
 router.patch('/orders/:id/status', validate(z.object({ status: z.enum(Object.keys(transitions)), note: z.string().max(500).default('Fulfillment update') })), async (req, res) => {
@@ -66,15 +68,24 @@ router.patch('/orders/:id/status', validate(z.object({ status: z.enum(Object.key
 router.post('/payments/:id/refund', async (req, res) => {
   const payment = await Payment.findById(id.parse(req.params.id)); assert(payment, 404, 'Payment not found');
   const order = await Order.findById(payment.orderId);
-  assert(order.paymentStatus === 'refund_pending' || order.reconciliationReason, 409, 'Payment is not eligible for refund');
   if (payment.status === 'refunded') return res.json({ data: payment });
+  assert(order.paymentStatus === 'refund_pending' || order.reconciliationReason, 409, 'Payment is not eligible for refund');
   // Reconcile against the provider first, so retry after a lost response cannot create a second full refund.
   const refunds = await razorpay().payments.fetchMultipleRefund(payment.razorpayPaymentId, { count: 100 });
   let refund = payment.refundId ? await razorpay().refunds.fetch(payment.refundId) : refunds.items?.find(r => r.notes?.internalPaymentId === String(payment._id));
   if (!refund) refund = await razorpay().payments.refund(payment.razorpayPaymentId, { amount: payment.amount, notes: { internalPaymentId: String(payment._id) } });
   // A created refund is not necessarily processed. The administrator can retry reconciliation later.
-  payment.refundId = refund.id; payment.status = refund.status === 'processed' ? 'refunded' : 'refund_pending'; await payment.save();
-  if (refund.status === 'processed') await transaction(order.userId, async session => {
+  const updated = await transaction(order.userId, async session => {
+    const record = await Payment.findById(payment._id).session(session);
+    if (record.status === 'refunded') return record;
+    await PaymentEvent.updateOne({ eventId: `refund:${refund.id}:${refund.status}` }, { $setOnInsert: {
+      eventType: 'refund.' + refund.status, orderId: order._id, paymentId: payment.razorpayPaymentId,
+      status: 'recorded', audit: { amount: payment.amount, currency: payment.currency, providerStatus: refund.status }
+    } }, { upsert: true, session });
+    record.refundId = refund.id;
+    record.status = refund.status === 'processed' ? 'refunded' : 'refund_pending';
+    await record.save({ session });
+    if (record.status !== 'refunded') return record;
     const current = await Order.findById(order._id).session(session);
     if (current.razorpayPaymentId === payment.razorpayPaymentId) {
       current.paymentStatus = 'refunded'; current.orderStatus = 'refunded';
@@ -82,8 +93,10 @@ router.post('/payments/:id/refund', async (req, res) => {
       await current.save({ session });
       await ReturnRequest.updateMany({ orderId: current._id }, { status: 'completed' }, { session });
     }
+    return record;
   });
-  res.json({ data: payment });
+  emit(order.userId, 'order:updated');
+  res.json({ data: updated });
 });
 router.post('/campaigns', validate(z.object({ eventId: z.string().min(8).max(100), title: z.string().min(1).max(100), message: z.string().min(1).max(500) })), async (req, res) => {
   let queued = 0;

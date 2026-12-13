@@ -4,7 +4,7 @@ const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
 const { rateLimit } = require('express-rate-limit');
 const mongoose = require('mongoose');
-function createApp() {
+function createApp({ initialize } = {}) {
   const app = express();
   const origins = (process.env.CORS_ORIGINS || 'http://localhost:8081').split(',').map(v => v.trim());
   app.disable('x-powered-by');
@@ -19,6 +19,25 @@ function createApp() {
     next();
   });
   app.use(rateLimit({ windowMs: 60000, limit: 240, standardHeaders: 'draft-8', legacyHeaders: false }));
+  if (initialize) app.use(async (req, res, next) => {
+    try {
+      await initialize();
+    } catch (error) {
+      console.error('API initialization failed', error.name, error.code);
+      return res.status(503).json({ status: 'service_unavailable' });
+    }
+    if (['POST', 'PATCH', 'DELETE'].includes(req.method)) {
+      res.once('finish', () => {
+        if (res.statusCode < 300) {
+          const { waitUntil } = require('@vercel/functions');
+          waitUntil(require('./services/notificationService').processNotifications()
+            .catch(() => console.error('Notification dispatch failed')));
+        }
+      });
+    }
+    next();
+  });
+  app.get('/', (_req, res) => res.json({ service: 'VELORA API', health: '/health' }));
   app.post('/api/v1/payments/webhook', express.raw({ type: 'application/json', limit: '256kb' }), require('./routes/Paymentroutes').webhook);
   app.use(express.json({ limit: '100kb' }), cookieParser());
   app.use((req, res, next) => {
@@ -26,10 +45,35 @@ function createApp() {
     next();
   });
   app.get('/health', (_req, res) => res.status(mongoose.connection.readyState === 1 ? 200 : 503).json({ status: mongoose.connection.readyState === 1 ? 'ok' : 'database_unavailable' }));
-  const routes = { auth: 'User', products: 'Product', categories: 'Category', wishlist: 'Wishlist', bag: 'Bag', activity: 'Activity', preferences: 'Preference', orders: 'Order', payments: 'Payment', notifications: 'Notification', recommendations: 'Recommendation', addresses: 'Address', admin: 'Admin' };
-  for (const [path, name] of Object.entries(routes)) app.use(`/api/v1/${path}`, require(`./routes/${name}routes`));
+  app.use('/api/v1/auth', require('./routes/Userroutes'));
+  app.use('/api/v1/products', require('./routes/Productroutes'));
+  app.use('/api/v1/categories', require('./routes/Categoryroutes'));
+  app.use('/api/v1/wishlist', require('./routes/Wishlistroutes'));
+  app.use('/api/v1/bag', require('./routes/Bagroutes'));
+  app.use('/api/v1/activity', require('./routes/Activityroutes'));
+  app.use('/api/v1/preferences', require('./routes/Preferenceroutes'));
+  app.use('/api/v1/orders', require('./routes/Orderroutes'));
+  app.use('/api/v1/payments', require('./routes/Paymentroutes'));
+  app.use('/api/v1/notifications', require('./routes/Notificationroutes'));
+  app.use('/api/v1/recommendations', require('./routes/Recommendationroutes'));
+  app.use('/api/v1/addresses', require('./routes/Addressroutes'));
+  app.use('/api/v1/admin', require('./routes/Adminroutes'));
   app.use((_req, res) => res.status(404).json({ error: { message: 'Endpoint not found' } }));
   app.use(require('./middleware/errorHandler'));
   return app;
 }
-module.exports = { createApp };
+// Vercel owns the listener. Local development keeps its server and scheduled jobs.
+function createVercelServer() {
+  const { connectDatabase } = require('./config/database');
+  const { configureSockets } = require('./sockets');
+  const initialize = async () => {
+    require('./config/validateEnvironment')();
+    await connectDatabase();
+  };
+  const server = require('node:http').createServer(createApp({ initialize }));
+  configureSockets(server, (process.env.CORS_ORIGINS || 'http://localhost:8081').split(',').map(s => s.trim()), initialize);
+  return server;
+}
+module.exports = process.env.VERCEL === '1' ? createVercelServer() : createApp;
+module.exports.createApp = createApp;
+module.exports.createVercelServer = createVercelServer;

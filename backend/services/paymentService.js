@@ -4,7 +4,6 @@ const Product = require('../models/Product');
 const Bag = require('../models/Bag');
 const Address = require('../models/Address');
 const Payment = require('../models/Payment');
-const Notification = require('../models/Notification');
 const PaymentEvent = require('../models/PaymentEvent');
 const { razorpay } = require('../config/razorpay');
 const { quote } = require('./cartService');
@@ -91,15 +90,22 @@ async function processPayment(entity, eventId, eventType = 'payment.captured') {
       return order; // A failed attempt must never undo a later successful capture.
     }
     const payment = await Payment.findOne({ razorpayPaymentId: entity.id }).session(session);
-    if (payment) return order;
+    if (payment) {
+      if (order.razorpayPaymentId === entity.id && !order.paymentInstrument && entity.method) {
+        order.paymentInstrument = entity.method;
+        await order.save({ session });
+      }
+      return order;
+    }
     await Payment.create([{ userId: order.userId, orderId: order._id, razorpayOrderId: entity.order_id, razorpayPaymentId: entity.id, amount: entity.amount, currency: entity.currency, status: 'captured', verified: true }], { session });
     if (order.expiresAt < new Date() && order.allocation === 'reserved') await release(order, session);
     if (order.paymentStatus === 'paid' || order.allocation !== 'reserved') {
       order.reconciliationReason = 'Captured payment after reservation release or duplicate capture; administrator must reconcile and refund';
-      if (order.paymentStatus !== 'paid') { order.paymentStatus = 'refund_pending'; order.razorpayPaymentId = entity.id; }
+      if (order.paymentStatus !== 'paid') { order.paymentInstrument = entity.method; order.paymentStatus = 'refund_pending'; order.razorpayPaymentId = entity.id; }
       await order.save({ session });
       return order;
     }
+    order.paymentInstrument = entity.method;
     order.paymentStatus = 'paid'; order.orderStatus = 'confirmed'; order.allocation = 'committed'; order.razorpayPaymentId = entity.id;
     order.statusHistory.push({ status: 'confirmed', at: new Date(), note: 'Payment verified' });
     for (const item of order.items) {
@@ -140,12 +146,6 @@ async function expireReservations() {
     await release(order, session);
     order.orderStatus = 'cancelled'; order.paymentStatus = 'failed';
     order.statusHistory.push({ status: 'cancelled', at: new Date(), note: 'Payment reservation expired' });
-    const previousFailure = await Notification.exists({userId:order.userId, category:'payment_failure', relatedEntityId:String(order._id)}).session(session);
-    if (!previousFailure) await enqueue(order.userId, `payment-expired:${order._id}`, {
-      category:'payment_failure', title:'Payment window closed',
-      message:`The reservation for ${order.orderNumber} expired without payment confirmation. Check your order before trying again.`,
-      entityType:'order', relatedEntityId:String(order._id)
-    }, session);
     await order.save({ session });
   });
 }

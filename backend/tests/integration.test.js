@@ -1,3 +1,4 @@
+jest.mock('../config/razorpay', () => ({ razorpay: jest.fn() }));
 const { MongoMemoryReplSet } = require('mongodb-memory-server');
 const mongoose = require('mongoose');
 const request = require('supertest');
@@ -45,6 +46,12 @@ beforeAll(async () => {
 });
 afterAll(async () => { sockets?.close(); server?.close(); await mongoose.disconnect(); await repl?.stop(); });
 
+test('invalid JSON never echoes submitted fragments', async () => {
+  const result = await request(app).post('/api/v1/auth/register').type('json').send('{"email":"private-example" ');
+  expect(result.status).toBe(400);
+  expect(result.body).toEqual({ error: { message: 'Invalid JSON' } });
+});
+
 test('authentication, duplicate email, password privacy, invalid credentials and ownership', async () => {
   expect((await authed('get', '/auth/me')).body.data.passwordHash).toBeUndefined();
   expect((await request(app).post('/api/v1/auth/login').send({ email: 'shopper@example.com', password: 'wrong-password' })).status).toBe(401);
@@ -72,6 +79,9 @@ test('activity merge keeps latest timestamp, 50 unique records, latest 20 and re
   recent = await authed('get', '/activity/recently-viewed');
   expect(recent.body.data[0]._id).toBe(String(products[10]._id));
   expect(new Set(recent.body.data.map(p => p._id)).size).toBe(20);
+  await Product.updateOne({ _id: products[10]._id }, { active: false });
+  expect((await authed('get', '/activity/recently-viewed')).body.data).toHaveLength(20);
+  await Product.updateOne({ _id: products[10]._id }, { active: true });
 });
 test('theme version conflict and server restoration', async () => {
   expect((await authed('get', '/preferences')).body.data.theme).toBe('system');
@@ -131,7 +141,7 @@ test('transactional checkout, duplicate capture, totals, snapshots, stock and pu
   expect(checkout.totalAmount).toBe(quote.totals.totalAmount);
   await createCheckout(user._id, { addressId: address._id, quoteToken: quote.quoteToken }, requestId, provider);
   expect(provider.orders.create).toHaveBeenCalledTimes(1);
-  const entity = { id: 'pay_test_1', order_id: checkout.razorpayOrderId, amount: checkout.totalAmount, currency: 'INR', status: 'captured' };
+  const entity = { id: 'pay_test_1', method: 'upi', order_id: checkout.razorpayOrderId, amount: checkout.totalAmount, currency: 'INR', status: 'captured' };
   await expect(processPayment({ ...entity, amount: 1 }, 'bad-amount')).rejects.toThrow('mismatch');
   const declined = { ...entity, id:'declined-1', status:'failed' };
   provider.orders.fetchPayments = jest.fn(async () => ({ items: [declined] }));
@@ -169,11 +179,19 @@ test('webhook raw-body signature, duplicate delivery and invalid payment verific
   expect((await request(app).post('/api/v1/payments/webhook').set('Content-Type', 'application/json').set('x-razorpay-signature', '0'.repeat(64)).send(raw)).status).toBe(400);
   for (let i = 0; i < 2; i++) expect((await request(app).post('/api/v1/payments/webhook').set('Content-Type', 'application/json').set('x-razorpay-signature', signature).set('x-razorpay-event-id', 'webhook-1').send(raw)).status).toBe(200);
   expect(await PaymentEvent.countDocuments({ eventId: 'webhook-1' })).toBe(1);
+  const authorized = JSON.stringify({ event: 'payment.authorized', payload: { payment: { entity: { ...event.payload.payment.entity, status: 'authorized' } } } });
+  const proof = crypto.createHmac('sha256', process.env.RAZORPAY_WEBHOOK_SECRET).update(authorized).digest('hex');
+  for (let i = 0; i < 2; i++) await request(app).post('/api/v1/payments/webhook')
+    .set('Content-Type', 'application/json').set('x-razorpay-signature', proof)
+    .set('x-razorpay-event-id', 'auth-audit').send(authorized).expect(200);
+  expect(await PaymentEvent.countDocuments({ eventType: 'payment.authorized' })).toBe(1);
   expect((await authed('post', '/payments/verify').send({ razorpay_order_id: 'order_test_1', razorpay_payment_id: 'pay_test_1', razorpay_signature: '0'.repeat(64) })).status).toBe(400);
 });
 test('order pagination, invoice PDF, reorder, cancellation and invalid return', async () => {
   const history = await authed('get', '/orders?limit=1&status=confirmed&paymentMethod=razorpay');
   expect(history.body.meta.total).toBe(1);
+  expect((await authed('get', '/orders?paymentMethod=upi')).body.meta.total).toBe(1);
+  expect((await authed('get', '/orders?paymentMethod=card')).body.meta.total).toBe(0);
   const pdf = await authed('get', `/orders/${paidOrder._id}/invoice`);
   expect(pdf.status).toBe(200); expect(pdf.headers['content-type']).toContain('application/pdf');
   expect(pdf.body.subarray(0, 4).toString()).toBe('%PDF');
@@ -188,6 +206,7 @@ test('inbox deletion is private, idempotent and prevents queued delivery or even
   const before = (await authed('get', '/notifications')).body.meta.unread;
   const notice = await enqueue(user._id, 'offer:delete', payload);
   const other = await enqueue(new mongoose.Types.ObjectId(), 'offer:delete', payload);
+  await enqueue(user._id, 'payment-expired:legacy', { ...payload, category: 'payment_failure' });
   expect((await authed('get', '/notifications')).body.meta.unread).toBe(before + 1);
   for (const row of [notice, notice, other]) {
     expect((await authed('delete', `/notifications/${row._id}`)).status).toBe(204);
@@ -203,7 +222,7 @@ test('reservation expiration restores stock; late captured payment enters reconc
   const order = await createCheckout(user._id, { addressId: address._id, quoteToken: quote.quoteToken, acceptPriceChanges: true }, key(), { orders: { create: async input => ({ ...input, id: 'order_expired' }) } });
   await Order.updateOne({ _id: order._id }, { expiresAt: new Date(0) });
   await expireReservations();
-  expect(await Notification.countDocuments({ relatedEntityId: String(order._id), category:'payment_failure', title:'Payment window closed' })).toBe(1);
+  expect(await Notification.countDocuments({ relatedEntityId: String(order._id), category:'payment_failure', title:'Payment window closed' })).toBe(0);
   const late = await processPayment({ id: 'pay_late', order_id: 'order_expired', amount: order.totalAmount, currency: 'INR', status: 'captured' }, 'late');
   expect(late.paymentStatus).toBe('refund_pending'); expect(late.allocation).toBe('released');
 });
@@ -229,15 +248,25 @@ test('notifications: registration, preference suppression, invalid token, receip
   await authed('patch', '/notifications/preferences').send({ categories: { promotion: false } });
   await enqueue(user._id, 'promo-test', { category: 'promotion', title: 'Sale', message: 'New collection' });
   await enqueue(user._id, 'promo-test', { category: 'promotion', title: 'Sale', message: 'New collection' });
+  await enqueue(user._id, 'receipt-test', { category: 'shipped', title: 'Shipped', message: 'On the way' });
   const client = {
     chunkPushNotifications: messages => [messages], sendPushNotificationsAsync: async messages => messages.map(() => ({ status: 'ok', id: 'ticket-1' })),
     chunkPushNotificationReceiptIds: ids => [ids], getPushNotificationReceiptsAsync: async () => ({ 'ticket-1': { status: 'error', details: { error: 'DeviceNotRegistered' } } })
   };
   await processNotifications(client);
   expect((await Notification.findOne({ eventId: 'promo-test' })).status).toBe('suppressed');
+  const sent = await Notification.findOne({ eventId: 'receipt-test' });
+  expect(sent.deliveries[0].token).toMatch(/^[a-f0-9]{64}$/);
+  expect((await DeviceToken.findOne()).token).toBe(sent.deliveries[0].token);
+  await authed('delete', '/notifications/' + sent._id);
   await Notification.updateMany({ status: 'submitted' }, { updatedAt: new Date(Date.now() - 20 * 60000) }, { timestamps: false });
   await processReceipts(client);
-  expect((await DeviceToken.findOne()).isActive).toBe(false);
+  const checked = await Notification.findById(sent._id);
+  expect(checked.status).toBe('failed');
+  expect(checked.deliveries[0].submittedAt).toBeInstanceOf(Date);
+  expect(checked.deliveries[0].receiptAt).toBeInstanceOf(Date);
+  expect(checked.deliveries[0].error).toBe('DeviceNotRegistered');
+  expect(await DeviceToken.countDocuments()).toBe(0);
   expect(await Notification.countDocuments({ eventId: 'promo-test' })).toBe(1);
   expect((await authed('get','/notifications')).body.data.some(n => n.title === 'Sale')).toBe(false);
 });
@@ -329,4 +358,105 @@ test('new offers reach the private socket, unread counts and mark-read stay in s
     await read;
     expect((await authed('get','/notifications')).body.meta.unread).toBe(0);
   } finally { socket.disconnect(); }
+});
+
+test('a stale removal cannot drop a newer quantity and sold out rows contribute nothing', async () => {
+  const input = { productId: products[15].id, variantId: products[15].variants[0].id, quantity: 1 };
+  await Bag.deleteMany({ userId: user._id });
+  const row = (await authed('post','/bag/items').set('Idempotency-Key',key()).send(input).expect(200)).body.data;
+  const path = '/bag/items/' + row._id;
+  const updated = (await authed('patch',path).set('Idempotency-Key',key()).send({quantity:3, version:row.version}).expect(200)).body.data;
+  await authed('delete',path).set('Idempotency-Key',key()).send({version:row.version}).expect(409);
+  await authed('delete',path).set('Idempotency-Key',key()).expect(400);
+  await Product.updateOne({_id:input.productId},{'variants.0.stock':0});
+  const quote = (await authed('get','/bag')).body.data;
+  expect(quote.items[0].quantity).toBe(3);
+  expect(quote.totals.totalAmount).toBe(0);
+  expect(quote.issues[0].type).toBe('stock');
+  await authed('delete',path).set('Idempotency-Key',key()).send({version:updated.version}).expect(200);
+});
+test('recent purchase exclusion spans more than 100 orders', async () => {
+  const owner = new mongoose.Types.ObjectId();
+  const target = products[12]._id;
+  await Product.updateOne({_id:target},{popularity:100000,active:true});
+  await Order.insertMany(Array.from({length:101},(_,i)=>({
+    userId:owner, paymentStatus:'paid', createdAt:new Date(Date.now()-i*60000),
+    requestKey:key(),invoiceNumber:key(),orderNumber:key(),items:[{productId:i===100?target:products[13]._id}]
+  })));
+  const result = await require('../services/recommendationService').recommendations(owner);
+  expect(result.data.length).toBeGreaterThan(0);
+  expect(result.data.some(p=>String(p._id)===String(target))).toBe(false);
+});
+
+test('refund reconciliation records one audit entry on replay', async () => {
+  const payment = await require('../models/Payment').findOne({ razorpayPaymentId:'pay_test_1' });
+  const refund = jest.fn(async () => ({id:'rfnd_test',status:'processed'}));
+  require('../config/razorpay').razorpay.mockReturnValue({
+    payments: { fetchMultipleRefund: async () => ({items:[]}), refund }
+  });
+  for (let i=0; i<2; i++) await authed('post','/admin/payments/' + payment.id + '/refund').send({}).expect(200);
+  expect(refund).toHaveBeenCalledTimes(1);
+  expect(await PaymentEvent.countDocuments({eventId:'refund:rfnd_test:processed'})).toBe(1);
+});
+
+test('legacy push addresses migrate once and stay out of delivery logs', async () => {
+  const {migrateTokens,reveal} = require('../services/pushTokens');
+  const token = 'ExponentPushToken[legacy-test]';
+  const old = await DeviceToken.create({userId:user._id, token});
+  const notice = await Notification.create({userId:user._id,eventId:'old-push',status:'accepted',deliveries:[{token,status:'accepted'}]});
+  await migrateTokens();
+  await migrateTokens();
+  const protectedDevice = await DeviceToken.findById(old._id).select('+encryptedToken');
+  expect(reveal(protectedDevice)).toBe(token);
+  expect(protectedDevice.token).not.toBe(token);
+  expect((await Notification.findById(notice._id)).deliveries[0].token).toBe(protectedDevice.token);
+});
+
+test('notification taps return only the active shopper’s stored destination', async () => {
+  const data = { category: 'shipped', title: 'Sent', message: 'In transit',
+    entityType: 'order', relatedEntityId: String(paidOrder._id) };
+  const mine = await enqueue(user._id, 'own-tap', data);
+  const other = await enqueue(new mongoose.Types.ObjectId(), 'foreign-tap', data);
+  const tap = row => authed('patch', '/notifications/' + row.id + '/read');
+  const result = await tap(mine).expect(200);
+  expect(result.body.data).toEqual({read:true,entityType:'order',entityId:String(paidOrder._id)});
+  await tap(other).expect(404);
+  expect((await Notification.findById(other._id)).readAt).toBeFalsy();
+  await authed('delete','/notifications/'+mine.id).expect(204);
+  await tap(mine).expect(404);
+});
+
+test('receipt retry preserves the failed ticket and records the successful replacement separately', async () => {
+  const owner = new mongoose.Types.ObjectId();
+  await DeviceToken.create({userId:owner,...require('../services/pushTokens').protect('ExponentPushToken[retry-device]')});
+  const row = await enqueue(owner, 'receipt-retry', {category:'shipped',title:'Shipped',message:'On the way'});
+  let counter = 0;
+  const provider = {
+    chunkPushNotifications: list => list.length ? [list] : [],
+    sendPushNotificationsAsync: async list => list.map(() => ({status:'ok',id:'attempt-'+(++counter)})),
+    chunkPushNotificationReceiptIds: ids => [ids],
+    getPushNotificationReceiptsAsync: async ids => Object.fromEntries(ids.map(id => [id,
+      counter === first ? {status:'error',details:{error:'MessageRateExceeded'}} : {status:'ok'}]))
+  };
+  const age = () => Notification.updateOne({_id:row._id},{updatedAt:new Date(Date.now()-16*60000)},{timestamps:false});
+  await processNotifications(provider);
+  const first = counter;
+  const original = (await Notification.findById(row._id)).deliveries[0].ticketId;
+  await age();
+  await processReceipts(provider);
+  await Notification.updateOne({_id:row._id},{nextAttemptAt:new Date(0)});
+  await processNotifications(provider);
+  await age();
+  await processReceipts(provider);
+  const saved = await Notification.findById(row._id);
+  const d = saved.deliveries[0];
+  expect(saved.status).toBe('accepted');
+  expect(d.attempts).toBe(2);
+  expect(d.ticketId).not.toBe(original);
+  expect(d.previousAttempts).toHaveLength(1);
+  expect(d.previousAttempts[0].ticketId).toBe(original);
+  expect(d.previousAttempts[0].error).toBe('MessageRateExceeded');
+  expect(d.previousAttempts[0].receiptAt).toBeInstanceOf(Date);
+  expect(d.receiptAt).toBeInstanceOf(Date);
+  expect(d.error).toBeUndefined();
 });

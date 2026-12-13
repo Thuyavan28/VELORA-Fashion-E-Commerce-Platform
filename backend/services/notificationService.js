@@ -1,10 +1,12 @@
 const Notification = require('../models/Notification');
 const NotificationPreference = require('../models/NotificationPreference');
 const DeviceToken = require('../models/DeviceToken');
+const { reveal } = require('./pushTokens');
 const { expo, Expo } = require('../config/expo');
 const { z } = require('zod');
 const { emit } = require('../sockets');
-const visibleNotification = { deletedAt: null };
+// Retain event keys for deduplication, including legacy reservation expiries.
+const visibleNotification = { deletedAt: null, eventId: { $not: /^payment-expired:/ } };
 const categories = ['order_confirmation', 'payment_success', 'payment_failure', 'processing', 'shipped', 'out_for_delivery', 'delivered', 'price_drop', 'back_in_stock', 'promotion', 'abandoned_cart'];
 const payload = z.object({
   category: z.enum(categories), title: z.string().min(1).max(100), message: z.string().min(1).max(500),
@@ -32,26 +34,52 @@ async function processNotifications(client = expo) {
           id: String(row._id), category: row.category, title: row.title
         });
       }
-      if (!row.deliveries.length) {
-        const devices = await DeviceToken.find({ userId: row.userId, isActive: true }).lean();
-        row.deliveries = devices.filter(d => Expo.isExpoPushToken(d.token)).map(d => ({ token: d.token, status: 'queued', attempts: 0 }));
+      // Recheck ownership and logout on each retry. Store only fingerprints in the log.
+      const devices = await DeviceToken.find({ userId: row.userId, isActive: true }).select('+encryptedToken').lean();
+      const addresses = new Map(devices.map(d => [d.token, reveal(d)]));
+      if (!row.deliveries.length) row.deliveries = devices.map(d => ({ token: d.token, status: 'queued', attempts: 0 }));
+      for (const delivery of row.deliveries) {
+        if (delivery.status === 'queued' && !Expo.isExpoPushToken(addresses.get(delivery.token) || '')) {
+          delivery.status = 'failed';
+          delivery.error = 'Device unavailable';
+        }
       }
       const pending = row.deliveries.filter(d => d.status === 'queued');
       if (!row.deliveries.length) row.status = 'in_app_only';
       for (const chunk of client.chunkPushNotifications(pending.map(d => ({
-        to: d.token, title: row.title, body: row.message, sound: 'default', channelId: 'shopping', priority: 'high',
+        to: addresses.get(d.token), title: row.title, body: row.message, sound: 'default', channelId: 'shopping', priority: 'high',
         data: { notificationId: String(row._id), entityId: row.relatedEntityId, entityType: row.entityType }
       })))) {
-        const tickets = await client.sendPushNotificationsAsync(chunk);
+        const batch = chunk.map(message => pending.find(d => addresses.get(d.token) === message.to));
+        for (const d of batch) {
+          if (d.lastAttemptAt) {
+            d.previousAttempts.push({ ticketId: d.ticketId, submittedAt: d.submittedAt,
+              receiptAt: d.receiptAt, lastAttemptAt: d.lastAttemptAt, error: d.error });
+          }
+          d.attempts++;
+          d.lastAttemptAt = new Date();
+          d.ticketId = d.submittedAt = d.receiptAt = d.error = undefined;
+          d.receiptChecked = false;
+        }
+        let tickets;
+        try {
+          tickets = await client.sendPushNotificationsAsync(chunk);
+        } catch {
+          for (const d of batch) {
+            d.error = 'Push transport failed';
+            if (d.attempts >= 5) d.status = 'failed';
+          }
+          throw new Error('Push transport failed');
+        }
         for (let i = 0; i < chunk.length; i++) {
-          const delivery = row.deliveries.find(d => d.token === chunk[i].to);
-          const ticket = tickets[i]; delivery.attempts++;
-          if (ticket.status === 'ok') { delivery.status = 'submitted'; delivery.ticketId = ticket.id; }
+          const delivery = batch[i];
+          const ticket = tickets[i];
+          if (ticket.status === 'ok') { delivery.status = 'submitted'; delivery.ticketId = ticket.id; delivery.submittedAt = new Date(); delivery.error = undefined; }
           else {
-            delivery.error = ticket.details?.error || ticket.message;
+            delivery.error = ticket.details?.error || 'Push ticket rejected';
             if (ticket.details?.error === 'DeviceNotRegistered') {
               delivery.status = 'failed';
-              await DeviceToken.updateOne({ token: delivery.token, userId: row.userId }, { isActive: false });
+              await DeviceToken.deleteOne({ token: delivery.token, userId: row.userId });
             } else delivery.status = delivery.attempts < 5 ? 'queued' : 'failed';
           }
         }
@@ -62,8 +90,8 @@ async function processNotifications(client = expo) {
       row.nextAttemptAt = new Date(Date.now() + Math.min(3600000, 30000 * 2 ** row.attempts));
       row.lockedUntil = undefined;
       await row.save();
-    } catch (error) {
-      row.errorReason = error.message;
+    } catch {
+      row.errorReason = 'Notification dispatch failed';
       row.status = row.attempts >= 5 ? 'failed' : 'queued';
       row.nextAttemptAt = new Date(Date.now() + 60000 * row.attempts);
       row.lockedUntil = undefined;
@@ -72,25 +100,30 @@ async function processNotifications(client = expo) {
   }
 }
 async function processReceipts(client = expo) {
-  const rows = await Notification.find({ ...visibleNotification, status: 'submitted', updatedAt: { $lt: new Date(Date.now() - 15 * 60000) } }).limit(100);
+  const rows = await Notification.find({ 'deliveries.status': 'submitted', updatedAt: { $lt: new Date(Date.now() - 15 * 60000) } }).limit(100);
   for (const row of rows) {
     const pending = row.deliveries.filter(d => d.ticketId && !d.receiptChecked);
     for (const chunk of client.chunkPushNotificationReceiptIds(pending.map(d => d.ticketId))) {
       const receipts = await client.getPushNotificationReceiptsAsync(chunk);
       for (const delivery of pending) {
+        if (!chunk.includes(delivery.ticketId)) continue;
         const receipt = receipts[delivery.ticketId];
         if (!receipt) {
-          if (Date.now() - row.createdAt.getTime() > 86400000) { delivery.status = 'failed'; delivery.error = 'Receipt unavailable after 24 hours'; delivery.receiptChecked = true; }
+          if (Date.now() - (delivery.submittedAt || row.createdAt).getTime() > 86400000) { delivery.status = 'failed'; delivery.error = 'Receipt unavailable after 24 hours'; delivery.receiptChecked = true; }
           continue;
         }
         delivery.receiptChecked = true;
+        delivery.receiptAt = new Date();
         delivery.status = receipt.status === 'ok' ? 'accepted' : 'failed';
         if (receipt.status === 'error') {
-          delivery.error = receipt.details?.error || receipt.message;
-          if (receipt.details?.error === 'DeviceNotRegistered') await DeviceToken.updateOne({ token: delivery.token, userId: row.userId }, { isActive: false });
-          else if (delivery.attempts < 5) { delivery.status = 'queued'; delivery.receiptChecked = false; delivery.ticketId = undefined; }
+          delivery.error = receipt.details?.error || 'Push receipt rejected';
+          if (receipt.details?.error === 'DeviceNotRegistered') await DeviceToken.deleteOne({ token: delivery.token, userId: row.userId });
+          else if (!row.deletedAt && delivery.attempts < 5) { delivery.status = 'queued'; }
         }
       }
+    }
+    if (row.deletedAt) {
+      for (const d of row.deliveries) if (d.status === 'queued') d.status = 'failed';
     }
     row.status = row.deliveries.some(d => d.status === 'queued') ? 'queued' : row.deliveries.some(d => d.status === 'submitted') ? 'submitted' : row.deliveries.some(d => d.status === 'accepted') ? 'accepted' : 'failed';
     row.nextAttemptAt = new Date(Date.now() + 60000);
