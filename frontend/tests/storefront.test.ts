@@ -42,6 +42,11 @@ test.each([
   }
 });
 
+test('bag and inbox controls can keep a neutral fill in both themes', () => {
+  expect(light.buttonNeutral).toBe('#64748B');
+  expect(dark.buttonNeutral).toBe('#27272A');
+});
+
 test('light actions use orange while navigation rows stay light and dark mode stays neutral', () => {
   expect(light.buttonSecondary).toBe('#FF4C2B');
   expect(light.menuSurface).toBe(light.surface);

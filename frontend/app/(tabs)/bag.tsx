@@ -25,6 +25,8 @@ import { notify, Sheet } from '../../components/common/Feedback';
 import { api, errorMessage, mutationHeaders, queryClient } from '../../services/api';
 import type { BagItem } from '../../types';
 
+const bagActionColor = '#FF4C2B';
+
 function BagRow({ item }: { item: BagItem }) {
   const { width, fontScale } = useWindowDimensions();
   const wide = width >= 900;
@@ -157,7 +159,7 @@ function BagRow({ item }: { item: BagItem }) {
                   <Button
                     title="Remove"
                     compact
-                    secondary
+                    secondary="neutral"
                     disabled={removing}
                     onPress={() => update({ action: 'remove' })}
                     icon={<Trash2 size={15} color={colors.onPrimary} />}
@@ -175,7 +177,7 @@ function BagRow({ item }: { item: BagItem }) {
           <Button
             title="Remove saved item"
             compact
-            secondary
+            secondary="neutral"
             disabled={removing}
             onPress={() => update({ action: 'remove' })}
           />
@@ -205,7 +207,7 @@ function BagRow({ item }: { item: BagItem }) {
                     justifyContent: 'center',
                     backgroundColor: pending?.action === action && action !== 'variant'
                       ? colors.buttonDisabled
-                      : colors.buttonSecondary,
+                      : action === 'restore' ? colors.buttonNeutral : bagActionColor,
                     borderRadius: radius.md,
                     paddingVertical: 8,
                     paddingHorizontal: 5,
@@ -237,7 +239,7 @@ function BagRow({ item }: { item: BagItem }) {
                 key={v._id}
                 title={`${v.size} / ${v.color}`}
                 compact
-                secondary={v._id !== item.variantId}
+                secondary={v._id !== item.variantId && 'neutral'}
                 disabled={v.stock < item.quantity || pending?.variantId === v._id}
                 onPress={() => update({ action: 'variant', variantId: v._id })}
               />
@@ -299,7 +301,7 @@ export default function Bag() {
                     icon={<ArrowRight size={18} color={colors.onPrimary} />}
                   />
                   <Button
-                    secondary
+                    secondary="neutral"
                     compact
                     title="Continue exploring the collections"
                     onPress={() => router.push('/(tabs)/categories')}

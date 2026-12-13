@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
+import { Sheet } from '../components/common/Feedback';
 import { router } from 'expo-router';
 import { useInbox } from '../hooks/useInbox';
 import { Screen, AuthGate, T, Button, Panel, Loading, Message } from '../components/common/UI';
 import { useTheme } from '../context/ThemeContext';
-import { Bell, CircleCheck, CircleAlert, Tag } from 'lucide-react-native';
+import { Bell, CircleCheck, CircleAlert, Tag, X } from 'lucide-react-native';
 import { api, queryClient } from '../services/api';
 import type { Notice } from '../types';
 export default function Notifications() {
@@ -12,6 +13,30 @@ export default function Notifications() {
   const [page, setPage] = useState(1);
   const [error, setError] = useState<unknown>();
   const query = useInbox(page);
+  const [selected, setSelected] = useState<Notice>();
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<unknown>();
+  const cancel = () => {
+    if (!deleting) {
+      setSelected(undefined);
+      setDeleteError(undefined);
+    }
+  };
+  const remove = async () => {
+    if (!selected || deleting) return;
+    setDeleting(true);
+    setDeleteError(undefined);
+    try {
+      await api.delete(`/notifications/${selected._id}`);
+      if (page > 1 && query.data?.data.length === 1) setPage(page - 1);
+      setSelected(undefined);
+      await queryClient.invalidateQueries({ queryKey: ['notifications'] });
+    } catch (err) {
+      setDeleteError(err);
+    } finally {
+      setDeleting(false);
+    }
+  };
   const unread = query.data?.meta.unread ?? 0;
   const open = async (notice: Notice) => {
     await api.patch(`/notifications/${notice._id}/read`);
@@ -32,14 +57,14 @@ export default function Notifications() {
           <Button
             compact
             title="Preferences"
-            secondary
+            secondary="neutral"
             onPress={() => router.push('/settings/notifications')}
           />
           <Button
             title="Mark all as read"
             compact
             disabled={!unread}
-            secondary
+            secondary="neutral"
             onPress={() => {
               void api
                 .patch('/notifications/read-all')
@@ -54,7 +79,7 @@ export default function Notifications() {
           <Message error={query.error} />
         ) : !query.data?.data.length ? (
           <Panel>
-            <T variant="heading">Youâ€™re all caught up</T>
+            <T variant="heading">You’re all caught up</T>
             <T muted>Your order updates and shopping alerts will appear here.</T>
           </Panel>
         ) : (
@@ -71,47 +96,81 @@ export default function Notifications() {
                   ? colors.promotion
                   : colors.link;
             return (
-              <Panel
+              <Pressable
                 key={n._id}
-                style={{ borderLeftWidth: n.readAt ? 0 : 3, borderLeftColor: colors.primary }}
+                accessible={false}
+                delayLongPress={500}
+                onTouchEnd={(event) => {
+                  // Mobile browsers may send a second click to the dialog under the finger.
+                  if (Platform.OS === 'web' && selected?._id === n._id) event.preventDefault();
+                }}
+                onLongPress={() => setSelected(n)}
               >
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                  <Icon size={22} color={color} />
-                  <T variant="heading" style={{ flex: 1, fontSize: 20, lineHeight: 26 }}>
-                    {n.title}
+                <Panel
+                  style={{ borderLeftWidth: n.readAt ? 0 : 3, borderLeftColor: colors.primary }}
+                >
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <Icon size={22} color={color} />
+                    <T variant="heading" style={{ flex: 1, fontSize: 20, lineHeight: 26 }}>
+                      {n.title}
+                    </T>
+                    {!n.readAt && (
+                      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary }} />
+                    )}
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`Delete notification: ${n.title}`}
+                      onPress={() => setSelected(n)}
+                      style={({ pressed }) => ({
+                        width: 44, height: 44, marginRight: -10, marginVertical: -6,
+                        alignItems: 'center', justifyContent: 'center',
+                        borderRadius: 22, backgroundColor: pressed ? colors.input : 'transparent',
+                      })}
+                    >
+                      <X size={20} color={colors.muted} />
+                    </Pressable>
+                  </View>
+                  <T>{n.message}</T>
+                  <T variant="caption" muted>
+                    {new Date(n.createdAt).toLocaleString()}
                   </T>
-                  {!n.readAt && (
-                    <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.primary }} />
-                  )}
-                </View>
-                <T>{n.message}</T>
-                <T variant="caption" muted>
-                  {new Date(n.createdAt).toLocaleString()}
-                </T>
-                <Button
-                  title={n.entityType ? 'View details' : n.readAt ? 'Read' : 'Mark as read'}
-                  secondary
-                  disabled={!!n.readAt && !n.entityType}
-                  onPress={() => {
-                    void open(n).catch(setError);
-                  }}
-                />
-              </Panel>
+                  <Button
+                    title={n.entityType ? 'View details' : n.readAt ? 'Read' : 'Mark as read'}
+                    secondary="neutral"
+                    disabled={!!n.readAt && !n.entityType}
+                    onPress={() => {
+                      void open(n).catch(setError);
+                    }}
+                  />
+                </Panel>
+              </Pressable>
             );
           })
         )}
         {error ? <Message error={error} /> : null}
         {(query.data?.meta.pages ?? 0) > 1 && (
           <View style={{ flexDirection: 'row', gap: spacing.md }}>
-            <Button title="Previous" secondary disabled={page === 1} onPress={() => setPage((p) => p - 1)} />
+            <Button title="Previous" secondary="neutral" disabled={page === 1} onPress={() => setPage((p) => p - 1)} />
             <Button
               title="Next"
-              secondary
+              secondary="neutral"
               disabled={page >= (query.data?.meta.pages || 1)}
               onPress={() => setPage((p) => p + 1)}
             />
           </View>
         )}
+        <Sheet centered open={!!selected} title="Delete notification?" close={cancel}>
+          <T muted numberOfLines={2}>{selected?.title}</T>
+          {deleteError ? <Message error={deleteError} /> : null}
+          <View style={{ flexDirection: 'row', gap: spacing.md }}>
+            <View style={{ flex: 1 }}>
+              <Button secondary="neutral" title="Cancel" disabled={deleting} onPress={cancel} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Button title="Delete" loading={deleting} onPress={() => void remove()} />
+            </View>
+          </View>
+        </Sheet>
       </AuthGate>
     </Screen>
   );

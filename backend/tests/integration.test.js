@@ -183,6 +183,21 @@ test('order pagination, invoice PDF, reorder, cancellation and invalid return', 
   expect(cancel.body.data.orderStatus).toBe('cancelled'); expect(cancel.body.data.paymentStatus).toBe('refund_pending');
   expect((await authed('post', `/orders/${paidOrder._id}/cancel`).send({ reason: 'Ordered wrong size' })).status).toBe(200);
 });
+test('inbox deletion is private, idempotent and prevents queued delivery or event replay', async () => {
+  const payload = { category: 'promotion', title: 'Offer', message: 'New offer' };
+  const before = (await authed('get', '/notifications')).body.meta.unread;
+  const notice = await enqueue(user._id, 'offer:delete', payload);
+  const other = await enqueue(new mongoose.Types.ObjectId(), 'offer:delete', payload);
+  expect((await authed('get', '/notifications')).body.meta.unread).toBe(before + 1);
+  for (const row of [notice, notice, other]) {
+    expect((await authed('delete', `/notifications/${row._id}`)).status).toBe(204);
+  }
+  expect((await Notification.findById(other._id)).deletedAt).toBeFalsy();
+  await enqueue(user._id, 'offer:delete', payload);
+  expect((await authed('get', '/notifications')).body.meta.unread).toBe(before);
+  await processNotifications();
+  expect((await Notification.findById(notice._id)).attempts).toBe(0);
+});
 test('reservation expiration restores stock; late captured payment enters reconciliation', async () => {
   const quote = (await authed('post', '/bag/validate')).body.data;
   const order = await createCheckout(user._id, { addressId: address._id, quoteToken: quote.quoteToken, acceptPriceChanges: true }, key(), { orders: { create: async input => ({ ...input, id: 'order_expired' }) } });

@@ -4,7 +4,7 @@ const Notification = require('../models/Notification');
 const NotificationPreference = require('../models/NotificationPreference');
 const DeviceToken = require('../models/DeviceToken');
 const { Expo } = require('../config/expo');
-const { categories } = require('../services/notificationService');
+const { categories, visibleNotification } = require('../services/notificationService');
 const { emit } = require('../sockets');
 const { auth } = require('../middleware/auth');
 const { validate, id } = require('../middleware/validate');
@@ -41,13 +41,21 @@ router.get('/', async (req, res) => {
   const { page, limit } = pagination.parse(req.query);
   const preferences = await NotificationPreference.findOne({ userId: req.user._id });
   const muted = categories.filter(category => preferences?.categories.get(category) === false);
-  const where = { userId: req.user._id, status: { $ne: 'suppressed' },
+  const where = { ...visibleNotification, userId: req.user._id, status: { $ne: 'suppressed' },
     $or: [{ status: { $ne: 'queued' } }, { category: { $nin: muted } }] };
   const [data, total, unread] = await Promise.all([
     Notification.find(where).select('category title message relatedEntityId entityType status createdAt readAt').sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
     Notification.countDocuments(where), Notification.countDocuments({ ...where, readAt: null })
   ]);
   res.json({ data, meta: { ...meta(page, limit, total), unread } });
+});
+router.delete('/:id', async (req, res) => {
+  const result = await Notification.updateOne(
+    { _id: id.parse(req.params.id), userId: req.user._id, deletedAt: null },
+    { $set: { deletedAt: new Date() } }
+  );
+  if (result.modifiedCount) emit(req.user._id, 'notification:deleted');
+  res.status(204).end();
 });
 router.patch('/:id/read', async (req, res) => {
   await Notification.updateOne({ _id: id.parse(req.params.id), userId: req.user._id }, { readAt: new Date() });

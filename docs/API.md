@@ -82,6 +82,7 @@ States: `pending_payment → confirmed → processing → shipped → out_for_de
 - GET `/notifications`: paginated history with unread count.
 - PATCH `/notifications/read-all`
 - PATCH `/notifications/:id/read`
+- DELETE `/notifications/:id` removes a notice from the signed-in shopper’s inbox and pending delivery queue. Returns 204.
 - POST `/notifications/devices`: `{ token, platform: "android"|"ios", deviceIdentifier? }`.
 - DELETE `/notifications/devices/:id`
 - GET `/notifications/preferences`
@@ -110,4 +111,4 @@ Use authenticated REST tools for administration. No customer-visible admin contr
 
 Authenticate with native `auth.token` or web HttpOnly cookie. Server assigns private rooms; clients cannot choose another user's room.
 
-`activity:updated`, `bag:updated`, `wishlist:updated`, `theme:updated`, `order:updated`, `notification:created`, `recommendations:invalidated`.
+`activity:updated`, `bag:updated`, `wishlist:updated`, `theme:updated`, `order:updated`, `notification:created`, `notification:read`, `notification:deleted`, `recommendations:invalidated`.

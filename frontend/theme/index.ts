@@ -26,6 +26,7 @@ function createColors(mode: 'light' | 'dark') {
     ...tones,
     ...actions,
     background: dark ? brand.ink : brand.canvas,
+    buttonNeutral: dark ? night.border : day.secondary,
     buttonSecondary: dark ? night.border : brand.accent,
     menuSurface: dark ? night.border : day.surface,
     menuText: dark ? brand.canvas : day.text,

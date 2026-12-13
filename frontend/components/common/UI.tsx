@@ -75,7 +75,7 @@ export function Button({
   onPress: () => void;
   disabled?: boolean;
   loading?: boolean;
-  secondary?: boolean;
+  secondary?: boolean | 'neutral';
   compact?: boolean;
   icon?: ReactNode;
 }) {
@@ -83,7 +83,9 @@ export function Button({
   const reduced = useReducedMotion();
   const press = useSharedValue(0);
   const blocked = disabled || loading;
-  const fill = blocked ? colors.buttonDisabled : secondary ? colors.buttonSecondary : colors.buttonPrimary;
+  const fill = blocked ? colors.buttonDisabled
+    : secondary === 'neutral' ? colors.buttonNeutral
+    : secondary ? colors.buttonSecondary : colors.buttonPrimary;
   const animated = useAnimatedStyle(() => ({
     transform: [{ scale: 1 - press.value * 0.03 }],
     backgroundColor: secondary || blocked

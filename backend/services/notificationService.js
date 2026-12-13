@@ -4,6 +4,7 @@ const DeviceToken = require('../models/DeviceToken');
 const { expo, Expo } = require('../config/expo');
 const { z } = require('zod');
 const { emit } = require('../sockets');
+const visibleNotification = { deletedAt: null };
 const categories = ['order_confirmation', 'payment_success', 'payment_failure', 'processing', 'shipped', 'out_for_delivery', 'delivered', 'price_drop', 'back_in_stock', 'promotion', 'abandoned_cart'];
 const payload = z.object({
   category: z.enum(categories), title: z.string().min(1).max(100), message: z.string().min(1).max(500),
@@ -18,7 +19,7 @@ async function processNotifications(client = expo) {
   for (let count = 0; count < 50; count++) {
     const now = new Date();
     const row = await Notification.findOneAndUpdate({
-      status: 'queued', nextAttemptAt: { $lte: now },
+      ...visibleNotification, status: 'queued', nextAttemptAt: { $lte: now },
       $or: [{ lockedUntil: { $exists: false } }, { lockedUntil: { $lt: now } }]
     }, { lockedUntil: new Date(Date.now() + 120000), $inc: { attempts: 1 } }, { new: true });
     if (!row) break;
@@ -71,7 +72,7 @@ async function processNotifications(client = expo) {
   }
 }
 async function processReceipts(client = expo) {
-  const rows = await Notification.find({ status: 'submitted', updatedAt: { $lt: new Date(Date.now() - 15 * 60000) } }).limit(100);
+  const rows = await Notification.find({ ...visibleNotification, status: 'submitted', updatedAt: { $lt: new Date(Date.now() - 15 * 60000) } }).limit(100);
   for (const row of rows) {
     const pending = row.deliveries.filter(d => d.ticketId && !d.receiptChecked);
     for (const chunk of client.chunkPushNotificationReceiptIds(pending.map(d => d.ticketId))) {
@@ -96,4 +97,4 @@ async function processReceipts(client = expo) {
     await row.save();
   }
 }
-module.exports = { categories, enqueue, processNotifications, processReceipts };
+module.exports = { visibleNotification, categories, enqueue, processNotifications, processReceipts };

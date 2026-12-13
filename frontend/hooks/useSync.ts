@@ -36,6 +36,7 @@ export function useSync() {
       'wishlist:updated': ['wishlist'],
       'order:updated': ['orders', 'order', 'bag', 'notifications'],
       'notification:read': ['notifications'],
+      'notification:deleted': ['notifications'],
       'recommendations:invalidated': ['recommendations'],
     };
     for (const [event, keys] of Object.entries(events))

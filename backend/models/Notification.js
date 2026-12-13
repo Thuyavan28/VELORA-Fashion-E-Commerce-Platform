@@ -7,7 +7,7 @@ const schema = new Schema({
   status: { type: String, enum: ['queued', 'submitted', 'accepted', 'failed', 'suppressed', 'in_app_only'], default: 'queued' },
   deliveries: [{ token: String, ticketId: String, status: String, error: String, attempts: { type: Number, default: 0 }, receiptChecked: Boolean }],
   attempts: { type: Number, default: 0 }, errorReason: String,
-  nextAttemptAt: { type: Date, default: Date.now }, lockedUntil: Date, readAt: Date
+  nextAttemptAt: { type: Date, default: Date.now }, lockedUntil: Date, readAt: Date, deletedAt: Date
 }, { timestamps: true });
 schema.index({ userId: 1, eventId: 1 }, { unique: true });
 schema.index({ userId: 1, createdAt: -1 });

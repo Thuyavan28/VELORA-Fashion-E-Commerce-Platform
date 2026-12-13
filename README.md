@@ -52,7 +52,7 @@ These are captures of the web app at mobile widths using a sample account. The a
 | [Revisit a product](backend/services/activityService.js) | Guest history merges on sign-in. The latest 20 distinct views appear in Recently viewed. |
 | [Edit the bag](backend/services/cartService.js) | Each size and colour combination keeps its own quantity. Saved items stay out of the total. Checkout rechecks prices and availability. |
 | [Follow an order](backend/services/orderService.js) | Order history preserves the original product details and prices. Shoppers can download invoices, reorder or request eligible cancellations and returns. |
-| [Catch an update](frontend/services/inboxAlerts.ts) | Offers and payment updates appear in a top banner and the inbox. Dismissing a banner leaves the message unread. Phone push is optional. |
+| [Catch an update](frontend/services/inboxAlerts.ts) | Offers and payment updates appear in a top banner and the inbox. Dismissing a banner leaves the message unread. Tap × or long-press a card and confirm to remove it from the inbox. Phone push is optional. |
 
 ## Run locally
 
@@ -170,7 +170,7 @@ npm --prefix frontend run lint
 npm run build:web
 ```
 
-The test suite covers **21 backend tests and 29 frontend tests**. Backend tests start an isolated MongoDB replica set and use provider doubles. The first run may download a MongoDB binary. The web export goes to `frontend/dist`.
+The test suite covers **22 backend tests and 30 frontend tests**. Backend tests start an isolated MongoDB replica set and use provider doubles. The first run may download a MongoDB binary. The web export goes to `frontend/dist`.
 
 [Verification notes](TASK_STATUS.md) separate automated checks from device testing. Physical-device push delivery and native checkout still need verification with configured builds.
 
