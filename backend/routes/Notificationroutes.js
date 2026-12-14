@@ -18,6 +18,12 @@ router.get('/preferences', async (req, res) => {
 router.patch('/preferences', validate(z.object({ categories: z.partialRecord(z.enum(categories), z.boolean()) })), async (req, res) => {
   const set = Object.fromEntries(Object.entries(req.body.categories).map(([key, value]) => [`categories.${key}`, value]));
   await NotificationPreference.updateOne({ userId: req.user._id }, { $set: set }, { upsert: true });
+  const disabled = Object.keys(req.body.categories).filter(c => !req.body.categories[c]);
+  if (disabled.length) await Notification.updateMany(
+    { userId: req.user._id, category: { $in: disabled }, status: 'queued' },
+    { $set: { status: 'suppressed' } }
+  );
+  emit(req.user._id, 'notification:preferences');
   res.json({ data: { saved: true } });
 });
 router.post('/devices', validate(z.object({
@@ -46,7 +52,7 @@ router.get('/', async (req, res) => {
   const where = { ...visibleNotification, userId: req.user._id, status: { $ne: 'suppressed' },
     $or: [{ status: { $ne: 'queued' } }, { category: { $nin: muted } }] };
   const [data, total, unread] = await Promise.all([
-    Notification.find(where).select('category title message relatedEntityId entityType status createdAt readAt').sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    Notification.find(where).select('category title message relatedEntityId entityType status createdAt readAt').sort({ createdAt: -1, _id: -1 }).skip((page - 1) * limit).limit(limit).lean(),
     Notification.countDocuments(where), Notification.countDocuments({ ...where, readAt: null })
   ]);
   res.json({ data, meta: { ...meta(page, limit, total), unread } });

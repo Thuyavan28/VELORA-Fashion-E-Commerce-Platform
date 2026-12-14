@@ -358,6 +358,19 @@ test('transactional catalogue upgrade keeps referenced documents and repeat seed
  expect(await Product.countDocuments({demonstration:true})).toBe(108);
 });
 
+test('a disabled category stays suppressed after re-enabling, including pending rows', async () => {
+  const change = enabled => authed('patch', '/notifications/preferences').send({categories:{promotion:enabled}}).expect(200);
+  const data = {category:'promotion',title:'Offer',message:'Sale'};
+  await change(true);
+  const pending = await enqueue(user._id,'queued-before-mute',data);
+  await change(false);
+  const muted = await enqueue(user._id,'during-mute',data);
+  await change(true);
+  await enqueue(user._id,'during-mute',data);
+  expect(await Notification.countDocuments({_id:{$in:[pending.id,muted.id]},status:'suppressed'})).toBe(2);
+  await authed('patch','/notifications/'+muted.id+'/read').expect(404);
+});
+
 test('new offers reach the private socket, unread counts and mark-read stay in sync', async () => {
   const socket = clientSocket(`http://localhost:${server.address().port}`, { auth: { token }, transports: ['websocket'] });
   try {

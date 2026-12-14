@@ -1,18 +1,21 @@
 const cron = require('node-cron');
 const Bag = require('../models/Bag');
+const Notification = require('../models/Notification');
 const Order = require('../models/Order');
 const { enqueue, processNotifications, processReceipts } = require('../services/notificationService');
 const { expireReservations } = require('../services/paymentService');
-async function abandonedCarts() {
+async function abandonedCarts(owner) {
   const before = new Date(Date.now() - Number(process.env.ABANDONED_CART_HOURS || 24) * 3600000);
   const carts = await Bag.aggregate([
-    { $match: { itemState: 'active' } },
+    { $match: { itemState: 'active', ...(owner ? { userId: owner } : {}) } },
     { $group: { _id: '$userId', lastUpdated: { $max: '$updatedAt' }, count: { $sum: '$quantity' } } },
-    { $match: { lastUpdated: { $lte: before } } }, { $limit: 500 }
-  ]);
-  for (const cart of carts) {
+    { $match: { lastUpdated: { $lte: before } } }
+  ]).cursor({batchSize: 100});
+  for await (const cart of carts) {
+    const eventId = 'cart:' + cart.lastUpdated.toISOString();
+    if (await Notification.exists({ userId: cart._id, eventId })) continue;
     if (await Order.exists({ userId: cart._id, paymentStatus: 'paid', createdAt: { $gte: cart.lastUpdated } })) continue;
-    await enqueue(cart._id, `cart:${cart.lastUpdated.toISOString()}`, {
+    await enqueue(cart._id, eventId, {
       category: 'abandoned_cart', title: 'Still thinking it over?', message: 'Your bag is waiting. Check current prices and availability.', entityType: 'bag'
     });
   }

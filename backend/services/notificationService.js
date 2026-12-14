@@ -14,6 +14,9 @@ const payload = z.object({
 });
 async function enqueue(userId, eventId, input, session) {
   const data = payload.parse(input);
+  // Freeze opt-outs at event time, including when dispatch runs after a later opt-in.
+  const muted = await NotificationPreference.exists({userId, ['categories.' + data.category]: false}).session(session || null);
+  if (muted) data.status = 'suppressed';
   // Unique outbox entry participates in the business transaction.
   return Notification.findOneAndUpdate({ userId, eventId }, { $setOnInsert: data }, { upsert: true, new: true, session });
 }
