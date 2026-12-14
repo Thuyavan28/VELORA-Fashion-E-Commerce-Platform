@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useState } from 'react';
 import {
   View,
@@ -110,17 +111,17 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
                 flexBasis: wide ? 0 : undefined,
                 justifyContent: 'center',
                 alignItems: 'center',
-                paddingHorizontal: wide ? 48 : 22,
-                paddingVertical: wide ? 52 : 24,
+                paddingHorizontal: wide ? metrics.space[48] : metrics.space[22],
+                paddingVertical: wide ? metrics.space[52] : metrics.space[24],
               }}
             >
               <Animated.View
                 entering={reduced ? undefined : FadeInDown.duration(440)}
-                style={{ width: '100%', maxWidth: 430, gap: wide ? 28 : 18 }}
+                style={{ width: '100%', maxWidth: 430, gap: wide ? metrics.space[28] : metrics.space[18] }}
               >
-                <View style={{ gap: 8 }}>
+                <View style={{ gap: metrics.space[8] }}>
                   <View style={{ width: 36, height: 4, backgroundColor: colors.accent }} />
-                  <T variant="display" style={{ fontSize: wide ? 46 : 32, lineHeight: wide ? 54 : 40 }}>
+                  <T variant="display" style={{ fontSize: wide ? metrics.font[46] : metrics.font[32], lineHeight: wide ? metrics.leading[54] : metrics.leading[40] }}>
                     {signup ? 'Create an account' : 'Welcome back'}
                   </T>
                   <T muted>
@@ -189,9 +190,9 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
                               onPress={() => setVisible(!visible)}
                             >
                               {visible ? (
-                                <EyeOff color={colors.secondary} size={20} />
+                                <EyeOff color={colors.secondary} size={metrics.icon[20]} />
                               ) : (
-                                <Eye color={colors.secondary} size={20} />
+                                <Eye color={colors.secondary} size={metrics.icon[20]} />
                               )}
                             </IconButton>
                           }
@@ -209,8 +210,8 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
                     <Button
                       title={signup ? 'Create account' : 'Sign in'}
                       loading={isSubmitting}
-                      onPress={() => void submit()}
-                      icon={<ArrowUpRight size={18} color={colors.onPrimary} />}
+                      onPress={() => submit()}
+                      icon={<ArrowUpRight size={metrics.icon[18]} color={colors.onPrimary} />}
                     />
                   </View>
                 </View>
@@ -224,7 +225,7 @@ export function AuthForm({ signup = false }: { signup?: boolean }) {
                     justifyContent: 'center',
                     flexDirection: 'row',
                     flexWrap: 'wrap',
-                    gap: 6,
+                    gap: metrics.space[6],
                   }}
                 >
                   <T variant="nav" muted>

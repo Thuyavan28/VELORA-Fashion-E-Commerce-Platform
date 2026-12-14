@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { router } from 'expo-router';
@@ -88,7 +89,7 @@ export default function Profile() {
               : 'V'}
           </T>
         </View>
-        <View style={{ flex: 1, gap: 3 }}>
+        <View style={{ flex: 1, gap: metrics.space[3] }}>
           <Eyebrow>{user ? 'Your account' : 'Welcome'}</Eyebrow>
           <T variant="heading">{user?.fullName || 'Welcome to VELORA'}</T>
           <T variant="caption" muted numberOfLines={2}>
@@ -101,7 +102,7 @@ export default function Profile() {
         <Button
           title="Sign in or create an account"
           onPress={() => router.push({ pathname: '/(auth)/login', params: { returnTo: '/profile' } })}
-          icon={<ArrowRight size={18} color={colors.onPrimary} />}
+          icon={<ArrowRight size={metrics.icon[18]} color={colors.onPrimary} />}
         />
       ) : null}
 
@@ -111,7 +112,7 @@ export default function Profile() {
             <T
               variant="caption"
               muted
-              style={{ letterSpacing: 1.6, textTransform: 'uppercase', fontFamily: 'Inter_600SemiBold' }}
+              style={{ letterSpacing: 1.6, textTransform: 'uppercase', fontFamily: metrics.family.strong }}
             >
               {group.title}
             </T>
@@ -128,7 +129,7 @@ export default function Profile() {
                 <MenuRow
                   key={title}
                   title={title === 'Notifications' && unread ? `Notifications (${unread})` : title}
-                  icon={<Icon color={colors.menuIcon} size={20} />}
+                  icon={<Icon color={colors.menuIcon} size={metrics.icon[20]} />}
                   last={index === group.links.length - 1}
                   onPress={() => router.push(path)}
                 />
@@ -144,7 +145,7 @@ export default function Profile() {
           title="Log out"
           secondary
           loading={busy}
-          icon={<LogOut color={colors.onPrimary} size={20} />}
+          icon={<LogOut color={colors.onPrimary} size={metrics.icon[20]} />}
           onPress={() => {
             setBusy(true);
             setError(undefined);

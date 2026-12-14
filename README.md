@@ -170,9 +170,9 @@ npm --prefix frontend run lint
 npm run build:web
 ```
 
-The test suite covers **22 backend tests and 30 frontend tests**. Backend tests start an isolated MongoDB replica set and use provider doubles. The first run may download a MongoDB binary. The web export goes to `frontend/dist`.
+The test suite covers **26 backend tests and 32 frontend tests**. Backend tests start an isolated MongoDB replica set and use provider doubles. The first run may download a MongoDB binary. The web export goes to `frontend/dist`.
 
-[Verification notes](TASK_STATUS.md) separate automated checks from device testing. Physical-device push delivery and native checkout still need verification with configured builds.
+[QA report](TEST_REPORT.md), [case evidence](TEST_CASES.md) and [verification notes](TASK_STATUS.md) separate automated checks from device testing. Physical-device push delivery and native checkout still need verification with configured builds.
 
 ## Documentation
 

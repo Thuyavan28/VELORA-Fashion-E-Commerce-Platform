@@ -1,0 +1,2348 @@
+{
+  "started": "2026-12-13T14:29:14.541Z",
+  "db": "velora_qa_177bc4d2c50107",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 10799
+    },
+    {
+      "ids": "SIGNUP",
+      "status": "PASS",
+      "detail": "Registered via form, navigated to home",
+      "ms": 26194
+    },
+    {
+      "ids": "CAROUSEL",
+      "status": "PASS",
+      "detail": {
+        "first": "our style.\nSearch styles and brands\nWOMEN / 01\nPower in red\nSharp tailoring and bold silhouettes for after hours.\nShop women\n",
+        "second": "your style.\n1\nSearch styles and brands\nMEN / 02\nOff the clock\nRelaxed shirts and clean lines, from work to weekend.\nShop men\n"
+      },
+      "ms": 33496
+    },
+    {
+      "ids": "UI-home",
+      "status": "PASS",
+      "detail": {
+        "route": "home",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 1891,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 1891,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 1891,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 1891,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 2002,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 2067,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 2180,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 2180,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 2180,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 1891,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 1891,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 1891,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 1891,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 2002,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 2069,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 2180,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 2180,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 2180,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 39420
+    },
+    {
+      "ids": "UI-collections",
+      "status": "PASS",
+      "detail": {
+        "route": "collections",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 320,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 320,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 320,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 320,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 296,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 320,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 320,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 320,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 320,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 48365
+    },
+    {
+      "ids": "UI-grid",
+      "status": "PASS",
+      "detail": {
+        "route": "grid",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 762,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 762,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 762,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 762,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 699,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 762,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 762,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 762,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 762,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 56453
+    },
+    {
+      "ids": "UI-search",
+      "status": "PASS",
+      "detail": {
+        "route": "search",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 1149,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 1149,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 1149,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 1149,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 1086,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 1149,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 1149,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 1149,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 1149,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 64227
+    },
+    {
+      "ids": "UI-product",
+      "status": "PASS",
+      "detail": {
+        "route": "product",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 1396,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 1396,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 1396,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 1396,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 1333,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 1396,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 1396,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 1396,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 1396,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 72398
+    },
+    {
+      "ids": "UI-wishlist",
+      "status": "PASS",
+      "detail": {
+        "route": "wishlist",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 166,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 166,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 166,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 166,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 142,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 166,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 166,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 166,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 166,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 80136
+    },
+    {
+      "ids": "UI-bag",
+      "status": "PASS",
+      "detail": {
+        "route": "bag",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 303,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 303,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 303,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 303,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 88131
+    },
+    {
+      "ids": "UI-checkout",
+      "status": "PASS",
+      "detail": {
+        "route": "checkout",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 589,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 589,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 589,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 589,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 589,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 589,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 589,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 589,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 96150
+    },
+    {
+      "ids": "UI-profile",
+      "status": "PASS",
+      "detail": {
+        "route": "profile",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 310,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 334,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 104482
+    },
+    {
+      "ids": "UI-orders",
+      "status": "PASS",
+      "detail": {
+        "route": "orders",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 463,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 526,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 112640
+    },
+    {
+      "ids": "UI-inbox",
+      "status": "PASS",
+      "detail": {
+        "route": "inbox",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 207,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 207,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 207,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 207,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 144,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 207,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 207,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 207,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 207,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 120619
+    },
+    {
+      "ids": "UI-history",
+      "status": "PASS",
+      "detail": {
+        "route": "history",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 128,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 128,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 128,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 128,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 65,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 128,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 128,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 128,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 128,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 128603
+    },
+    {
+      "ids": "UI-settings",
+      "status": "PASS",
+      "detail": {
+        "route": "settings",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 305,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 305,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 305,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 305,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 242,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 305,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 305,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 305,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 305,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 136302
+    },
+    {
+      "ids": "UI-appearance",
+      "status": "PASS",
+      "detail": {
+        "route": "appearance",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 151,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 151,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 151,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 151,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 88,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 151,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 151,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 151,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 151,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 143981
+    },
+    {
+      "ids": "UI-addresses",
+      "status": "PASS",
+      "detail": {
+        "route": "addresses",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 308,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 308,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 308,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 308,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 245,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 308,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 308,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 308,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 308,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 151783
+    },
+    {
+      "ids": "UI-alerts",
+      "status": "PASS",
+      "detail": {
+        "route": "alerts",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 389,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 389,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 389,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 389,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 326,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 389,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 389,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 389,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 389,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 159890
+    },
+    {
+      "ids": "UI-payments",
+      "status": "PASS",
+      "detail": {
+        "route": "payments",
+        "results": [
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 356,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 356,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 356,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 356,
+            "bg": "rgb(255, 255, 255)",
+            "colorScheme": "light"
+          },
+          {
+            "width": 320,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 375,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 390,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 430,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 768,
+            "overflow": 0,
+            "text": 293,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1024,
+            "overflow": 0,
+            "text": 356,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1280,
+            "overflow": 0,
+            "text": 356,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1440,
+            "overflow": 0,
+            "text": 356,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          },
+          {
+            "width": 1920,
+            "overflow": 0,
+            "text": 356,
+            "bg": "rgb(0, 0, 0)",
+            "colorScheme": "dark"
+          }
+        ]
+      },
+      "ms": 167613
+    },
+    {
+      "ids": "UI-RUNTIME",
+      "status": "PASS",
+      "detail": {
+        "errors": [],
+        "failedImageHosts": []
+      },
+      "ms": 167615
+    }
+  ]
+}

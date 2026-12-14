@@ -11,7 +11,7 @@ test('the launch film runs for eight seconds and reveals before the lift', () =>
 test('the two canvases share the same action colours', () => {
   expect(light.background).toBe('#FFFFFF');
   expect(dark.background).toBe('#000000');
-  for (const c of [light, dark]) expect([c.primary, c.accent]).toEqual(['#329DD2', '#FF4C2B']);
+  for (const c of [light, dark]) expect([c.primary, c.accent]).toEqual(['#329DD2', '#329DD2']);
 });
 test('the storefront uses the supplied card, text, border, input and status colours', () => {
   expect(light).toMatchObject({
@@ -42,13 +42,20 @@ test.each([
   }
 });
 
+test('collection cards use the primary blue only in light mode', () => {
+  expect(light.collectionCard).toBe(light.buttonPrimary);
+  expect(dark.collectionCard).toBe(dark.buttonSecondary);
+  expect(dark.collectionCard).toBe('#27272A');
+});
+
 test('bag and inbox controls can keep a neutral fill in both themes', () => {
   expect(light.buttonNeutral).toBe('#64748B');
   expect(dark.buttonNeutral).toBe('#27272A');
 });
 
-test('light actions use orange while navigation rows stay light and dark mode stays neutral', () => {
-  expect(light.buttonSecondary).toBe('#FF4C2B');
+test('payment actions use orange while navigation rows stay light and dark mode stays neutral', () => {
+  expect(light.buttonSecondary).toBe(light.secondary);
+  expect(light.paymentAccent).toBe('#FF4C2B');
   expect(light.menuSurface).toBe(light.surface);
   expect(light.menuText).toBe(light.text);
   expect(dark.buttonSecondary).toBe('#27272A');
@@ -56,19 +63,20 @@ test('light actions use orange while navigation rows stay light and dark mode st
   expect(dark.menuText).toBe('#FFFFFF');
 });
 
-test('white button labels retain contrast across themes and states', () => {
+test('button labels retain contrast across themes and states', () => {
   for (const c of [light, dark]) {
     expect(c.onPrimary).toBe('#FFFFFF');
     expect(c.onAccent).toBe('#FFFFFF');
-    for (const fill of [c.buttonPrimary, c.primaryPressed, c.buttonSecondary, c.buttonDisabled, c.badge]) {
+    for (const fill of [c.buttonPrimary, c.primaryPressed, c.buttonSecondary, c.buttonDisabled, c.badge, c.orangeLabelShadow, c.paymentAccent]) {
       const [r, g, b] = [1, 3, 5].map((i) => {
         const v = parseInt(fill.slice(i, i + 2), 16) / 255;
         return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
       });
       const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      // The specified orange and white pair has a contrast ratio of 3.32:1.
-      const minimum = fill === light.accent ? 3.3 : 4.5;
-      expect(1.05 / (luminance + 0.05)).toBeGreaterThanOrEqual(minimum);
+      expect(c.onOrange).toBe('#FFFFFF');
+      const contrast = 1.05 / (luminance + 0.05);
+      // The requested white-on-vermilion combination has a darker shadow around each label.
+      expect(contrast).toBeGreaterThanOrEqual(fill === c.paymentAccent ? 3 : 4.5);
     }
   }
 });

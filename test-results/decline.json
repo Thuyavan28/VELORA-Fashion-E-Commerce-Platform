@@ -1,0 +1,33 @@
+{
+  "started": "2026-12-13T14:20:00.000Z",
+  "db": "velora_qa_8d81774ff97f88",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 11715
+    },
+    {
+      "ids": "OR-01 OR-02",
+      "status": "PASS",
+      "detail": "Checkout opened at 299800 paise",
+      "ms": 24919
+    },
+    {
+      "ids": "OR-04",
+      "status": "PASS",
+      "detail": {
+        "providerFailed": true,
+        "state": "pending"
+      },
+      "ms": 59362
+    },
+    {
+      "ids": "SC-19",
+      "status": "PASS",
+      "detail": "Remaining quantity 2",
+      "ms": 59625
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+> Project export: static
+- Preparing project
+- Creating deployment
+√ Created deployment
+- Promoting deployment to production
+√ Promoted deployment to production
+
+🎉 Your deployment is ready
+
+Dashboard       https://expo.dev/projects/11b87cb7-2406-4afc-8fc8-8d35bc76ad3b/hosting/deployments
+Deployment URL  https://velora-fashion--62udk6mbuv.expo.app
+Production URL  https://velora-fashion.expo.app
+
+Web Bundled 15933ms node_modules\expo-router\entry.js (3954 modules)
+Exported: dist
+
+> velora-api@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand
+
+
+Test Suites: 3 passed, 3 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        23.138 s, estimated 24 s
+Ran all test suites.
+
+> velora-api@1.0.0 lint
+> eslint .
+
+
+Dependency validation is unreliable in offline-mode
+Dependencies are up to date
+
+> velora-storefront@1.0.0 typecheck
+> tsc --noEmit
+
+
+> velora-storefront@1.0.0 lint
+> expo lint
+
+
+> velora-storefront@1.0.0 test
+> jest --runInBand
+
+
+Test Suites: 7 passed, 7 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        12.113 s
+Ran all test suites.
+
+Signup true [
+  { secure: true, sameSite: 'None', httpOnly: true },
+  { secure: true, sameSite: 'None', httpOnly: true }
+]
+Session restored true /
+Activity true { rows: 1 }
+Recommendations true { count: 20 }
+Bag true Add, save, restore, remove
+Theme true dark
+Inbox true Empty test inbox
+Orders true Empty order history
+Logout true Session cleared
+Login true Existing test account

@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 /**
  * VELORA launch film, 13 Dec 2026.
  *
@@ -247,7 +248,7 @@ function Letter({
       style={[
         {
           color,
-          fontFamily: 'Outfit_800ExtraBold',
+          fontFamily: metrics.family.display,
           fontSize,
           lineHeight: fontSize * 1.16,
           letterSpacing: 0,
@@ -293,18 +294,18 @@ function BrandType({ progress }: { progress: SharedValue<number> }) {
       </View>
       <Animated.View
         style={[
-          { width: 44, height: 3, marginTop: 18, borderRadius: 3, backgroundColor: colors.primary },
+          { width: 44, height: 3, marginTop: metrics.space[18], borderRadius: 3, backgroundColor: colors.primary },
           rule,
         ]}
       />
       <Animated.Text
         style={[
           {
-            marginTop: 14,
+            marginTop: metrics.space[14],
             color: colors.secondary,
-            fontFamily: 'Inter_500Medium',
-            fontSize: 12,
-            lineHeight: 18,
+            fontFamily: metrics.family.body,
+            fontSize: metrics.font[12],
+            lineHeight: metrics.leading[18],
             letterSpacing: 2.1,
             textTransform: 'uppercase',
           },

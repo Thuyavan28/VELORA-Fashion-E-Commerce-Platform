@@ -1,0 +1,3 @@
+> expo export --platform web --output-dir dist/qa-visual --max-workers 2
+Web Bundled 21438ms node_modules\expo-router\entry.js (3954 modules)
+Exported: dist/qa-visual

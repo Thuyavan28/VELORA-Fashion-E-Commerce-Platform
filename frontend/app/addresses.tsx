@@ -1,3 +1,4 @@
+import { metrics } from '../theme/metrics';
 import { useState } from 'react';
 import { View, Switch, useWindowDimensions } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
@@ -168,7 +169,7 @@ export default function Addresses() {
           <>
             <View style={{ gap: spacing.xs }}>
               <Eyebrow>{editing ? 'Update destination' : 'New destination'}</Eyebrow>
-              <T variant="title" style={{ fontSize: 26, lineHeight: 32 }}>
+              <T variant="title" style={{ fontSize: metrics.font[26], lineHeight: metrics.leading[32] }}>
                 {editing ? 'Edit delivery address' : 'Where should it go?'}
               </T>
               <T muted>We use this only to deliver your order and keep checkout quick.</T>
@@ -334,7 +335,7 @@ export default function Addresses() {
                       onValueChange={field.onChange}
                     />
                     <View style={{ flex: 1 }}>
-                      <T style={{ fontFamily: 'Inter_500Medium' }}>Make this my default address</T>
+                      <T style={{ fontFamily: metrics.family.body }}>Make this my default address</T>
                       <T variant="caption" muted>
                         Checkout will select it automatically.
                       </T>
@@ -349,8 +350,8 @@ export default function Addresses() {
                   <Button
                     title={editing ? 'Save changes' : 'Save address'}
                     loading={isSubmitting}
-                    onPress={() => void save()}
-                    icon={<Check size={18} color={colors.onPrimary} />}
+                    onPress={() => save()}
+                    icon={<Check size={metrics.icon[18]} color={colors.onPrimary} />}
                   />
                 </View>
                 <View style={{ flex: 1 }}>
@@ -372,7 +373,7 @@ export default function Addresses() {
             >
               <View style={{ flex: 1, gap: spacing.xs }}>
                 <Eyebrow>Delivery details</Eyebrow>
-                <T variant="title" style={{ fontSize: 26, lineHeight: 32 }}>
+                <T variant="title" style={{ fontSize: metrics.font[26], lineHeight: metrics.leading[32] }}>
                   Saved addresses
                 </T>
                 <T muted>
@@ -387,7 +388,7 @@ export default function Addresses() {
                   compact
                   secondary
                   onPress={openNew}
-                  icon={<Plus size={17} color={colors.onPrimary} />}
+                  icon={<Plus size={metrics.icon[17]} color={colors.onPrimary} />}
                 />
               ) : null}
             </View>
@@ -407,7 +408,7 @@ export default function Addresses() {
                     justifyContent: 'center',
                   }}
                 >
-                  <MapPin size={28} color={colors.link} />
+                  <MapPin size={metrics.icon[28]} color={colors.link} />
                 </View>
                 <View style={{ alignItems: 'center', gap: spacing.xs }}>
                   <T variant="heading">A place for your pieces</T>
@@ -418,7 +419,7 @@ export default function Addresses() {
                 <Button
                   title="Add your first address"
                   onPress={openNew}
-                  icon={<Plus size={18} color={colors.onPrimary} />}
+                  icon={<Plus size={metrics.icon[18]} color={colors.onPrimary} />}
                 />
               </Panel>
             ) : (
@@ -436,7 +437,7 @@ export default function Addresses() {
                           justifyContent: 'center',
                         }}
                       >
-                        <MapPin size={20} color={address.isDefault ? colors.primary : colors.secondary} />
+                        <MapPin size={metrics.icon[20]} color={address.isDefault ? colors.primary : colors.secondary} />
                       </View>
                       <View style={{ flex: 1, gap: spacing.xs }}>
                         <View
@@ -447,7 +448,7 @@ export default function Addresses() {
                             gap: spacing.sm,
                           }}
                         >
-                          <T variant="heading" style={{ fontSize: 19, lineHeight: 25 }}>
+                          <T variant="heading" style={{ fontSize: metrics.font[19], lineHeight: metrics.leading[25] }}>
                             {address.recipientName}
                           </T>
                           {address.isDefault ? (
@@ -458,13 +459,13 @@ export default function Addresses() {
                                 borderColor: colors.link + '44',
                                 borderRadius: radius.pill,
                                 paddingHorizontal: spacing.sm,
-                                paddingVertical: 3,
+                                paddingVertical: metrics.space[3],
                               }}
                             >
                               <T
                                 variant="caption"
                                 color={colors.link}
-                                style={{ fontFamily: 'Inter_600SemiBold' }}
+                                style={{ fontFamily: metrics.family.strong }}
                               >
                                 Default
                               </T>
@@ -499,7 +500,7 @@ export default function Addresses() {
                             <Button
                               title="Remove"
                               loading={busyId === address._id}
-                              onPress={() => void remove(address)}
+                              onPress={() => remove(address)}
                             />
                           </View>
                           <View style={{ flex: 1 }}>
@@ -514,7 +515,7 @@ export default function Addresses() {
                           compact
                           secondary
                           onPress={() => openEdit(address)}
-                          icon={<PencilLine size={16} color={colors.onPrimary} />}
+                          icon={<PencilLine size={metrics.icon[16]} color={colors.onPrimary} />}
                         />
                         {!address.isDefault ? (
                           <Button
@@ -522,7 +523,7 @@ export default function Addresses() {
                             compact
                             secondary
                             loading={busyId === address._id}
-                            onPress={() => void setDefault(address)}
+                            onPress={() => setDefault(address)}
                           />
                         ) : null}
                         <Button
@@ -530,7 +531,7 @@ export default function Addresses() {
                           compact
                           secondary
                           onPress={() => setConfirmDelete(address._id)}
-                          icon={<Trash2 size={16} color={colors.onPrimary} />}
+                          icon={<Trash2 size={metrics.icon[16]} color={colors.onPrimary} />}
                         />
                       </View>
                     )}
@@ -540,7 +541,7 @@ export default function Addresses() {
             )}
 
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-              <Check size={15} color={colors.success} />
+              <Check size={metrics.icon[15]} color={colors.success} />
               <T variant="caption" muted style={{ flex: 1 }}>
                 Addresses are private to your account and never shown publicly.
               </T>

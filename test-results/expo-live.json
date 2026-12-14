@@ -1,0 +1,190 @@
+{
+  "site": "https://velora-fashion.expo.app",
+  "backend": "https://velora-fashion-e-commerce-platform-psi.vercel.app",
+  "results": [
+    {
+      "width": 390,
+      "target": "/",
+      "status": 200,
+      "ok": true,
+      "ui": {
+        "text": 143,
+        "overflow": 0
+      },
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/auth/me",
+          401
+        ],
+        [
+          "/api/v1/auth/refresh",
+          401
+        ]
+      ]
+    },
+    {
+      "width": 390,
+      "target": "/login",
+      "status": 200,
+      "ok": true,
+      "ui": {
+        "text": 190,
+        "overflow": 0
+      },
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/auth/me",
+          401
+        ],
+        [
+          "/api/v1/auth/refresh",
+          401
+        ]
+      ]
+    },
+    {
+      "width": 390,
+      "target": "/signup",
+      "status": 200,
+      "ok": true,
+      "ui": {
+        "text": 230,
+        "overflow": 0
+      },
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/auth/me",
+          401
+        ],
+        [
+          "/api/v1/auth/refresh",
+          401
+        ]
+      ]
+    },
+    {
+      "width": 390,
+      "target": "/product/6b1cd5e8b6e8cd81594c474c",
+      "status": 200,
+      "ok": true,
+      "ui": {
+        "text": 233,
+        "overflow": 0
+      },
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/auth/me",
+          401
+        ],
+        [
+          "/api/v1/auth/refresh",
+          401
+        ],
+        [
+          "/api/v1/recommendations/products/6b1cd5e8b6e8cd81594c474c",
+          200
+        ],
+        [
+          "/api/v1/products/6b1cd5e8b6e8cd81594c474c",
+          200
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "target": "/",
+      "status": 200,
+      "ok": true,
+      "ui": {
+        "text": 143,
+        "overflow": 0
+      },
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/auth/me",
+          401
+        ],
+        [
+          "/api/v1/auth/refresh",
+          401
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "target": "/login",
+      "status": 200,
+      "ok": true,
+      "ui": {
+        "text": 190,
+        "overflow": 0
+      },
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/auth/me",
+          401
+        ],
+        [
+          "/api/v1/auth/refresh",
+          401
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "target": "/signup",
+      "status": 200,
+      "ok": true,
+      "ui": {
+        "text": 230,
+        "overflow": 0
+      },
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/auth/me",
+          401
+        ],
+        [
+          "/api/v1/auth/refresh",
+          401
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "target": "/product/6b1cd5e8b6e8cd81594c474c",
+      "status": 200,
+      "ok": true,
+      "ui": {
+        "text": 266,
+        "overflow": 0
+      },
+      "errors": [],
+      "api": [
+        [
+          "/api/v1/auth/me",
+          401
+        ],
+        [
+          "/api/v1/auth/refresh",
+          401
+        ],
+        [
+          "/api/v1/products/6b1cd5e8b6e8cd81594c474c",
+          200
+        ],
+        [
+          "/api/v1/recommendations/products/6b1cd5e8b6e8cd81594c474c",
+          200
+        ]
+      ]
+    }
+  ]
+}

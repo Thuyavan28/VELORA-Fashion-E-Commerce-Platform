@@ -1,0 +1,4 @@
+Android Bundled 75982ms node_modules\expo-router\entry.js (4386 modules)
+› android bundles (1):
+_expo/static/js/android/entry-02d3a763a5e31ce84bfb77bcdbb07b23.hbc (8.5MB)
+Exported: dist/qa-native

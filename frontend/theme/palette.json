@@ -2,7 +2,8 @@
   "canvas": "#FFFFFF",
   "ink": "#000000",
   "primary": "#329DD2",
-  "accent": "#FF4C2B",
+  "accent": "#329DD2",
+  "paymentAccent": "#FF4C2B",
   "light": {
     "surface": "#F8FAFC",
     "text": "#111827",

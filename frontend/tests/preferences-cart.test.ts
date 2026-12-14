@@ -25,16 +25,16 @@ beforeEach(async () => {
 });
 test('first launch defaults to system, manual modes persist and server login preference wins', async () => {
   await useThemeStore.getState().restore(); expect(useThemeStore.getState().mode).toBe('system');
-  await useThemeStore.getState().select('dark', false);
+  await useThemeStore.getState().select('dark');
   useThemeStore.setState({ mode: 'light' }); await useThemeStore.getState().restore();
   expect(useThemeStore.getState().mode).toBe('dark');
   (api.get as jest.Mock).mockResolvedValueOnce({ data: { data: { theme: 'light', version: 4 } } });
-  await useThemeStore.getState().sync(); expect(useThemeStore.getState().mode).toBe('light');
+  await useThemeStore.getState().sync('buyer'); expect(useThemeStore.getState().mode).toBe('light');
   expect(useThemeStore.getState().version).toBe(4);
 });
 test('offline theme switching remains local and records pending server sync', async () => {
   (api.patch as jest.Mock).mockRejectedValueOnce(new Error('Offline'));
-  await expect(useThemeStore.getState().select('dark', true)).rejects.toThrow('Offline');
+  await expect(useThemeStore.getState().select('dark', 'buyer')).rejects.toThrow('Offline');
   expect(useThemeStore.getState().mode).toBe('dark'); expect(useThemeStore.getState().pending).toBe(true);
 });
 test('guest bag preserves variants and saved quantities after restart', async () => {
@@ -59,4 +59,19 @@ test('failed guest synchronization retains local history and stable merge key; s
   expect(await AsyncStorage.getItem(STORAGE_KEYS.GUEST_HISTORY)).toBeNull();
   expect(useGuestBag.getState().items).toEqual([]);
   expect(api.post).toHaveBeenLastCalledWith('/bag/merge', { items: [{ productId: 'p1', variantId: 'v1', quantity: 1, itemState: 'active' }] }, { headers: { 'Idempotency-Key': stable } });
+});
+
+test('pending theme survives a restart and is retried only for its owner', async () => {
+  (api.patch as jest.Mock).mockRejectedValueOnce(new Error('Offline'));
+  await expect(useThemeStore.getState().select('dark','alice')).rejects.toThrow('Offline');
+  useThemeStore.setState({ pending:false, mode:'system' });
+  await useThemeStore.getState().restore();
+  (api.get as jest.Mock).mockResolvedValue({ data:{ data:{ theme:'light', version:3 } } });
+  await useThemeStore.getState().sync('bob');
+  expect(useThemeStore.getState().mode).toBe('light');
+  expect(api.patch).toHaveBeenCalledTimes(1);
+  (api.patch as jest.Mock).mockResolvedValueOnce({data:{data:{version:4}}});
+  await useThemeStore.getState().sync('alice');
+  expect(api.patch).toHaveBeenLastCalledWith('/preferences/theme',{theme:'dark',version:3});
+  expect(useThemeStore.getState()).toMatchObject({pending:false,mode:'dark',version:4});
 });

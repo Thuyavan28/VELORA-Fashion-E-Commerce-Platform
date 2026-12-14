@@ -1,0 +1,89 @@
+{
+  "started": "2026-12-13T14:28:22.295Z",
+  "db": "velora_qa_8392a99b8ee873",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 10671
+    },
+    {
+      "ids": "TH-09",
+      "status": "PASS",
+      "detail": {
+        "samples": [
+          "rgb(0, 0, 0)"
+        ],
+        "blank": 0,
+        "count": 90
+      },
+      "ms": 27094
+    },
+    {
+      "ids": "TH-01",
+      "status": "PASS",
+      "detail": {
+        "first": "rgb(0, 0, 0)",
+        "now": "rgb(255, 255, 255)"
+      },
+      "ms": 28120
+    },
+    {
+      "ids": "TH-08",
+      "status": "PASS",
+      "detail": "System setting. Canvas rgb(0, 0, 0)",
+      "ms": 35211
+    },
+    {
+      "ids": "TH-12",
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "Light mode",
+          "x": 16,
+          "y": 379.5,
+          "width": 358,
+          "height": 52
+        },
+        {
+          "name": "Dark mode",
+          "x": 16,
+          "y": 451.5,
+          "width": 358,
+          "height": 52
+        },
+        {
+          "name": "Use device setting",
+          "x": 16,
+          "y": 523.5,
+          "width": 358,
+          "height": 52
+        }
+      ],
+      "ms": 35272
+    },
+    {
+      "ids": "TH-13",
+      "status": "PASS",
+      "detail": {
+        "pending": true,
+        "restored": "rgb(0, 0, 0)"
+      },
+      "ms": 42844
+    },
+    {
+      "ids": "SC-11",
+      "status": "PASS",
+      "detail": {
+        "responses": [
+          200,
+          200
+        ],
+        "rows": 1,
+        "quantity": 2
+      },
+      "ms": 44821
+    }
+  ]
+}

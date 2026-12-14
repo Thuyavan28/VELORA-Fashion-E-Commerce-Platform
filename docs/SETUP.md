@@ -12,7 +12,7 @@ Start with the [local setup](../README.md#run-locally). This guide covers additi
 
 **Expo Go limitation:** Expo Go does not contain the native Razorpay SDK. Browsing, authentication, addresses, bag, orders, themes and recommendations work, but tapping **Pay** shows an "install a development build" message. To test payments on a phone, run the following commands from `frontend` to build the development client. Use `npx expo run:android` with a connected Android device, or `npx eas-cli build --profile development --platform android` and install the APK. Then run `npx expo start --dev-client`. iOS development builds require macOS/Xcode or an EAS build with an Apple developer account. Remote push delivery also requires a development build with FCM/APNs credentials; it is not available in Expo Go.
 
-The [visual system](DESIGN.md) pairs Outfit and Inter with a white or black canvas, Azure Blue actions and Vermilion highlights. Sign in to shop. Signed-out visitors can open a direct product link to preview a piece and retain their recent history.
+The [visual system](DESIGN.md) pairs Outfit and Inter with a white or black canvas, blue actions and vermilion checkout highlights. Sign in to shop. Signed-out visitors can open a direct product link to preview a piece and retain their recent history.
 
 If dependency versions change, run `npx expo install --check` inside `frontend`. AsyncStorage is included; its Expo-compatible installation command is `npx expo install @react-native-async-storage/async-storage`.
 
@@ -57,7 +57,7 @@ The seed contains **108 demonstration products** and nine categories. No real cu
 
 1. **Activity:** one product/user activity record, `$max` timestamp merge, transaction-serialized latest-50 pruning, latest-20 display, guest AsyncStorage and purchase-excluding Continue Shopping.
 2. **Themes:** light/dark/system tokens, immediate local switching, validated storage, server versions and private socket updates.
-3. **Notifications:** device/session association, category preferences, durable outbox, tickets, receipts, retries, invalid-token deactivation, actual-event triggers and persistent reminder deduplication.
+3. **Notifications:** device/session association, category preferences, durable outbox, tickets, receipts, retries, invalid-token removal, actual-event triggers and persistent reminder deduplication.
 4. **Orders:** immutable snapshots, server-side history filters/pagination, invoices, reorder, cancellation/return state machine and real Razorpay adapters.
 5. **Bag:** unique variants, integer quantities, atomic/idempotent writes, versions, Save for Later, guest merge, current-price/stock warnings and server quotes.
 6. **Recommendations:** weighted category relevance from activity, wishlist, favourites and purchases plus popularity; aggregation-based ranking with stock and recent-purchase exclusions.
@@ -100,6 +100,8 @@ npx eas-cli build --profile development --platform android
 npx eas-cli build --profile preview --platform android
 ```
 
+For Android, set GOOGLE_SERVICES_JSON to the build-time file path of the Firebase Android configuration for com.velora.shopping. Keep the file out of Git and use an EAS file variable for remote builds. Set EXPO_PUBLIC_EAS_PROJECT_ID to the matching Expo project ID before building.
+
 Configure Android FCM v1 credentials and iOS APNs credentials in your Expo/EAS project. Install the build on a physical device. Sign in, open **Profile → Notification preferences → Enable phone notifications**. Test foreground, background, terminated-app taps and logout.
 
 Native Razorpay requires a development/native build containing `react-native-razorpay`; Expo Go is not sufficient. Web imports a separate Checkout adapter and never loads the native SDK. Native compilation and device compatibility must be verified with your EAS project. iOS local compilation requires macOS/Xcode.
@@ -126,3 +128,13 @@ npm --prefix frontend run build:web
 ```
 
 Backend tests download and launch a local MongoDB replica set. Test provider doubles exercise failure/idempotency branches without contacting Razorpay or Expo; they are never used by application routes. Genuine provider transactions remain a separate external verification gate.
+
+## Push address storage
+
+Set a stable random server-only `PUSH_TOKEN_SECRET` of at least 32 characters before first startup. When omitted the API derives a separate encryption key from the refresh secret. Changing the effective secret requires re-encryption with the old key or device re-registration. Keep the key separate from database backups.
+
+API startup migrates legacy Expo addresses to AES-256-GCM ciphertext and SHA-256 lookup fingerprints. Delivery logs keep fingerprints. Deploy the API and app together because cart deletions now require the item version.
+
+## Theme extensions
+
+Add a named entry to the shared `themes.json` with a display label, a light or dark base and colour overrides. The API, storage validation and Appearance picker read the same list. Reserve `system` for automatic device appearance. Rebuild both clients and server after changing the registry.

@@ -6,8 +6,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
-import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { Outfit_600SemiBold, Outfit_700Bold, Outfit_800ExtraBold } from '@expo-google-fonts/outfit';
+import { useFonts } from 'expo-font';
+import * as brandFonts from '../theme/fonts';
+import { AppearancePrompt } from '../components/launch/AppearancePrompt';
 import { DesktopHeader } from '../components/common/Navigation';
 import { Toast } from '../components/common/Toast';
 import Animated, {
@@ -108,14 +109,7 @@ export default function Root() {
   const [mode, setMode] = useState<'full' | 'quick' | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [splashDone, setSplashDone] = useState(false);
-  const [fonts, fontError] = useFonts({
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Outfit_600SemiBold,
-    Outfit_700Bold,
-    Outfit_800ExtraBold,
-  });
+  const [fonts, fontError] = useFonts(brandFonts);
 
   useEffect(() => {
     void useAuth.getState().restore();
@@ -147,6 +141,7 @@ export default function Root() {
               <LaunchProvider revealed={revealed} mode={mode as SplashMode}>
                 <View style={{ flex: 1 }}>
                   {initialized && <Navigator />}
+                  {splashDone && initialized && <AppearancePrompt />}
                   {!splashDone ? (
                     <CinematicSplashScreen
                       mode={mode!}

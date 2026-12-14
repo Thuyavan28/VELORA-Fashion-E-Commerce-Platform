@@ -1,3 +1,4 @@
+import definitions from '../../themes.json';
 import palette from './palette.json';
 
 const { light: day, dark: night, ...brand } = palette;
@@ -14,8 +15,11 @@ const actions = {
   buttonPrimary: shade(brand.primary, 0.8),
   primaryPressed: shade(brand.primary, 0.68),
   buttonDisabled: day.secondary,
-  badge: shade(brand.accent, 0.84),
+  badge: shade(brand.primary, 0.8),
   onPrimary: brand.canvas,
+  bagAction: brand.paymentAccent,
+  onOrange: brand.canvas,
+  orangeLabelShadow: shade(brand.paymentAccent, 0.52),
   onAccent: brand.canvas,
 };
 function createColors(mode: 'light' | 'dark') {
@@ -26,8 +30,9 @@ function createColors(mode: 'light' | 'dark') {
     ...tones,
     ...actions,
     background: dark ? brand.ink : brand.canvas,
+    collectionCard: dark ? night.border : actions.buttonPrimary,
     buttonNeutral: dark ? night.border : day.secondary,
-    buttonSecondary: dark ? night.border : brand.accent,
+    buttonSecondary: dark ? night.border : day.secondary,
     menuSurface: dark ? night.border : day.surface,
     menuText: dark ? brand.canvas : day.text,
     menuIcon: dark ? night.secondary : brand.primary,
@@ -103,4 +108,9 @@ export const typography = {
   button: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 20 },
   nav: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
 } as const;
-export type ThemeMode = 'light' | 'dark' | 'system';
+export type ThemeMode = keyof typeof definitions | 'system';
+export const themeModes = [...Object.keys(definitions), 'system'] as ThemeMode[];
+export const themes = Object.fromEntries(Object.entries(definitions).map(([id, entry]) => {
+  const isDark = entry.base === 'dark';
+  return [id, { label: entry.label, isDark, colors: { ...(isDark ? dark : light), ...entry.colors } }];
+})) as Record<keyof typeof definitions, { label: string; isDark: boolean; colors: Colors }>;

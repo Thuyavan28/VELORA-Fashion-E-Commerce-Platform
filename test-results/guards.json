@@ -1,0 +1,59 @@
+{
+  "started": "2026-12-13T14:28:31.901Z",
+  "db": "velora_qa_fb8923d70db284",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 12889
+    },
+    {
+      "ids": "PN-03",
+      "status": "PASS",
+      "detail": "Synthetic registration twice. One encrypted document, disabled after check",
+      "ms": 14483
+    },
+    {
+      "ids": "ROLES",
+      "status": "PASS",
+      "detail": [
+        401,
+        403,
+        403
+      ],
+      "ms": 14958
+    },
+    {
+      "ids": "JSON",
+      "status": "PASS",
+      "detail": "Malformed body HTTP 400",
+      "ms": 14970
+    },
+    {
+      "ids": "CATALOGUE",
+      "status": "PASS",
+      "detail": {
+        "items": 108,
+        "photos": 131,
+        "distinct": 131
+      },
+      "ms": 14973
+    },
+    {
+      "ids": "PN-12",
+      "status": "PASS",
+      "detail": "Separate login restored muted promotions",
+      "ms": 16136
+    },
+    {
+      "ids": "LIMIT",
+      "status": "PASS",
+      "detail": {
+        "requests": 59,
+        "status": 429
+      },
+      "ms": 16348
+    }
+  ]
+}

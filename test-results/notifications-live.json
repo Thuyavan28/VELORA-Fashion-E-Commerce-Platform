@@ -1,0 +1,77 @@
+{
+  "site": "https://velora-fashion.expo.app",
+  "base": "https://velora-fashion-e-commerce-platform-psi.vercel.app/api/v1",
+  "time": "2026-12-14T12:03:18.818Z",
+  "rows": [
+    {
+      "test": "Mute stored",
+      "ok": true
+    },
+    {
+      "test": "Preference synced to second session",
+      "ok": true
+    },
+    {
+      "test": "Muted job suppressed",
+      "ok": true
+    },
+    {
+      "test": "Opt in",
+      "ok": true
+    },
+    {
+      "test": "Automatic toast and badges",
+      "ok": true,
+      "detail": {
+        "ms": 4554,
+        "socketEvents": 2
+      }
+    },
+    {
+      "test": "Deduplication and timestamps",
+      "ok": true
+    },
+    {
+      "test": "Account isolation",
+      "ok": true
+    },
+    {
+      "test": "Inbox to bag and cross-session read",
+      "ok": true
+    },
+    {
+      "test": "Offline persistence",
+      "ok": true
+    },
+    {
+      "test": "Reconnect without page reload",
+      "ok": true
+    },
+    {
+      "test": "Restart without duplicate toast",
+      "ok": true
+    },
+    {
+      "test": "Mark all as read",
+      "ok": true
+    },
+    {
+      "test": "Delete and persistent history",
+      "ok": true
+    },
+    {
+      "test": "Atlas audit",
+      "ok": true,
+      "detail": [
+        "suppressed",
+        "in_app_only",
+        "in_app_only"
+      ]
+    },
+    {
+      "test": "Web runtime errors",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

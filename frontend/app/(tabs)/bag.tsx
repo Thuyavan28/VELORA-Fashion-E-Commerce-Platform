@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
@@ -24,8 +25,6 @@ import { useTheme } from '../../context/ThemeContext';
 import { notify, Sheet } from '../../components/common/Feedback';
 import { api, errorMessage, mutationHeaders, queryClient } from '../../services/api';
 import type { BagItem } from '../../types';
-
-const bagActionColor = '#FF4C2B';
 
 function BagRow({ item }: { item: BagItem }) {
   const { width, fontScale } = useWindowDimensions();
@@ -82,7 +81,7 @@ function BagRow({ item }: { item: BagItem }) {
       layout={reduced ? undefined : LinearTransition.springify().damping(20).stiffness(200)}
       exiting={reduced ? undefined : FadeOut.duration(160)}
     >
-      <Panel style={{ padding: wide ? 20 : 12 }}>
+      <Panel style={{ padding: wide ? metrics.space[20] : metrics.space[12] }}>
         <View style={{ flexDirection: 'row', gap: spacing.lg }}>
           <Image
             source={item.productId?.images?.[0]}
@@ -153,7 +152,7 @@ function BagRow({ item }: { item: BagItem }) {
                     }}
                     onPress={() => update({ action: 'remove' })}
                   >
-                    <Trash2 size={18} color={colors.error} />
+                    <Trash2 size={metrics.icon[18]} color={colors.error} />
                   </PressableScale>
                 ) : (
                   <Button
@@ -162,7 +161,7 @@ function BagRow({ item }: { item: BagItem }) {
                     secondary="neutral"
                     disabled={removing}
                     onPress={() => update({ action: 'remove' })}
-                    icon={<Trash2 size={15} color={colors.onPrimary} />}
+                    icon={<Trash2 size={metrics.icon[15]} color={colors.onPrimary} />}
                   />
                 )}
               </View>
@@ -189,6 +188,8 @@ function BagRow({ item }: { item: BagItem }) {
                 action === 'variant' ? 'Size & colour' : action === 'save' ? 'Save for later' : 'Move to bag';
               const Icon =
                 action === 'variant' ? SlidersHorizontal : action === 'save' ? Bookmark : ArrowRight;
+              const foreground = action === 'restore' || pending?.action === 'save' && action === 'save'
+                ? colors.onPrimary : colors.onOrange;
               return (
                 <PressableScale
                   key={action}
@@ -207,18 +208,23 @@ function BagRow({ item }: { item: BagItem }) {
                     justifyContent: 'center',
                     backgroundColor: pending?.action === action && action !== 'variant'
                       ? colors.buttonDisabled
-                      : action === 'restore' ? colors.buttonNeutral : bagActionColor,
+                      : action === 'restore' ? colors.buttonNeutral : colors.bagAction,
                     borderRadius: radius.md,
-                    paddingVertical: 8,
-                    paddingHorizontal: 5,
-                    gap: 6,
+                    paddingVertical: metrics.space[8],
+                    paddingHorizontal: metrics.space[5],
+                    gap: metrics.space[6],
                   }}
                 >
-                  {showActionIcons && <Icon size={17} strokeWidth={2} color={colors.onPrimary} />}
+                  {showActionIcons && <Icon size={metrics.icon[17]} strokeWidth={2} color={foreground} />}
                   <T
                     variant="button"
-                    color={colors.onPrimary}
-                    style={{ fontSize: width < 390 ? 13 : 14, flexShrink: 1, textAlign: 'center' }}
+                    color={foreground}
+                    style={{
+                      fontSize: width < 390 ? metrics.font[13] : metrics.font[14], flexShrink: 1, textAlign: 'center',
+                      ...(action !== 'restore' && !pending ? {
+                        textShadowColor: colors.orangeLabelShadow, textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 },
+                      } : {}),
+                    }}
                   >
                     {label}
                   </T>
@@ -267,13 +273,13 @@ export default function Bag() {
         <Message error={query.error} retry={() => void query.refetch()} />
       ) : (
         <>
-          <View style={{ flexDirection: wide ? 'row' : 'column', gap: 24 }}>
-            <View style={{ flex: wide ? 1 : undefined, gap: 18 }}>
+          <View style={{ flexDirection: wide ? 'row' : 'column', gap: metrics.space[24] }}>
+            <View style={{ flex: wide ? 1 : undefined, gap: metrics.space[18] }}>
               {active.length ? (
                 <>
                   <View style={{ gap: spacing.xs }}>
                     <Eyebrow>Your selection</Eyebrow>
-                    <T variant="title" style={{ fontSize: 26, lineHeight: 32 }}>
+                    <T variant="title" style={{ fontSize: metrics.font[26], lineHeight: metrics.leading[32] }}>
                       {active.reduce((n, i) => n + i.quantity, 0)}{' '}
                       {active.reduce((n, i) => n + i.quantity, 0) === 1 ? 'piece' : 'pieces'} in your bag
                     </T>
@@ -291,14 +297,14 @@ export default function Bag() {
 
             </View>
             {!!active.length && query.data ? (
-              <View style={{ width: wide ? '36%' : '100%', gap: 20 }}>
+              <View style={{ width: wide ? '36%' : '100%', gap: metrics.space[20] }}>
                 <PriceSummary totals={query.data.totals} />
                 <View style={{ gap: spacing.sm }}>
                   <Button
                     title="Proceed to checkout"
                     disabled={active.some((i) => !i.available || selectionChanged(i))}
                     onPress={() => router.push('/checkout')}
-                    icon={<ArrowRight size={18} color={colors.onPrimary} />}
+                    icon={<ArrowRight size={metrics.icon[18]} color={colors.onPrimary} />}
                   />
                   <Button
                     secondary="neutral"

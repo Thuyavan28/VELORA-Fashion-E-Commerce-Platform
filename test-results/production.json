@@ -1,0 +1,452 @@
+{
+  "origin": "https://velora-fashion-e-commerce-platform-psi.vercel.app",
+  "checked": "2026-12-14T12:11:08.914Z",
+  "products": 108,
+  "categories": 9,
+  "passed": 62,
+  "total": 62,
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "count": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/categories",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "count": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "expected": 400,
+      "actual": 400,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expected": 400,
+      "actual": 400,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/auth/me",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/search?q=shirt",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "count": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/6b1cd5e8b6e8cd81594c474c",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/categories/6b1cd5e3b6e8cd81594c4712/products",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "count": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wishlist",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wishlist",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/wishlist/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/bag",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bag/validate",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bag/items",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bag/merge",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/bag/items/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bag/items/000000000000000000000000/save",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/bag/items/000000000000000000000000/restore",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/bag/items/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/activity/view",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/activity/merge",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/activity/recently-viewed",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/activity/continue-shopping",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/preferences",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/preferences/theme",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/000000000000000000000000/invoice",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders/000000000000000000000000/reorder",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders/000000000000000000000000/cancel",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders/000000000000000000000000/return",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/create-order",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/verify",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/000000000000000000000000/check-decline",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/000000000000000000000000/status",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/preferences",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/notifications/preferences",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/devices",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/notifications/devices/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/notifications/read-all",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/notifications/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/notifications/000000000000000000000000/read",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recommendations/trending",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "count": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recommendations/products/6b1cd5e8b6e8cd81594c474c",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "count": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recommendations",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "count": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/addresses",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/addresses",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/addresses/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/addresses/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/products/000000000000000000000000",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/orders/000000000000000000000000/status",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/payments/000000000000000000000000/refund",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/campaigns",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/webhook",
+      "expected": 400,
+      "actual": 400,
+      "ok": true
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/api/v1/auth/login",
+      "expected": 204,
+      "actual": 204,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "count": 20
+    }
+  ]
+}

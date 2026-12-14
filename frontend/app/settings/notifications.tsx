@@ -5,7 +5,7 @@ import { Screen, AuthGate, T, Button, Message, Loading } from '../../components/
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../stores/auth';
 import { api, queryClient } from '../../services/api';
-import { registerPush } from '../../services/notifications';
+import { enableLocalNotifications } from '../../services/notifications';
 const names: Record<string, string> = {
   payment_success: 'Successful payments',
   payment_failure: 'Unsuccessful payments',
@@ -28,6 +28,7 @@ export default function NotificationPreferences() {
   const query = useQuery<Record<string, boolean>>({
     queryKey: ['notification-preferences', user?._id],
     enabled: !!user,
+    refetchInterval: 5000,
     queryFn: async () => (await api.get('/notifications/preferences')).data.data,
   });
   return (
@@ -36,17 +37,17 @@ export default function NotificationPreferences() {
         <T muted>Choose the updates you want to hear about.</T>
         {Platform.OS === 'web' ? (
           <T variant="caption" muted>
-            New alerts appear under the bell. Enable phone notifications in the VELORA app.
+            New alerts appear under the bell and sync when you reconnect.
           </T>
         ) : (
           <Button
-            title="Enable phone notifications"
+            title="Enable local notifications"
             loading={busy}
             onPress={() => {
               setBusy(true);
               setError(undefined);
-              void registerPush()
-                .then(() => setMessage('Notifications are enabled on this device.'))
+              void enableLocalNotifications()
+                .then(() => setMessage('Local alerts are enabled while the app is running.'))
                 .catch(setError)
                 .finally(() => setBusy(false));
             }}
@@ -75,13 +76,17 @@ export default function NotificationPreferences() {
                 trackColor={{ false: colors.border, true: colors.primary }}
                 thumbColor={colors.canvas}
                 accessibilityLabel={names[category] ?? category.replaceAll('_', ' ')}
+                disabled={busy}
                 value={value}
                 onValueChange={(enabled) => {
+                  setBusy(true);
+                  setError(undefined);
                   void api
                     .patch('/notifications/preferences', { categories: { [category]: enabled } })
                     .then(() => queryClient.invalidateQueries({ queryKey: ['notification-preferences'] }))
                     .then(() => queryClient.invalidateQueries({ queryKey: ['notifications'] }))
-                    .catch(setError);
+                    .catch(setError)
+                    .finally(() => setBusy(false));
                 }}
               />
             </View>

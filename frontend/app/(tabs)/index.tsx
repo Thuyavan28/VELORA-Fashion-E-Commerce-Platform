@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { View, Pressable, ScrollView, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
@@ -46,9 +47,9 @@ export default function Home() {
       {width < 960 && <MobileHeader />}
       <Campaign categories={categories.data} />
       <Reveal delay={60}>
-        <View style={{ gap: 18 }}>
+        <View style={{ gap: metrics.space[18] }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <T variant="heading" style={{ fontSize: width < 375 ? 21 : 25 }}>
+            <T variant="heading" style={{ fontSize: width < 375 ? metrics.font[21] : metrics.font[25] }}>
               Shop by category
             </T>
             <Pressable onPress={() => router.navigate('/categories')} accessibilityRole="link" hitSlop={10}>
@@ -65,7 +66,7 @@ export default function Home() {
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ flexGrow: 1, gap: 12, justifyContent: 'space-between' }}
+              contentContainerStyle={{ flexGrow: 1, gap: metrics.space[12], justifyContent: 'space-between' }}
             >
               {categories.data?.map((c) => (
                 <Pressable
@@ -74,7 +75,7 @@ export default function Home() {
                   onPress={() => router.push('/category/' + c._id)}
                   style={({ pressed }) => ({
                     width: size,
-                    gap: 8,
+                    gap: metrics.space[8],
                     alignItems: 'center',
                     transform: [{ scale: pressed ? 0.97 : 1 }],
                   })}
@@ -95,11 +96,11 @@ export default function Home() {
                     style={{
                       textAlign: 'center',
                       width: size,
-                      paddingVertical: 4,
+                      paddingVertical: metrics.space[4],
                       backgroundColor: colors.buttonSecondary,
                       borderRadius: 14,
                       overflow: 'hidden',
-                      fontSize: size < 95 ? 12 : 14,
+                      fontSize: size < 95 ? metrics.font[12] : metrics.font[14],
                     }}
                   >
                     {c.name}
@@ -115,7 +116,6 @@ export default function Home() {
         products={recent}
         loading={continuing.isPending}
         error={continuing.error}
-        compact
       />
       <Reveal delay={130}>
         <ProductRail
@@ -131,7 +131,7 @@ export default function Home() {
         loading={recommendations.isPending}
         error={recommendations.error}
       />
-      <View style={{ gap: 20, paddingTop: spacing.xxl, borderTopWidth: 1, borderColor: colors.border }}>
+      <View style={{ gap: metrics.space[20], paddingTop: spacing.xxl, borderTopWidth: 1, borderColor: colors.border }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <T variant="title">New arrivals</T>
           <Pressable accessibilityRole="link" hitSlop={10} onPress={() => router.push('/search?sort=new')}>

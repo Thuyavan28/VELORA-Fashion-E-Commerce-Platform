@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useQuery } from '@tanstack/react-query';
 import { View, Pressable, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
@@ -47,7 +48,7 @@ export default function Categories() {
                   borderRadius: radius.md,
                   overflow: 'hidden',
                   paddingBottom: spacing.md,
-                  backgroundColor: pressed ? colors.primaryPressed : colors.buttonSecondary,
+                  backgroundColor: pressed ? colors.primaryPressed : colors.collectionCard,
                 })}
               >
                 <Image
@@ -62,7 +63,7 @@ export default function Categories() {
                 <T
                   variant="heading"
                   color={colors.onPrimary}
-                  style={{ paddingHorizontal: spacing.md, marginTop: spacing.sm, fontSize: width < 500 ? 17 : 22 }}
+                  style={{ paddingHorizontal: spacing.md, marginTop: spacing.sm, fontSize: width < 500 ? metrics.font[17] : metrics.font[22] }}
                   numberOfLines={1}
                 >
                   {c.name}

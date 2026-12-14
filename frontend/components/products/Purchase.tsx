@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useState } from 'react';
 import { View, Pressable } from 'react-native';
 import { Image } from 'expo-image';
@@ -14,8 +15,8 @@ export function Price({ product: p, small = false }: { product: Product; small?:
   const { colors } = useTheme();
   const off = p.originalPrice > p.price ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
   return (
-    <View style={{ gap: 4 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
+    <View style={{ gap: metrics.space[4] }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: metrics.space[7], flexWrap: 'wrap' }}>
         <T variant={small ? 'button' : 'title'}>{money(p.price)}</T>
         {off > 0 && (
           <T variant={small ? 'caption' : 'product'} muted style={{ textDecorationLine: 'line-through' }}>
@@ -24,7 +25,7 @@ export function Price({ product: p, small = false }: { product: Product; small?:
         )}
       </View>
       {off > 0 && (
-        <T variant="caption" style={{ fontFamily: 'Inter_600SemiBold' }} color={colors.promotion}>
+        <T variant="caption" style={{ fontFamily: metrics.family.strong }} color={colors.promotion}>
           {off}% off
         </T>
       )}
@@ -37,7 +38,7 @@ export function Gallery({ product, width }: { product: Product; width: number })
   const reduced = useReducedMotion();
   const [zoom, show] = useState(false);
   return (
-    <View style={{ width, gap: 12 }}>
+    <View style={{ width, gap: metrics.space[12] }}>
       <Pressable accessibilityLabel="Enlarge photo" accessibilityRole="button" onPress={() => show(true)}>
         <Image
           source={product.images[index]}
@@ -48,7 +49,7 @@ export function Gallery({ product, width }: { product: Product; width: number })
         />
       </Pressable>
       {product.images.length > 1 && (
-        <View style={{ flexDirection: 'row', gap: 10, flexWrap: 'wrap' }}>
+        <View style={{ flexDirection: 'row', gap: metrics.space[10], flexWrap: 'wrap' }}>
           {product.images.map((image, i) => (
             <Pressable
               key={image}
@@ -57,7 +58,7 @@ export function Gallery({ product, width }: { product: Product; width: number })
               accessibilityRole="button"
               onPress={() => set(i)}
               style={{
-                padding: 3,
+                padding: metrics.space[3],
                 borderColor: index === i ? colors.primary : colors.border,
                 borderWidth: 2,
                 borderRadius: 8,
@@ -89,10 +90,10 @@ export function Purchase({ product: p, close }: { product: Product; close?: () =
   const max = Math.min(10, selected?.stock || 1);
   const available = p.variants.some((v) => v.stock > 0);
   return (
-    <View style={{ gap: 16 }}>
-      <View style={{ gap: 8 }}>
+    <View style={{ gap: metrics.space[16] }}>
+      <View style={{ gap: metrics.space[8] }}>
         <T variant="button">Colour</T>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: metrics.space[8] }}>
           {[...new Set(p.variants.map((v) => v.color))].map((c) => (
             <Chip
               key={c}
@@ -108,9 +109,9 @@ export function Purchase({ product: p, close }: { product: Product; close?: () =
           ))}
         </View>
       </View>
-      <View style={{ gap: 8 }}>
+      <View style={{ gap: metrics.space[8] }}>
         <T variant="button">Size</T>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: metrics.space[8] }}>
           {variants.map((v) => (
             <Chip
               key={v._id}
@@ -126,7 +127,7 @@ export function Purchase({ product: p, close }: { product: Product; close?: () =
           ))}
         </View>
       </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: metrics.space[12] }}>
         <QtyStepper
           value={quantity}
           max={max}
@@ -150,9 +151,9 @@ export function Purchase({ product: p, close }: { product: Product; close?: () =
         title={add.isSuccess ? 'Added to your bag' : 'Add to bag'}
         icon={
           add.isSuccess ? (
-            <Check color={colors.onPrimary} size={19} />
+            <Check color={colors.onPrimary} size={metrics.icon[19]} />
           ) : (
-            <ShoppingBag color={colors.onPrimary} size={19} />
+            <ShoppingBag color={colors.onPrimary} size={metrics.icon[19]} />
           )
         }
         disabled={!selected || selected.stock < quantity}
@@ -174,7 +175,7 @@ export function Purchase({ product: p, close }: { product: Product; close?: () =
         <Button
           title="View bag"
           secondary
-          icon={<Check color={colors.onPrimary} size={18} />}
+          icon={<Check color={colors.onPrimary} size={metrics.icon[18]} />}
           onPress={() => router.navigate('/bag')}
         />
       )}

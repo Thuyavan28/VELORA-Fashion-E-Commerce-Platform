@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
@@ -30,12 +31,12 @@ export default function Settings() {
     <Screen title="Settings" back>
       <MenuRow
         title="Appearance"
-        icon={<Palette size={20} color={colors.link} />}
+        icon={<Palette size={metrics.icon[20]} color={colors.link} />}
         onPress={() => router.push('/settings/appearance')}
       />
       <MenuRow
         title="Notification preferences"
-        icon={<Bell size={20} color={colors.link} />}
+        icon={<Bell size={metrics.icon[20]} color={colors.link} />}
         onPress={() => router.push('/settings/notifications')}
       />
       <AuthGate>

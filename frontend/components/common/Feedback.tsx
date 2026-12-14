@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { type PropsWithChildren, useEffect, useRef, useState } from 'react';
 import {
   Modal,
@@ -15,9 +16,7 @@ import Animated, {
   FadeIn,
   FadeInDown,
   FadeOut,
-  ZoomIn,
   FadeOutDown,
-  ZoomOut,
   useReducedMotion,
 } from 'react-native-reanimated';
 import { T } from './UI';
@@ -78,8 +77,8 @@ export function Sheet({
           <Animated.View
             accessibilityViewIsModal
             onAccessibilityEscape={close}
-            entering={reduced ? undefined : (wide ? ZoomIn : FadeInDown).duration(300)}
-            exiting={reduced ? undefined : (wide ? ZoomOut : FadeOutDown).duration(160)}
+            entering={reduced ? undefined : wide ? FadeIn.duration(200) : FadeInDown.duration(280)}
+            exiting={reduced ? undefined : (wide ? FadeOut : FadeOutDown).duration(160)}
             style={{
               width: '100%',
               maxWidth: centered ? Math.min(400, width - safe.left - safe.right - 32) : 530,
@@ -88,11 +87,11 @@ export function Sheet({
               borderRadius: wide ? radius.lg : 0,
               borderTopLeftRadius: radius.lg,
               borderTopRightRadius: radius.lg,
-              paddingHorizontal: 20,
+              paddingHorizontal: metrics.space[20],
               paddingBottom: wide ? 20 : Math.max(18, safe.bottom),
             }}
           >
-            <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 10 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: metrics.space[10] }}>
               <T variant="heading" style={{ flex: 1 }}>
                 {title}
               </T>
@@ -108,7 +107,7 @@ export function Sheet({
             </View>
             <ScrollView
               keyboardShouldPersistTaps="handled"
-              contentContainerStyle={{ gap: 16, paddingBottom: 8 }}
+              contentContainerStyle={{ gap: metrics.space[16], paddingBottom: metrics.space[8] }}
             >
               {children}
             </ScrollView>

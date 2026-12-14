@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "ids": "SECRETS",
+      "status": "PASS",
+      "detail": {
+        "checked": 5,
+        "files": 296,
+        "commits": 3,
+        "matches": []
+      }
+    },
+    {
+      "ids": "TH-10",
+      "status": "PASS",
+      "detail": {
+        "screenAndComponentFiles": 41,
+        "flagged": []
+      }
+    },
+    {
+      "ids": "GITHUB",
+      "status": "FAIL",
+      "detail": {
+        "remote": "45665085be5847fc837aeb062212adbf2636e029",
+        "workingChanges": 83
+      }
+    }
+  ]
+}

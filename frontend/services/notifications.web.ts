@@ -1,2 +1,4 @@
-export async function registerPush() { throw new Error('Install a VELORA Android or iOS development build to enable push. Notification history works on web.'); }
+// Web alerts use the shared inbox and toast. Never import native Expo APIs here.
+export async function enableLocalNotifications() {}
+export async function showLocalNotification() {}
 export function listenNotifications() { return () => {}; }

@@ -1,0 +1,41 @@
+module.exports=async({web,account,serve,products,call,record,wait,config,dep,out})=>{
+ if(!config.RAZORPAY_KEY_ID?.startsWith('rzp_test_')||!config.RAZORPAY_KEY_SECRET)return record('OR-03','BLOCKED','Test credentials unavailable');
+ const a=await account('sandbox'),p=products.find(p=>p.variants[0].stock>3);
+ await call(a,'/addresses','POST',{recipientName:'QA Shopper',phone:'9000090000',line1:'Test Street 1',city:'Chennai',state:'Tamil Nadu',postalCode:'600001',isDefault:true});
+ await call(a,'/bag/items','POST',{productId:p._id,variantId:p.variants[0]._id,quantity:2});
+ const browser=await serve(),c=await browser.newContext({reducedMotion:'reduce'}),page=await c.newPage();
+ const button=name=>page.getByRole('button',{name,exact:true}).first();
+ page.setDefaultTimeout(20000);
+ await page.goto(web+'/login');
+ await button('Use device setting').click();
+ await page.locator('input').nth(0).fill(a.email);
+ await page.locator('input').nth(1).fill(a.password);
+ await button('Sign in').click();
+ await page.waitForURL(web+'/');
+ await call(a,'/activity/view','POST',{productId:p._id});
+ await page.goto(web+'/bag');
+ await button('Proceed to checkout').click();
+ await button('Pay securely').waitFor();
+ const quote=(await call(a,'/bag')).data;
+ record('OR-01 OR-02',quote.totals.totalAmount===p.price*2+(p.price*2<199900?9900:0),'Checkout opened at '+quote.totals.totalAmount+' paise');
+ let created;
+ page.on('response',async res=>{if(res.url().endsWith('payments/create-order'))created=res.status()});
+ await button('Pay securely').click();
+ await wait(9000);
+ const f=page.frames().find(f=>f.url().startsWith('https://api.razorpay.com/'));
+ if(!f)return record('OR-03','BLOCKED','Hosted frame unavailable. Create order HTTP '+created);
+
+
+ await page.screenshot({path:require('path').join(out,'qa-checkout.jpg')});
+ const close=f.locator('[aria-label*="close" i],[title*="close" i],[data-testid*="close" i]').first();
+ if(await close.isVisible())await close.click();
+ else await page.mouse.click(15,15);
+ await wait(1200);
+ const yes=f.getByText(/Yes, (exit|cancel)|^Cancel Payment$|^Exit$|^Yes, Close$/i).first();
+ if(await yes.isVisible().catch(()=>false))await yes.click({timeout:2500}).catch(()=>{});
+ await wait(2400);
+ const dialog=await button('Exit checkout').isVisible();
+ if(dialog)await button('Exit checkout').click();
+ await wait(1300);
+ record('OR-05',dialog&&page.url()===web+'/bag'&&(await call(a,'/bag')).data.items.length===1,'Dismissal prompt '+dialog+' returned to '+new URL(page.url()).pathname);
+};

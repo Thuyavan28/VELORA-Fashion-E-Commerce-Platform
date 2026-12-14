@@ -27,7 +27,7 @@ export function useSync() {
       void queryClient.invalidateQueries();
       void useThemeStore
         .getState()
-        .sync()
+        .sync(user._id)
         .catch((e) => {
           if (alive) setWarning(errorMessage(e));
         });
@@ -39,6 +39,7 @@ export function useSync() {
       'wishlist:updated': ['wishlist'],
       'order:updated': ['orders', 'order', 'bag', 'notifications', 'activity'],
       'notification:read': ['notifications'],
+      'notification:preferences': ['notification-preferences', 'notifications'],
       'notification:deleted': ['notifications'],
       'recommendations:invalidated': ['recommendations'],
     };
@@ -48,12 +49,12 @@ export function useSync() {
           void queryClient.invalidateQueries({ queryKey: [key] });
         }),
       );
-    // The authenticated inbox is shared by socket, push and reconnect updates.
+    // The authenticated inbox is shared by socket, local alerts and reconnect updates.
     socket.on('notification:created', () => {
       void queryClient.invalidateQueries({ queryKey: ['notifications'] });
     });
     socket.on('theme:updated', () => {
-      void useThemeStore.getState().sync();
+      void useThemeStore.getState().sync(user._id).catch(e => { if (alive) setWarning(errorMessage(e)); });
     });
     socket.on('connect', () => {
       setWarning((current) => current === offlineWarning ? '' : current);

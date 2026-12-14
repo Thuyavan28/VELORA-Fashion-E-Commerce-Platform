@@ -1,0 +1,90 @@
+{
+  "started": "2026-12-13T14:19:20.769Z",
+  "db": "velora_qa_dc3560a5a93fb6",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 11425
+    },
+    {
+      "ids": "RV-06",
+      "status": "PASS",
+      "detail": "Preview stored locally, 1 row",
+      "ms": 18306
+    },
+    {
+      "ids": "RV-07 RV-08 RV-15",
+      "status": "PASS",
+      "detail": "Retained on abort 1, merged 2 with original timestamp",
+      "ms": 28093
+    },
+    {
+      "ids": "TH-02 TH-04 TH-05",
+      "status": "PASS",
+      "detail": "Profile selection persisted across reload in Atlas and browser",
+      "ms": 32639
+    },
+    {
+      "ids": "TH-06",
+      "status": "PASS",
+      "detail": "Independent context restored dark preference",
+      "ms": 37601
+    },
+    {
+      "ids": "TH-07",
+      "status": "PASS",
+      "detail": "Device B received light preference without reload",
+      "ms": 38391
+    },
+    {
+      "ids": "RV-01 RV-09",
+      "status": "PASS",
+      "detail": "Product appeared on Device B without reload true",
+      "ms": 43360
+    },
+    {
+      "ids": "RV-10",
+      "status": "PASS",
+      "detail": "Unpurchased quick action present",
+      "ms": 46506
+    },
+    {
+      "ids": "SC-10",
+      "status": "PASS",
+      "detail": "Second browser live bag true",
+      "ms": 48098
+    },
+    {
+      "ids": "RV-12",
+      "status": "PASS",
+      "detail": "Wishlist plus add from Continue Shopping",
+      "ms": 48310
+    },
+    {
+      "ids": "SC-20",
+      "status": "PASS",
+      "detail": "Interrupted quantity request, qty one, control enabled",
+      "ms": 53096
+    },
+    {
+      "ids": "WEB-INBOX",
+      "status": "PASS",
+      "detail": "Browser received campaign then cleared unread count",
+      "ms": 61765
+    },
+    {
+      "ids": "PN-19",
+      "status": "PASS",
+      "detail": "Logged out context inbox HTTP 401",
+      "ms": 64944
+    },
+    {
+      "ids": "RV-13",
+      "status": "PASS",
+      "detail": "Restored history after server and app restart",
+      "ms": 77280
+    }
+  ]
+}

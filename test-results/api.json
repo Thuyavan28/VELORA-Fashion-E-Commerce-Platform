@@ -1,0 +1,324 @@
+{
+  "started": "2026-12-13T16:06:39.122Z",
+  "db": "velora_qa_4dd951e369bb3c",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 10084
+    },
+    {
+      "ids": "RC-01 RC-07 RC-20",
+      "status": "PASS",
+      "detail": {
+        "cold": [
+          "kids",
+          "accessories",
+          "sportswear",
+          "ethnic",
+          "beauty"
+        ]
+      },
+      "ms": 11511
+    },
+    {
+      "ids": "RC-02",
+      "status": "PASS",
+      "detail": {
+        "before": [
+          "kids",
+          "accessories",
+          "sportswear",
+          "ethnic",
+          "beauty"
+        ],
+        "after": [
+          "men",
+          "men",
+          "men",
+          "men",
+          "men"
+        ]
+      },
+      "ms": 13144
+    },
+    {
+      "ids": "RC-03 RC-16",
+      "status": "PASS",
+      "detail": {
+        "before": [
+          "kids",
+          "accessories",
+          "sportswear",
+          "ethnic",
+          "beauty"
+        ],
+        "after": [
+          "women",
+          "women",
+          "women",
+          "women",
+          "women"
+        ]
+      },
+      "ms": 14861
+    },
+    {
+      "ids": "RC-04",
+      "status": "PASS",
+      "detail": {
+        "kidsBefore": 3,
+        "kidsAfter": 9
+      },
+      "ms": 15489
+    },
+    {
+      "ids": "RC-06",
+      "status": "PASS",
+      "detail": [
+        "kids",
+        "kids",
+        "kids",
+        "kids",
+        "kids"
+      ],
+      "ms": 16004
+    },
+    {
+      "ids": "RC-11 RC-12 RC-14",
+      "status": "PASS",
+      "detail": "Filtered two products. Unique count 20",
+      "ms": 17946
+    },
+    {
+      "ids": "RC-19",
+      "status": "PASS",
+      "detail": "Authenticated Socket.IO catalogue invalidation true",
+      "ms": 17948
+    },
+    {
+      "ids": "RV-03 RV-05",
+      "status": "PASS",
+      "detail": {
+        "count": 20,
+        "first": "casual-1",
+        "last": "accessories-3"
+      },
+      "ms": 29978
+    },
+    {
+      "ids": "RC-08 RC-09 RC-10 RV-02 RV-04",
+      "status": "PASS",
+      "detail": {
+        "stored": 50,
+        "displayed": 20,
+        "first": "beauty-1"
+      },
+      "ms": 47855
+    },
+    {
+      "ids": "RV-14",
+      "status": "PASS",
+      "detail": "Other account retains its three products",
+      "ms": 48116
+    },
+    {
+      "ids": "SC-01 SC-17",
+      "status": "PASS",
+      "detail": "Stored variant XS Striped server price 77900",
+      "ms": 48668
+    },
+    {
+      "ids": "SC-02 SC-11",
+      "status": "PASS",
+      "detail": "Concurrent additions, one row quantity 3",
+      "ms": 50020
+    },
+    {
+      "ids": "SC-03",
+      "status": "PASS",
+      "detail": "Separate variant row",
+      "ms": 50646
+    },
+    {
+      "ids": "SC-06 SC-08",
+      "status": "PASS",
+      "detail": "Saved three units excluded from subtotal",
+      "ms": 51471
+    },
+    {
+      "ids": "SC-21",
+      "status": "PASS",
+      "detail": "Other shopper delete 409",
+      "ms": 51990
+    },
+    {
+      "ids": "SC-07",
+      "status": "PASS",
+      "detail": "Restore preserves quantities",
+      "ms": 52828
+    },
+    {
+      "ids": "SC-04",
+      "status": "PASS",
+      "detail": "3 to 4 to 2",
+      "ms": 54190
+    },
+    {
+      "ids": "SC-12",
+      "status": "PASS",
+      "detail": [
+        404,
+        200
+      ],
+      "ms": 54899
+    },
+    {
+      "ids": "SC-13 SC-14 SC-15 SC-16",
+      "status": "PASS",
+      "detail": {
+        "types": [
+          "stock",
+          "price"
+        ],
+        "payable": 0,
+        "checkout": 409
+      },
+      "ms": 56700
+    },
+    {
+      "ids": "SC-09 RV-13 PN-12",
+      "status": "PASS",
+      "detail": "Fresh login after Express restart retained cart, history, wishlist, dark theme and muted promotions",
+      "ms": 65910
+    },
+    {
+      "ids": "SC-05",
+      "status": "PASS",
+      "detail": "Last active row removed",
+      "ms": 66610
+    },
+    {
+      "ids": "OR-14 OR-15 OR-16",
+      "status": "PASS",
+      "detail": "12 seeded historical orders, page 2 QA-ORDER-5, oldest QA-ORDER-11, filtered 1",
+      "ms": 67266
+    },
+    {
+      "ids": "OR-17",
+      "status": "PASS",
+      "detail": "Verified saved variant, INR amount, UPI, address, invoice",
+      "ms": 67559
+    },
+    {
+      "ids": "OR-20",
+      "status": "PASS",
+      "detail": "Reordered historical variant",
+      "ms": 69066
+    },
+    {
+      "ids": "OR-21",
+      "status": "PASS",
+      "detail": "Price warning and unavailable warning",
+      "ms": 70031
+    },
+    {
+      "ids": "OR-27",
+      "status": "PASS",
+      "detail": [
+        404,
+        404,
+        404
+      ],
+      "ms": 70871
+    },
+    {
+      "ids": "OR-25",
+      "status": "PASS",
+      "detail": "Return before delivery refused",
+      "ms": 71230
+    },
+    {
+      "ids": "OR-22",
+      "status": "PASS",
+      "detail": "Eligible cancellation recorded",
+      "ms": 71948
+    },
+    {
+      "ids": "OR-18",
+      "status": "PASS",
+      "detail": "All four fulfillment transitions",
+      "ms": 74244
+    },
+    {
+      "ids": "OR-23 OR-24",
+      "status": "PASS",
+      "detail": "Delivered cancellation refused, return requested",
+      "ms": 75115
+    },
+    {
+      "ids": "PN-09 PN-10",
+      "status": "PASS",
+      "detail": "48-hour fixture, two scheduled job calls, one eligible reminder",
+      "ms": 79540
+    },
+    {
+      "ids": "PN-05 PN-06 PN-07",
+      "status": "PASS",
+      "detail": [
+        "back_in_stock",
+        "price_drop",
+        "promotion",
+        "delivered",
+        "out_for_delivery",
+        "processing",
+        "shipped"
+      ],
+      "ms": 81872
+    },
+    {
+      "ids": "PN-08 PN-11 PN-18",
+      "status": "PASS",
+      "detail": "One eligible promotion, muted account suppressed, repeated event deduplicated",
+      "ms": 81950
+    },
+    {
+      "ids": "PN-15",
+      "status": "PASS",
+      "detail": "Unread 6 to zero",
+      "ms": 82580
+    },
+    {
+      "ids": "AUTH",
+      "status": "PASS",
+      "detail": [
+        401,
+        403,
+        400,
+        400,
+        400,
+        409,
+        401,
+        403
+      ],
+      "ms": 83945
+    },
+    {
+      "ids": "SESSION",
+      "status": "PASS",
+      "detail": "Refresh rotation, logout and session revocation",
+      "ms": 84479
+    },
+    {
+      "ids": "INDEX",
+      "status": "PASS",
+      "detail": [
+        "_id_",
+        "userId_1_productId_1_variantId_1",
+        "itemState_1_updatedAt_1"
+      ],
+      "ms": 84627
+    }
+  ]
+}

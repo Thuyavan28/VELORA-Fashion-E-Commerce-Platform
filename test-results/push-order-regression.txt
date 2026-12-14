@@ -1,0 +1,29 @@
+> velora-api@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand
+
+
+Test Suites: 2 passed, 2 total
+Tests:       29 passed, 29 total
+Snapshots:   0 total
+Time:        19.445 s, estimated 22 s
+Ran all test suites.
+
+> velora-api@1.0.0 lint
+> eslint .
+
+> velora-storefront@1.0.0 test
+> jest --runInBand
+
+
+Test Suites: 7 passed, 7 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        14.893 s
+Ran all test suites.
+
+> velora-storefront@1.0.0 typecheck
+> tsc --noEmit
+
+
+> velora-storefront@1.0.0 lint
+> expo lint

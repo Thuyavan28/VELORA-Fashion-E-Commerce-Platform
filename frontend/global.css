@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Paint the device canvas while Expo restores the saved theme and fonts. */
+html { background-color: theme('colors.canvas'); }
+@media (prefers-color-scheme: dark) {
+  html { background-color: theme('colors.ink'); }
+}
+
 /* Keep Expo's temporary development indicator clear of the mobile tabs. */
 @media (max-width: 959px) {
   .__expo_fast_refresh {

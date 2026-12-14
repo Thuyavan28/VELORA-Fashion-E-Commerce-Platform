@@ -1,0 +1,78 @@
+{
+  "db": "velora_qa_8d8b5b91bcd878",
+  "started": "2026-12-13T16:09:54.583Z",
+  "done": [
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/wishlist",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/wishlist/:id",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/addresses",
+      "status": 201
+    },
+    {
+      "method": "PATCH",
+      "path": "/addresses/:id",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/addresses",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/addresses/:id",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/bag/items",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/bag/items/:id",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/bag",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "status": 401
+    }
+  ],
+  "socket": "Second login received wishlist:updated over WebSocket",
+  "finished": "2026-12-13T16:10:06.186Z"
+}

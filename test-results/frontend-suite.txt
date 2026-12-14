@@ -1,0 +1,7 @@
+2026-12-13T14:28:12.982Z
+> velora-storefront@1.0.0 test
+> jest --runInBand --verbose
+Test Suites: 6 passed, 6 total
+Tests:       33 passed, 33 total
+Time:        14.04 s
+End 2026-12-13T14:28:30.934Z

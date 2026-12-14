@@ -1,3 +1,5 @@
+import { useSinglePress } from '../../hooks/useSinglePress';
+import { metrics } from '../../theme/metrics';
 import type { PropsWithChildren, ReactNode } from 'react';
 import {
   Pressable,
@@ -16,7 +18,7 @@ import { router, usePathname } from 'expo-router';
 import { ArrowLeft, ChevronRight, LockKeyhole, Minus, Plus } from 'lucide-react-native';
 import Animated, {
   Easing,
-  FadeInDown,
+  FadeIn,
   interpolateColor,
   useAnimatedStyle,
   useReducedMotion,
@@ -75,16 +77,17 @@ export function Button({
   onPress: () => void;
   disabled?: boolean;
   loading?: boolean;
-  secondary?: boolean | 'neutral';
+  secondary?: boolean | 'payment' | 'neutral';
   compact?: boolean;
   icon?: ReactNode;
 }) {
   const { colors, spacing, radius } = useTheme();
   const reduced = useReducedMotion();
   const press = useSharedValue(0);
-  const blocked = disabled || loading;
+  const { press: activate, blocked, busy } = useSinglePress(onPress, disabled || loading);
   const fill = blocked ? colors.buttonDisabled
     : secondary === 'neutral' ? colors.buttonNeutral
+    : secondary === 'payment' ? colors.paymentAccent
     : secondary ? colors.buttonSecondary : colors.buttonPrimary;
   const animated = useAnimatedStyle(() => ({
     transform: [{ scale: 1 - press.value * 0.03 }],
@@ -96,14 +99,14 @@ export function Button({
     <AnimatedPressable
       accessibilityRole="button"
       accessibilityLabel={title}
-      accessibilityState={{ disabled: blocked, busy: loading }}
+      accessibilityState={{ disabled: blocked, busy: busy || loading }}
       disabled={blocked}
-      onPress={onPress}
+      onPress={activate}
       onPressIn={() => {
         if (!reduced && !blocked) press.set(withTiming(1, { duration: animation.duration.micro }));
       }}
       onPressOut={() => {
-        if (!reduced && !blocked) press.set(withSpring(0, animation.spring.settle));
+        if (!reduced) press.set(withSpring(0, animation.spring.settle));
       }}
       style={[
         {
@@ -123,8 +126,13 @@ export function Button({
       {icon}
       <T
         variant="button"
-        color={colors.onPrimary}
-        style={{ flexShrink: 1, textAlign: 'center', fontSize: compact ? 14 : 15 }}
+        color={secondary === 'payment' && !blocked ? colors.onOrange : colors.onPrimary}
+        style={{
+          flexShrink: 1, textAlign: 'center', fontSize: compact ? metrics.font[14] : metrics.font[15],
+          ...(secondary === 'payment' && !blocked ? {
+            textShadowColor: colors.orangeLabelShadow, textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 },
+          } : {}),
+        }}
       >
         {loading ? 'Please wait…' : title}
       </T>
@@ -200,6 +208,11 @@ export function Field({
   );
 }
 
+// Keep the entrance stable across query updates and avoid a second slide during navigation.
+const screenEntrance = FadeIn.duration(animation.duration.quick).easing(
+  Easing.bezier(...animation.easing.enter),
+);
+
 export function Screen({
   children,
   title,
@@ -225,16 +238,10 @@ export function Screen({
     : layout.maxContentWidth;
   const gutter = pageGutter(width);
   const gap = pathname === '/' && width < 600 ? 22 : pageSectionGap(width);
-  const enter = animation.easing.enter;
+
   const content = (
     <Animated.View
-      entering={
-        reduced || !animate
-          ? undefined
-          : FadeInDown.duration(animation.duration.reveal).easing(
-              Easing.bezier(enter[0], enter[1], enter[2], enter[3]),
-            )
-      }
+      entering={reduced || !animate ? undefined : screenEntrance}
       style={{
         width: '100%',
         maxWidth,
@@ -277,12 +284,12 @@ export function Screen({
                 label="Back"
                 onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
               >
-                <ArrowLeft color={colors.text} size={22} />
+                <ArrowLeft color={colors.text} size={metrics.icon[22]} />
               </IconButton>
             )}
             <T
               variant="heading"
-              style={{ flex: 1, fontSize: width < 380 ? 20 : 24, marginLeft: back ? spacing.xs : 0 }}
+              style={{ flex: 1, fontSize: width < 380 ? metrics.font[20] : metrics.font[24], marginLeft: back ? spacing.xs : 0 }}
             >
               {title}
             </T>
@@ -292,6 +299,7 @@ export function Screen({
       )}
       {scroll ? (
         <ScrollView
+          nativeID="velora-page-scroll"
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={
             centered ? { flexGrow: 1, justifyContent: 'center' } : { paddingBottom: spacing.section }
@@ -335,7 +343,7 @@ export function Eyebrow({ children, color }: PropsWithChildren<{ color?: string 
         typography.caption,
         {
           color: color || colors.link,
-          fontFamily: 'Inter_600SemiBold',
+          fontFamily: metrics.family.strong,
           letterSpacing: 2.2,
           textTransform: 'uppercase',
         },
@@ -439,9 +447,9 @@ export function QtyStepper({
         overflow: 'hidden',
       }}
     >
-      {stepButton('Decrease quantity', <Minus size={16} color={colors.text} />, onDecrease, value <= min)}
+      {stepButton('Decrease quantity', <Minus size={metrics.icon[16]} color={colors.text} />, onDecrease, value <= min)}
       <T style={{ minWidth: spacing.xxl, textAlign: 'center', fontWeight: '600' }}>{value}</T>
-      {stepButton('Increase quantity', <Plus size={16} color={colors.text} />, onIncrease, value >= max)}
+      {stepButton('Increase quantity', <Plus size={metrics.icon[16]} color={colors.text} />, onIncrease, value >= max)}
     </View>
   );
 }
@@ -461,11 +469,11 @@ export function SectionHeader({
         flexDirection: 'row',
         alignItems: 'flex-end',
         justifyContent: 'space-between',
-        gap: 16,
+        gap: metrics.space[16],
         minHeight: 44,
       }}
     >
-      <View style={{ flex: 1, gap: 4 }}>
+      <View style={{ flex: 1, gap: metrics.space[4] }}>
         <T variant="heading">{title}</T>
         {caption ? (
           <T variant="caption" muted>
@@ -549,7 +557,7 @@ export function AuthGate({ children }: PropsWithChildren) {
           justifyContent: 'center',
         }}
       >
-        <LockKeyhole size={26} color={colors.link} />
+        <LockKeyhole size={metrics.icon[26]} color={colors.link} />
       </View>
       <View style={{ alignItems: 'center', gap: spacing.xs, maxWidth: 380 }}>
         <Eyebrow>Your account</Eyebrow>
@@ -625,7 +633,7 @@ export function MenuRow({
           </T>
         ) : null}
       </View>
-      <ChevronRight size={18} color={colors.menuChevron} />
+      <ChevronRight size={metrics.icon[18]} color={colors.menuChevron} />
     </PressableScale>
   );
 }

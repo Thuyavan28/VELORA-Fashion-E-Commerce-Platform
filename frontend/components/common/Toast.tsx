@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useEffect, useRef } from 'react';
 import { AccessibilityInfo, Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,7 +9,10 @@ import { create } from 'zustand';
 import { useInbox } from '../../hooks/useInbox';
 import { useLaunch } from '../../context/LaunchContext';
 import { useTheme } from '../../context/ThemeContext';
-import { newAlerts } from '../../services/inboxAlerts';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useAuth } from '../../stores/auth';
+import { showLocalNotification } from '../../services/notifications';
+import { newAlerts, type AlertCursor } from '../../services/inboxAlerts';
 import { api, queryClient } from '../../services/api';
 import { animation } from '../../theme/animation';
 import type { Notice } from '../../types';
@@ -38,7 +42,9 @@ function openInbox(notice: Notice) {
 
 export function Toast() {
   const inbox = useInbox(1, true).data?.data;
-  const previous = useRef<Notice[] | undefined>(undefined);
+  const owner = useAuth(s => s.user?._id);
+  const previous = useRef<AlertCursor[] | undefined>(undefined);
+  const pending = useRef(Promise.resolve());
   const current = useBanners((state) => state.queue[0]);
   const { revealed } = useLaunch();
   const { colors, radius, spacing } = useTheme();
@@ -47,17 +53,42 @@ export function Toast() {
 
   useEffect(() => () => { useBanners.setState({ queue: [] }); }, []);
   useEffect(() => {
-    if (!inbox) return;
-    const fresh = newAlerts(previous.current, inbox);
-    previous.current = inbox;
-    const read = new Set(inbox.filter((n) => n.readAt).map((n) => n._id));
-    useBanners.setState(({ queue }) => ({
-      queue: [
-        ...queue.filter((b) => !read.has(b.id)),
-        ...fresh.map((notice) => ({ id: notice._id, title: notice.title, notice })),
-      ],
-    }));
-  }, [inbox]);
+    if (!owner || !inbox) return;
+    let active = true;
+    const key = '@app/notifications/seen/' + owner;
+    // Persist only identifiers and timestamps. A reconnect after a reload
+    // can then alert on missed rows without replaying the entire inbox.
+    pending.current = pending.current.then(async () => {
+      if (!previous.current) {
+        const raw = await AsyncStorage.getItem(key).catch(() => null);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.every(r => typeof r?._id === 'string' &&
+                typeof r?.createdAt === 'string')) previous.current = parsed;
+          } catch { /* Ignore invalid device cache. */ }
+        }
+      }
+      if (!active || useAuth.getState().user?._id !== owner) return;
+      const fresh = newAlerts(previous.current, inbox);
+      const cursor = inbox.map(({ _id, createdAt }) => ({ _id, createdAt }));
+      const unread = new Set(inbox.filter(n => !n.readAt).map(n => n._id));
+      useBanners.setState(({ queue }) => ({
+        queue: [
+          ...queue.filter(b => !b.notice || unread.has(b.id)),
+          ...fresh.map(notice => ({ id: notice._id, title: notice.title, notice })),
+        ],
+      }));
+      previous.current = cursor;
+      if (Platform.OS !== 'web') {
+        for (const notice of fresh) void showLocalNotification(owner, notice).catch(() => {
+          if (useAuth.getState().user?._id === owner) notify('Local alert unavailable. Check your inbox.');
+        });
+      }
+      await AsyncStorage.setItem(key, JSON.stringify(cursor)).catch(() => {});
+    });
+    return () => { active = false; };
+  }, [owner, inbox]);
 
   useEffect(() => {
     if (!current || !revealed) return;
@@ -79,9 +110,9 @@ export function Toast() {
   const content = (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
       <View style={{ borderRadius: radius.pill, padding: spacing.sm, backgroundColor: accent + '1F' }}>
-        <Icon size={20} color={accent} />
+        <Icon size={metrics.icon[20]} color={accent} />
       </View>
-      <View style={{ flex: 1, gap: 3 }}>
+      <View style={{ flex: 1, gap: metrics.space[3] }}>
         <T variant="product" color={colors.text} numberOfLines={2}>{title}</T>
         {notice && (
           <T variant="caption" color={colors.secondary} numberOfLines={3}>{notice.message}</T>
@@ -136,7 +167,7 @@ export function Toast() {
         onPress={() => dismiss(id)}
         style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
       >
-        <X size={18} color={colors.secondary} />
+        <X size={metrics.icon[18]} color={colors.secondary} />
       </Pressable>
     </Animated.View>
   );

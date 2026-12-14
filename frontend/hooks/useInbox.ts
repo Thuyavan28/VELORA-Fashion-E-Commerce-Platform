@@ -12,7 +12,8 @@ export function useInbox(page = 1, watch = false) {
     enabled: !!id,
     queryFn: async () => (await api.get('/notifications', { params: { page } })).data,
     // Socket and foreground events are the fast path. Recover missed events on reconnect.
-    refetchInterval: watch ? 30000 : false,
+    refetchInterval: watch || page > 1 ? 5000 : false,
+    refetchOnReconnect: 'always',
     refetchIntervalInBackground: false,
   });
 }

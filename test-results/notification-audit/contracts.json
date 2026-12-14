@@ -1,0 +1,34 @@
+[
+  {
+    "test": "denied permission keeps the inbox available and avoids scheduling",
+    "status": "passed"
+  },
+  {
+    "test": "local opt-in schedules only a fresh, owned alert on the Android channel",
+    "status": "passed"
+  },
+  {
+    "test": "iOS delivers an immediate local request and does not need an Android channel",
+    "status": "passed"
+  },
+  {
+    "test": "foreground receipt invalidates inbox and a cold-start tap opens its verified destination once",
+    "status": "passed"
+  },
+  {
+    "test": "account switch while resolving an order tap prevents opening the previous account’s order",
+    "status": "passed"
+  },
+  {
+    "test": "inbox history is silent, but the first new offer in an empty inbox alerts",
+    "status": "passed"
+  },
+  {
+    "test": "concurrent alerts are queued in order and refreshes do not duplicate them",
+    "status": "passed"
+  },
+  {
+    "test": "read notices and older records moved back onto the page do not replay",
+    "status": "passed"
+  }
+]

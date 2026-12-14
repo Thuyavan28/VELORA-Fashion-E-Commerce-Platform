@@ -1,9 +1,10 @@
+import { metrics } from '../theme/metrics';
 import { useRef, useState } from 'react';
 import { View, Switch, Pressable, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Check, MapPin, Plus, QrCode, Truck } from 'lucide-react-native';
+import { Check, MapPin, Plus, Truck } from 'lucide-react-native';
 import { Screen, T, AuthGate, Button, Message, Loading, Panel, Eyebrow } from '../components/common/UI';
 import { PriceSummary } from '../components/cart/PriceSummary';
 import { useBag, money, selectionChanged } from '../hooks/useCommerce';
@@ -46,8 +47,14 @@ export default function Checkout() {
     '';
   const deliveryAddress = addresses.data?.find((a) => a._id === chosen);
 
+  const inFlight = useRef(false);
+  const paymentBlocked = !active.length || !deliveryAddress ||
+    active.some(selectionChanged) || active.some((i) => !i.available) ||
+    (!!bag.data?.issues.some((i) => i.type === 'price') && !accepted);
+
   const pay = async () => {
-    if (!user || !bag.data || processing) return;
+    if (!user || !bag.data || paymentBlocked || inFlight.current) return;
+    inFlight.current = true;
     setConfirmExit(false);
     setProcessing(true);
     setError(undefined);
@@ -77,6 +84,8 @@ export default function Checkout() {
       void queryClient.invalidateQueries({ queryKey: ['notifications'] });
       void queryClient.invalidateQueries({ queryKey: ['bag'] });
       void queryClient.invalidateQueries({ queryKey: ['orders'] });
+      void queryClient.invalidateQueries({ queryKey: ['activity'] });
+      void queryClient.invalidateQueries({ queryKey: ['recommendations'] });
       router.replace(`/payment-status?id=${order._id}`);
     } catch (e) {
       if (e instanceof CheckoutDismissed) {
@@ -92,6 +101,7 @@ export default function Checkout() {
       setError(e);
       await bag.refetch();
     } finally {
+      inFlight.current = false;
       setProcessing(false);
     }
   };
@@ -101,7 +111,7 @@ export default function Checkout() {
       <AuthGate>
         <View style={{ gap: spacing.xs }}>
           <Eyebrow>Almost there</Eyebrow>
-          <T variant="title" style={{ fontSize: 26, lineHeight: 32 }}>
+          <T variant="title" style={{ fontSize: metrics.font[26], lineHeight: metrics.leading[32] }}>
             Review and pay
           </T>
           <T muted>Review your delivery address and items before paying.</T>
@@ -118,14 +128,14 @@ export default function Checkout() {
             }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-              <MapPin size={20} color={colors.link} />
+              <MapPin size={metrics.icon[20]} color={colors.link} />
               <T variant="heading">Delivery address</T>
             </View>
             {!!addresses.data?.length && (
               <Button
                 title={addresses.data?.length ? 'Add or edit' : 'Add address'}
                 compact
-                secondary
+                secondary="payment"
                 onPress={() => {
                   setSelectedAddress('');
                   router.push({
@@ -133,7 +143,7 @@ export default function Checkout() {
                     params: { returnTo: 'checkout', add: addresses.data?.length ? 'no' : 'yes' },
                   });
                 }}
-                icon={<Plus size={16} color={colors.onPrimary} />}
+                icon={<Plus size={metrics.icon[16]} color={colors.onOrange} />}
               />
             )}
           </View>
@@ -198,12 +208,12 @@ export default function Checkout() {
                         backgroundColor: selected ? colors.primary : 'transparent',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        marginTop: 1,
+                        marginTop: metrics.space[1],
                       }}
                     >
-                      {selected ? <Check size={13} color={colors.onPrimary} /> : null}
+                      {selected ? <Check size={metrics.icon[13]} color={colors.onPrimary} /> : null}
                     </View>
-                    <View style={{ flex: 1, gap: 2 }}>
+                    <View style={{ flex: 1, gap: metrics.space[2] }}>
                       <View
                         style={{
                           flexDirection: 'row',
@@ -212,7 +222,7 @@ export default function Checkout() {
                           gap: spacing.sm,
                         }}
                       >
-                        <T style={{ fontFamily: 'Inter_600SemiBold' }}>{address.recipientName}</T>
+                        <T style={{ fontFamily: metrics.family.strong }}>{address.recipientName}</T>
                         {address.isDefault ? (
                           <T variant="caption" color={colors.link}>
                             Default
@@ -250,7 +260,7 @@ export default function Checkout() {
                 <View
                   style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm }}
                 >
-                  <Truck size={20} color={colors.link} />
+                  <Truck size={metrics.icon[20]} color={colors.link} />
                   <T variant="heading">Your pieces</T>
                   <T variant="caption" muted>
                     · {active.reduce((n, i) => n + i.quantity, 0)}{' '}
@@ -269,14 +279,14 @@ export default function Checkout() {
                       }}
                       contentFit="cover"
                     />
-                    <View style={{ flex: 1, gap: 2 }}>
+                    <View style={{ flex: 1, gap: metrics.space[2] }}>
                       <T variant="product" numberOfLines={2}>
                         {item.productId?.name || 'Unavailable product'}
                       </T>
                       <T variant="caption" muted>
                         {item.selectedSize} / {item.selectedColor} · Qty {item.quantity}
                       </T>
-                      <T style={{ fontFamily: 'Inter_600SemiBold', marginTop: spacing.xs }}>
+                      <T style={{ fontFamily: metrics.family.strong, marginTop: spacing.xs }}>
                         {money((item.productId?.price || 0) * item.quantity)}
                       </T>
                     </View>
@@ -326,37 +336,16 @@ export default function Checkout() {
               {pendingOrder ? (
                 <Button
                   title="Check this order’s payment status"
-                  secondary
+                  secondary="payment"
                   onPress={() => router.push(`/payment-status?id=${pendingOrder._id}`)}
                 />
               ) : null}
-              <View style={{ gap: spacing.sm }}>
-                <Button
-                  title={processing ? 'Processing payment…' : 'Pay securely'}
-                  loading={processing}
-                  disabled={
-                    active.some(selectionChanged) ||
-                    !active.length ||
-                    !deliveryAddress ||
-                    active.some((i) => !i.available) ||
-                    (bag.data.issues.some((i) => i.type === 'price') && !accepted)
-                  }
-                  onPress={() => void pay()}
-                />
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: spacing.xs,
-                  }}
-                >
-                  <QrCode size={18} color={colors.primary} />
-                  <T variant="caption" muted style={{ flexShrink: 1, textAlign: 'center' }}>
-                    Select UPI / QR to show a code for another device.
-                  </T>
-                </View>
-              </View>
+              <Button
+                title="Pay securely"
+                loading={processing}
+                disabled={paymentBlocked || processing}
+                onPress={() => pay()}
+              />
               <T variant="caption" muted>
                 Stock is reserved for 15 minutes after checkout starts. If payment is interrupted, you can
                 check its status safely.
@@ -368,10 +357,10 @@ export default function Checkout() {
           <T muted>
             Your items will stay in your bag. You can continue paying while your reservation is active.
           </T>
-          <Button title="Continue payment" onPress={() => void pay()} />
+          <Button title="Continue payment" disabled={paymentBlocked || processing} onPress={() => pay()} />
           <Button
             title="Exit checkout"
-            secondary
+            secondary="payment"
             onPress={() => {
               setConfirmExit(false);
               router.replace('/bag');

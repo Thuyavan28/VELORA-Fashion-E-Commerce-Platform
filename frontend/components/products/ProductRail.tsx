@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useRef, useState } from 'react';
 import { FlatList, View, Pressable, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
@@ -37,9 +38,9 @@ export function ProductRail({
     rail.current?.scrollToOffset({ offset: Math.max(0, offset + sign * (size + 16)), animated: !reduced });
   if (!loading && !error && !products?.length) return null;
   return (
-    <View style={{ gap: 14 }}>
+    <View style={{ gap: metrics.space[14] }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <T variant="heading" style={{ flex: 1, fontSize: width < 375 ? 21 : 25 }}>
+        <T variant="heading" style={{ flex: 1, fontSize: width < 375 ? metrics.font[21] : metrics.font[25] }}>
           {title}
         </T>
         {title === 'Recently viewed' && (
@@ -52,10 +53,10 @@ export function ProductRail({
         {width >= 700 && (products?.length || 0) * (size + 16) - 16 > pageContentWidth(width) && (
           <>
             <IconButton label={'Previous ' + title} onPress={() => jump(-1)}>
-              <ArrowLeft color={colors.text} size={20} />
+              <ArrowLeft color={colors.text} size={metrics.icon[20]} />
             </IconButton>
             <IconButton label={'Next ' + title} onPress={() => jump(1)}>
-              <ArrowRight color={colors.text} size={20} />
+              <ArrowRight color={colors.text} size={metrics.icon[20]} />
             </IconButton>
           </>
         )}
@@ -85,12 +86,12 @@ export function ProductRail({
                   alignItems: 'center',
                   backgroundColor: colors.buttonSecondary,
                   borderRadius: 10,
-                  gap: 14,
-                  padding: 10,
+                  gap: metrics.space[14],
+                  padding: metrics.space[10],
                 }}
               >
                 <Image source={item.images[0]} style={{ width: 68, height: 90, borderRadius: 6 }} />
-                <View style={{ flex: 1, gap: 4 }}>
+                <View style={{ flex: 1, gap: metrics.space[4] }}>
                   <T variant="caption" color={colors.onPrimary}>
                     {item.brand}
                   </T>

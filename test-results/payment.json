@@ -1,0 +1,159 @@
+{
+  "started": "2026-12-13T14:26:15.641Z",
+  "db": "velora_qa_e2a89cd3554faf",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 11009
+    },
+    {
+      "ids": "OR-01 OR-02",
+      "status": "PASS",
+      "detail": "Checkout opened at 299800 paise",
+      "ms": 33254
+    },
+    {
+      "ids": "OR-03 OR-06 OR-08",
+      "status": "PASS",
+      "detail": {
+        "checkout": 200,
+        "order": "confirmed",
+        "payment": "paid",
+        "total": 299800
+      },
+      "ms": 68356
+    },
+    {
+      "ids": "RC-05",
+      "status": "PASS",
+      "detail": {
+        "before": [
+          "kids-6",
+          "accessories-11",
+          "sportswear-5",
+          "ethnic-10",
+          "beauty-4"
+        ],
+        "after": [
+          "accessories-11",
+          "accessories-9",
+          "accessories-7",
+          "accessories-5",
+          "accessories-12"
+        ]
+      },
+      "ms": 68873
+    },
+    {
+      "ids": "RC-15",
+      "status": "PASS",
+      "detail": {
+        "purchase": true,
+        "wishlist": true,
+        "browse": true,
+        "responses": [
+          [
+            "kids-6",
+            "accessories-11",
+            "sportswear-5",
+            "ethnic-10",
+            "beauty-4"
+          ],
+          [
+            "accessories-11",
+            "accessories-9",
+            "accessories-7",
+            "accessories-5",
+            "accessories-12"
+          ],
+          [
+            "kids-6",
+            "kids-4",
+            "kids-2",
+            "kids-11",
+            "kids-9"
+          ],
+          [
+            "men-10",
+            "men-8",
+            "men-6",
+            "men-4",
+            "men-2"
+          ],
+          [
+            "men-10",
+            "men-8",
+            "men-6",
+            "men-4",
+            "men-2"
+          ],
+          [
+            "men-10",
+            "men-8",
+            "men-6",
+            "men-4",
+            "men-2"
+          ],
+          [
+            "men-10",
+            "men-8",
+            "men-6",
+            "men-4",
+            "men-2"
+          ]
+        ]
+      },
+      "ms": 70882
+    },
+    {
+      "ids": "OR-07",
+      "status": "PASS",
+      "detail": "Invalid test signature HTTP 400",
+      "ms": 71237
+    },
+    {
+      "ids": "LOCAL-WEBHOOK",
+      "status": "PASS",
+      "detail": {
+        "rejected": 400,
+        "capture": 200,
+        "repeat": 200,
+        "late": 200,
+        "paid": "paid",
+        "payments": 1,
+        "audit": 1,
+        "stockDelta": 2
+      },
+      "ms": 72864
+    },
+    {
+      "ids": "RC-13",
+      "status": "PASS",
+      "detail": "Purchased item excluded from both lists",
+      "ms": 72867
+    },
+    {
+      "ids": "OR-13",
+      "status": "PASS",
+      "detail": "Verification audit record",
+      "ms": 72947
+    },
+    {
+      "ids": "PN-04",
+      "status": "PASS",
+      "detail": [
+        "order_confirmation",
+        "payment_success"
+      ],
+      "ms": 72949
+    },
+    {
+      "ids": "SC-18",
+      "status": "PASS",
+      "detail": "Bag cleared and stock delta 2",
+      "ms": 73230
+    }
+  ]
+}

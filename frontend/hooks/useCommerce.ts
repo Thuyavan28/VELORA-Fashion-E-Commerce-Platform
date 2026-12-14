@@ -46,12 +46,12 @@ export function useHistory(continuing = false) {
             `/activity/${continuing ? 'continue-shopping' : 'recently-viewed'}`,
           )
         ).data.data;
-      const history = (await readStorage(STORAGE_KEYS.GUEST_HISTORY, historySchema, [])).slice(0, 20);
+      const history = (await readStorage(STORAGE_KEYS.GUEST_HISTORY, historySchema, []));
       if (!history.length) return [];
       const { data } = await api.get<Page<Product>>('/products', {
-        params: { ids: history.map((r) => r.productId).join(','), limit: 20 },
+        params: { ids: history.map((r) => r.productId).join(','), limit: 50 },
       });
-      return history.flatMap((h) => data.data.filter((p) => p._id === h.productId));
+      return history.flatMap((h) => data.data.filter((p) => p._id === h.productId)).slice(0, 20);
     },
   });
 }

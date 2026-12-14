@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-14T12:25:18.216Z",
+  "url": "https://velora-fashion-e-commerce-platform-psi.vercel.app/api/v1/payments/webhook",
+  "event": "payment.captured",
+  "status": "processed",
+  "providerPaymentMatched": true,
+  "browserVerification": false,
+  "paymentStatus": "paid",
+  "orderStatus": "confirmed",
+  "payments": 1,
+  "amountMatched": true,
+  "afterTest": "cancelled",
+  "allocation": "released",
+  "afterTestPaymentStatus": "refund_pending",
+  "providerEventCount": 1,
+  "webhookActive": true
+}

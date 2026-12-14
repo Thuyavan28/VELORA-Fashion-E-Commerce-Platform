@@ -1,3 +1,4 @@
+import { metrics } from '../theme/metrics';
 import { useLocalSearchParams, router } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import Animated, { ZoomIn, useReducedMotion } from 'react-native-reanimated';
@@ -45,10 +46,10 @@ export default function PaymentStatus() {
                   backgroundColor: colors.success + '18',
                 }}
               >
-                <CheckCircle2 size={42} color={colors.success} />
+                <CheckCircle2 size={metrics.icon[42]} color={colors.success} />
               </Animated.View>
             ) : (
-              <Clock3 size={48} color={colors.warning} />
+              <Clock3 size={metrics.icon[48]} color={colors.warning} />
             )}
             <T variant="title">
               {paid ? 'Your order is confirmed' : `Payment ${query.data?.paymentStatus.replaceAll('_', ' ')}`}
@@ -62,7 +63,7 @@ export default function PaymentStatus() {
               <T color={colors.warning}>{query.data.reconciliationReason}</T>
             )}
             <Button title="View order" onPress={() => router.replace(`/order/${id}`)} />
-            <Button title="Refresh status" secondary onPress={() => void query.refetch()} />
+            <Button title="Refresh status" secondary onPress={() => query.refetch()} />
             <Button title="Continue shopping" secondary onPress={() => router.replace('/')} />
           </Panel>
         )}

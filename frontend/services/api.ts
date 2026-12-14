@@ -8,6 +8,9 @@ export const api = axios.create({ baseURL: API_URL, timeout: 20000, withCredenti
 export const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30000, retry: 1 }, mutations: { retry: false } } });
 let refresh: Promise<void> | null = null;
 api.interceptors.request.use(async config => {
+  // Cookie-based browser reads need no custom header or CORS preflight.
+  // Keep the platform header on writes, including login and refresh.
+  if (Platform.OS === 'web' && config.method === 'get') config.headers.delete('X-Client-Platform');
   const credentials = await getCredentials();
   if (credentials) config.headers.Authorization = `Bearer ${credentials.accessToken}`;
   return config;

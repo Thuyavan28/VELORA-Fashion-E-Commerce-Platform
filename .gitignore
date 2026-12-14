@@ -10,3 +10,8 @@ coverage/
 *.keystore
 .DS_Store
 backend/.cache/
+google-services.json
+GoogleService-Info.plist
+*.p8
+
+.vercel

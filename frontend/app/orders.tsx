@@ -1,3 +1,4 @@
+import { metrics } from '../theme/metrics';
 import { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { Image } from 'expo-image';
@@ -125,8 +126,8 @@ export default function Orders() {
 
         <Panel style={{ gap: spacing.lg }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-            <CalendarDays size={18} color={colors.link} />
-            <T variant="heading" style={{ fontSize: 19, lineHeight: 24 }}>
+            <CalendarDays size={metrics.icon[18]} color={colors.link} />
+            <T variant="heading" style={{ fontSize: metrics.font[19], lineHeight: metrics.leading[24] }}>
               Refine
             </T>
           </View>
@@ -155,14 +156,14 @@ export default function Orders() {
                 resetPage();
               }}
             />
-            <Chip
-              label="Online payment"
-              selected={paymentMethod === 'razorpay'}
-              onPress={() => {
-                setPaymentMethod(paymentMethod === 'razorpay' ? '' : 'razorpay');
-                resetPage();
-              }}
-            />
+            {Object.entries({ upi: 'UPI', card: 'Card', wallet: 'Wallet', netbanking: 'Net banking' }).map(([method, title]) => (
+              <Chip key={method} label={title} selected={paymentMethod === method}
+                onPress={() => {
+                  setPaymentMethod(paymentMethod === method ? '' : method);
+                  resetPage();
+                }}
+              />
+            ))}
           </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
             <View style={{ flex: 1, minWidth: 160 }}>
@@ -217,8 +218,8 @@ export default function Orders() {
                     gap: spacing.sm,
                   }}
                 >
-                  <View style={{ gap: 2 }}>
-                    <T variant="product" style={{ fontFamily: 'Inter_600SemiBold' }}>
+                  <View style={{ gap: metrics.space[2] }}>
+                    <T variant="product" style={{ fontFamily: metrics.family.strong }}>
                       {order.orderNumber}
                     </T>
                     <T muted variant="caption">
@@ -235,13 +236,13 @@ export default function Orders() {
                         backgroundColor: colors.tint,
                         borderRadius: radius.pill,
                         paddingHorizontal: spacing.sm,
-                        paddingVertical: 4,
+                        paddingVertical: metrics.space[4],
                       }}
                     >
                       <T
                         variant="caption"
                         color={colors.link}
-                        style={{ fontFamily: 'Inter_600SemiBold', textTransform: 'capitalize' }}
+                        style={{ fontFamily: metrics.family.strong, textTransform: 'capitalize' }}
                       >
                         {order.orderStatus.replaceAll('_', ' ')}
                       </T>
@@ -269,7 +270,7 @@ export default function Orders() {
                         }}
                         contentFit="cover"
                       />
-                      <T variant="caption" muted numberOfLines={1} style={{ marginTop: 4 }}>
+                      <T variant="caption" muted numberOfLines={1} style={{ marginTop: metrics.space[4] }}>
                         Qty {item.quantity}
                       </T>
                     </View>
@@ -288,7 +289,7 @@ export default function Orders() {
                     borderColor: colors.border,
                   }}
                 >
-                  <View style={{ gap: 2 }}>
+                  <View style={{ gap: metrics.space[2] }}>
                     <T variant="caption" muted>
                       {order.items.reduce((sum, item) => sum + item.quantity, 0)} pieces
                     </T>
@@ -299,7 +300,7 @@ export default function Orders() {
                     secondary
                     compact
                     onPress={() => router.push(`/order/${order._id}`)}
-                    icon={<ChevronRight size={16} color={colors.onPrimary} />}
+                    icon={<ChevronRight size={metrics.icon[16]} color={colors.onPrimary} />}
                   />
                 </View>
               </Panel>
@@ -324,7 +325,7 @@ export default function Orders() {
               compact
               disabled={page === 1}
               onPress={() => setPage((p) => p - 1)}
-              icon={<ChevronLeft size={16} color={colors.onPrimary} />}
+              icon={<ChevronLeft size={metrics.icon[16]} color={colors.onPrimary} />}
             />
             <T muted variant="caption">
               Page {page} of {Math.max(1, query.data.meta.pages)} · {query.data.meta.total} orders

@@ -1,4 +1,5 @@
-import { memo, useState } from 'react';
+import { metrics } from '../../theme/metrics';
+import { memo, useEffect, useRef, useState } from 'react';
 import { View, Pressable } from 'react-native';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
@@ -69,26 +70,35 @@ export const ProductCard = memo(function ProductCard({
   const available = product.variants.some((v) => v.stock > 0);
   const [quick, show] = useState(false);
   const [hover, setHover] = useState(false);
+  // Avoid switching photos as the pointer crosses cards during scrolling.
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
   const view = () => {
     show(false);
     router.push('/product/' + product._id);
   };
   return (
-    <Animated.View style={[{ width, gap: 10 }, shell]}>
+    <Animated.View style={[{ width, gap: metrics.space[10] }, shell]}>
       <View style={{ borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.surface }}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={'View ' + product.name}
           onPress={view}
-          onHoverIn={() => setHover(true)}
-          onHoverOut={() => setHover(false)}
+          onHoverIn={() => {
+            if (reduced || product.images.length < 2) return;
+            clearTimeout(hoverTimer.current);
+            hoverTimer.current = setTimeout(() => setHover(true), animation.duration.press);
+          }}
+          onHoverOut={() => {
+            clearTimeout(hoverTimer.current);
+            setHover(false);
+          }}
           onPressIn={() => {
             if (!reduced) press.set(withTiming(1, { duration: animation.duration.micro }));
           }}
           onPressOut={() => {
             if (!reduced) press.set(withSpring(0, animation.spring.settle));
           }}
-          style={({ pressed }) => ({ opacity: pressed ? 0.82 : 1 })}
         >
           <View style={{ overflow: 'hidden' }}>
             <Animated.View style={image}>
@@ -112,11 +122,11 @@ export const ProductCard = memo(function ProductCard({
         >
           <IconButton
             label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
-            onPress={() => void toggle()}
+            onPress={() => toggle()}
           >
             <Animated.View style={heart}>
               <Heart
-                size={20}
+                size={metrics.icon[20]}
                 color={saved ? colors.link : colors.text}
                 fill={saved ? colors.primary : 'transparent'}
               />
@@ -134,7 +144,7 @@ export const ProductCard = memo(function ProductCard({
             }}
           >
             <IconButton label={'Quick view ' + product.name} onPress={() => show(true)}>
-              <ShoppingBag size={19} color={colors.text} />
+              <ShoppingBag size={metrics.icon[19]} color={colors.text} />
             </IconButton>
           </View>
         ) : (
@@ -144,22 +154,22 @@ export const ProductCard = memo(function ProductCard({
               bottom: 8,
               left: 8,
               backgroundColor: colors.background,
-              padding: 4,
+              padding: metrics.space[4],
             }}
           >
             <T variant="caption">Out of stock</T>
           </View>
         )}
       </View>
-      <Pressable accessibilityRole="link" onPress={view} style={{ gap: 4 }}>
+      <Pressable accessibilityRole="link" onPress={view} style={{ gap: metrics.space[4] }}>
         <T
           variant="caption"
           numberOfLines={1}
-          style={{ fontFamily: 'Inter_600SemiBold', letterSpacing: 0.6 }}
+          style={{ fontFamily: metrics.family.strong, letterSpacing: 0.6 }}
         >
           {product.brand.toUpperCase()}
         </T>
-        <T variant="product" muted numberOfLines={2} style={{ height: 44, fontSize: width < 170 ? 14 : 15 }}>
+        <T variant="product" muted numberOfLines={2} style={{ height: 44, fontSize: width < 170 ? metrics.font[14] : metrics.font[15] }}>
           {product.name}
         </T>
         <View style={{ minHeight: 46 }}>
@@ -168,9 +178,9 @@ export const ProductCard = memo(function ProductCard({
       </Pressable>
       {error ? <Message error={error} /> : null}
       <Sheet open={quick} title="Quick view" close={() => show(false)}>
-        <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center' }}>
+        <View style={{ flexDirection: 'row', gap: metrics.space[16], alignItems: 'center' }}>
           <Image source={product.images[0]} style={{ width: 90, height: 118, borderRadius: 8 }} />
-          <View style={{ flex: 1, gap: 6 }}>
+          <View style={{ flex: 1, gap: metrics.space[6] }}>
             <T variant="caption" muted>
               {product.brand}
             </T>

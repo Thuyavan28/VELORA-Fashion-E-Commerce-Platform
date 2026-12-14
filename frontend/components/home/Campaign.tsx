@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useEffect, useMemo, useState, type PropsWithChildren } from 'react';
 import { AppState, View, Pressable, StyleSheet, PanResponder, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
@@ -198,18 +199,18 @@ export function Campaign({ categories }: { categories?: Category[] }) {
         pointerEvents="box-none"
         style={{
           paddingHorizontal: wide ? Math.min(68, width * 0.04) : width < 360 ? 18 : 22,
-          paddingVertical: wide ? 40 : 24,
-          gap: wide ? 16 : 9,
+          paddingVertical: wide ? metrics.space[40] : metrics.space[24],
+          gap: wide ? metrics.space[16] : metrics.space[9],
           maxWidth: wide ? Math.min(560, distance * 0.44) : 425,
         }}
       >
         <Enter progress={progress} delay={0.06}>
-          <View style={{ flexDirection: 'row', gap: 9, alignItems: 'center' }}>
+          <View style={{ flexDirection: 'row', gap: metrics.space[9], alignItems: 'center' }}>
             <View style={{ width: 24, height: 3, backgroundColor: colors.accent }} />
             <T
               variant="caption"
               color={colors.heroText}
-              style={{ letterSpacing: 2, fontFamily: 'Inter_600SemiBold' }}
+              style={{ letterSpacing: 2, fontFamily: metrics.family.strong }}
             >
               {slide.name.toUpperCase()} / 0{current + 1}
             </T>
@@ -228,8 +229,8 @@ export function Campaign({ categories }: { categories?: Category[] }) {
           <T
             color={colors.heroText}
             style={{
-              fontSize: wide ? 16 : 14,
-              lineHeight: wide ? 24 : 20,
+              fontSize: wide ? metrics.font[16] : metrics.font[14],
+              lineHeight: wide ? metrics.leading[24] : metrics.leading[20],
               minHeight: wide ? 48 : 40,
               maxWidth: 370,
             }}
@@ -238,12 +239,12 @@ export function Campaign({ categories }: { categories?: Category[] }) {
           </T>
         </Enter>
         <Enter progress={progress} delay={0.43}>
-          <View style={{ alignSelf: 'flex-start', marginTop: 5 }}>
+          <View style={{ alignSelf: 'flex-start', marginTop: metrics.space[5] }}>
             <Button
               compact={!wide}
               title={slide.cta}
               onPress={shop}
-              icon={<ArrowUpRight size={18} color={colors.onPrimary} />}
+              icon={<ArrowUpRight size={metrics.icon[18]} color={colors.onPrimary} />}
             />
           </View>
         </Enter>

@@ -1,3 +1,4 @@
+import { metrics } from '../theme/metrics';
 import { useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import { Sheet } from '../components/common/Feedback';
@@ -109,9 +110,9 @@ export default function Notifications() {
                 <Panel
                   style={{ borderLeftWidth: n.readAt ? 0 : 3, borderLeftColor: colors.primary }}
                 >
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                    <Icon size={22} color={color} />
-                    <T variant="heading" style={{ flex: 1, fontSize: 20, lineHeight: 26 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: metrics.space[10] }}>
+                    <Icon size={metrics.icon[22]} color={color} />
+                    <T variant="heading" style={{ flex: 1, fontSize: metrics.font[20], lineHeight: metrics.leading[26] }}>
                       {n.title}
                     </T>
                     {!n.readAt && (
@@ -127,7 +128,7 @@ export default function Notifications() {
                         borderRadius: 22, backgroundColor: pressed ? colors.input : 'transparent',
                       })}
                     >
-                      <X size={20} color={colors.muted} />
+                      <X size={metrics.icon[20]} color={colors.muted} />
                     </Pressable>
                   </View>
                   <T>{n.message}</T>
@@ -167,7 +168,7 @@ export default function Notifications() {
               <Button secondary="neutral" title="Cancel" disabled={deleting} onPress={cancel} />
             </View>
             <View style={{ flex: 1 }}>
-              <Button title="Delete" loading={deleting} onPress={() => void remove()} />
+              <Button title="Delete" loading={deleting} onPress={() => remove()} />
             </View>
           </View>
         </Sheet>

@@ -1,0 +1,11 @@
+Test Suites: 7 passed, 7 total
+Tests:       38 passed, 38 total
+› ios bundles (1):
+_expo/static/js/ios/entry-328a3c3bdf057ab5572203c266c9e7ef.hbc (8.5MB)
+› android bundles (1):
+_expo/static/js/android/entry-a8755fbee928be09dbbf78c4bb37c4e8.hbc (8.5MB)
+Backend
+Test Suites: 3 passed, 3 total
+Tests:       33 passed, 33 total
+Deployment URL  https://velora-fashion--7xc5o3yy40.expo.app
+Production URL  https://velora-fashion.expo.app

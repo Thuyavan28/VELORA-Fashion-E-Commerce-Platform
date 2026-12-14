@@ -15,7 +15,7 @@ export interface Address { _id: string; recipientName: string; phone: string; li
 export interface OrderItem { _id: string; productId: string; name: string; image: string; quantity: number; unitPrice: number; originalPrice: number; selectedSize: string; selectedColor: string }
 export interface Order extends Totals {
   _id: string; orderNumber: string; invoiceNumber: string; items: OrderItem[]; shippingAddress: Address;
-  paymentStatus: string; orderStatus: string; createdAt: string; razorpayOrderId: string; razorpayPaymentId?: string; reconciliationReason?: string;
+  paymentInstrument?: string; paymentStatus: string; orderStatus: string; createdAt: string; razorpayOrderId: string; razorpayPaymentId?: string; reconciliationReason?: string;
   statusHistory: { status: string; at: string; note?: string }[];
 }
 export interface Notice { _id: string; category: string; title: string; message: string; createdAt: string; readAt?: string; entityType?: string; relatedEntityId?: string; status: string }

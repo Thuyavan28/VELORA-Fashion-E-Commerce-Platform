@@ -25,6 +25,7 @@ function checkout(outcome: 'closed' | 'failed' | 'captured') {
       expect(this.config.order_id).toBe(options.order_id);
       const display = this.config.config.display;
       expect(display.preferences.show_default_blocks).toBe(false);
+      expect(Object.keys(display.blocks)).toEqual(['methods']);
       expect(display.sequence).toEqual(['block.methods']);
       expect(display.blocks.methods.instruments).toEqual([
         { method: 'upi', flows: ['qr'] },
@@ -55,6 +56,7 @@ test('a decline followed by dismissal stays a failed attempt', async () => {
 test('a payment result goes to server verification even if a dismissal follows', async () => {
   await expect(checkout('captured')).resolves.toEqual(captured);
 });
+
 test('the payment adapter still rejects live keys', async () => {
   await expect(openCheckout({ ...options, key: 'rzp_live_fixture' })).rejects.toThrow('unavailable');
 });

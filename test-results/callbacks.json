@@ -1,0 +1,65 @@
+{
+  "started": "2026-12-13T14:48:27.769Z",
+  "db": "velora_qa_b45e774fdd40ce",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 11297
+    },
+    {
+      "ids": "LOCAL-OR-10",
+      "status": "PASS",
+      "detail": {
+        "invalid": 400
+      },
+      "ms": 15741
+    },
+    {
+      "ids": "LOCAL-OR-09",
+      "status": "PASS",
+      "detail": {
+        "first": 200,
+        "source": "local pretty-printed signed fixture with trailing newline"
+      },
+      "ms": 17247
+    },
+    {
+      "ids": "LOCAL-OR-11",
+      "status": "PASS",
+      "detail": {
+        "repeats": [
+          200,
+          200,
+          200
+        ],
+        "payments": 1,
+        "events": 1,
+        "orders": 1,
+        "stockDelta": 2
+      },
+      "ms": 18592
+    },
+    {
+      "ids": "LOCAL-OR-12",
+      "status": "PASS",
+      "detail": {
+        "failure": 200,
+        "state": "paid",
+        "alerts": 0
+      },
+      "ms": 19221
+    },
+    {
+      "ids": "LOCAL-PN-14",
+      "status": "PASS",
+      "detail": {
+        "foreign": 404,
+        "own": 200,
+        "correctOrder": true
+      },
+      "ms": 19631
+    }
+  ]
+}

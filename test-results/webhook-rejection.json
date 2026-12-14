@@ -1,0 +1,9 @@
+{
+  "test": "OR-10",
+  "url": "https://velora-fashion-e-commerce-platform-psi.vercel.app/api/v1/payments/webhook",
+  "time": "2026-12-14T09:39:49.491Z",
+  "status": 400,
+  "message": "Invalid webhook signature",
+  "requestId": "bom1::iad1::srmcg-1797241189196-54dfc5c688fe",
+  "source": "Synthetic invalid signature against public handler"
+}

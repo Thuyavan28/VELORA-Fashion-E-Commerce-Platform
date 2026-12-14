@@ -46,7 +46,7 @@ All bag mutations require `Idempotency-Key`, 8–100 alphanumeric/hyphen/undersc
 - GET `/bag`, POST `/bag/validate`: current populated items, totals, issues and quote fingerprint.
 - POST `/bag/items`: `{ productId, variantId, quantity, itemState? }`; adds quantity, maximum 10.
 - PATCH `/bag/items/:id`: `{ version, quantity?, variantId? }`; validates ownership/current version.
-- DELETE `/bag/items/:id`
+- DELETE `/bag/items/:id` requires a JSON body with `{ version }`. A stale version returns 409.
 - POST `/bag/items/:id/save`, `/restore`: `{ version }`.
 - POST `/bag/merge`: `{ items: [{ productId, variantId, quantity, itemState? }] }`; returns unavailable-item warnings. Same key prevents repeated merge quantities.
 
@@ -65,11 +65,13 @@ All bag mutations require `Idempotency-Key`, 8–100 alphanumeric/hyphen/undersc
 - GET `/payments/:id/status`: **internal order ID**, ownership protected.
 - POST `/payments/:id/check-decline` checks the signed-in shopper's reserved order using its internal order ID. Only a provider-confirmed failure creates a decline notification. Repeated checks and webhooks share the same notification ID for that attempt. Returns 204 without changing fulfillment.
 
+The provider filter includes historical orders. Instrument filters require a method reported by the provider. Verified events outside the capture and failure flow are logged without changing fulfillment.
+
 Provider failure/dismissal is not a paid order. Payment verification requires capture, matching amount/currency/order and valid signature. Ambiguous provider creation times out into reconciliation rather than duplicate order creation.
 
 ## Orders
 
-- GET `/orders`: `page`, `limit`, `status`, `paymentMethod=razorpay`, `from=YYYY-MM-DD`, `to=YYYY-MM-DD`, `sort=newest|oldest`, `q` order-number search.
+- GET `/orders`: `page`, `limit`, `status`, `paymentMethod=upi|card|wallet|netbanking|razorpay`, `from=YYYY-MM-DD`, `to=YYYY-MM-DD`, `sort=newest|oldest`, `q` order-number search.
 - GET `/orders/:id`
 - GET `/orders/:id/invoice`: PDF attachment, only paid/refunding/refunded own orders.
 - POST `/orders/:id/reorder`: Idempotency-Key required; available items added at current prices, unavailable list returned.

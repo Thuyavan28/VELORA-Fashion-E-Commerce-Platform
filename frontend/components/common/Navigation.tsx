@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useEffect } from 'react';
 import { View, Pressable, useWindowDimensions } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -46,12 +47,12 @@ function Count({ count }: { count: number }) {
         height: 18,
         backgroundColor: colors.badge,
         minWidth: 18,
-        paddingHorizontal: 3,
+        paddingHorizontal: metrics.space[3],
         borderRadius: 12,
         alignItems: 'center',
       }}
     >
-      <T variant="caption" color={colors.onAccent} style={{ fontSize: 11, fontWeight: '600' }}>
+      <T variant="caption" color={colors.onAccent} style={{ fontSize: metrics.font[11], fontWeight: '600' }}>
         {count > 99 ? '99+' : count}
       </T>
     </Animated.View>
@@ -73,7 +74,7 @@ function Actions({ desktop = false }) {
           onPress={() => router.navigate(url as never)}
         >
           <View>
-            <Icon size={22} strokeWidth={1.8} color={path === url ? colors.link : colors.text} />
+            <Icon size={metrics.icon[22]} strokeWidth={1.8} color={path === url ? colors.link : colors.text} />
             {label === 'Notifications' && <Count count={unread} />}
             {label === 'Bag' && <BagCount />}
           </View>
@@ -93,13 +94,13 @@ function SearchLink() {
         flexDirection: 'row',
         alignItems: 'center',
         minHeight: 46,
-        paddingHorizontal: 16,
-        gap: 10,
+        paddingHorizontal: metrics.space[16],
+        gap: metrics.space[10],
         backgroundColor: pressed ? colors.tint : colors.input,
         borderRadius: 8,
       })}
     >
-      <Search size={19} color={colors.link} />
+      <Search size={metrics.icon[19]} color={colors.link} />
       <T variant="nav" muted numberOfLines={1} style={{ flex: 1 }}>
         Search styles and brands
       </T>
@@ -110,7 +111,7 @@ export function MobileHeader() {
   const { width } = useWindowDimensions();
   if (width >= 960) return null;
   return (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: metrics.space[16] }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <View>
           <T variant="wordmark">{BRAND.name}</T>
@@ -143,7 +144,7 @@ export function DesktopHeader() {
           minHeight: 86,
           flexDirection: 'row',
           alignItems: 'center',
-          gap: width < 1150 ? 20 : 38,
+          gap: width < 1150 ? metrics.space[20] : metrics.space[38],
         }}
       >
         <Pressable accessibilityRole="link" onPress={() => router.navigate('/')}>
@@ -156,7 +157,7 @@ export function DesktopHeader() {
               accessibilityRole="link"
               onPress={() => router.navigate(url as never)}
               style={({ pressed }) => ({
-                paddingVertical: 12,
+                paddingVertical: metrics.space[12],
                 borderBottomColor: path === url || pressed ? colors.primary : 'transparent',
                 borderBottomWidth: 3,
               })}
@@ -198,12 +199,12 @@ function Tab({ index, active, go }: { index: number; active: boolean; go: () => 
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 3,
+        gap: metrics.space[3],
         opacity: pressed ? 0.64 : 1,
       })}
     >
       <Animated.View style={icon}>
-        <Icon size={23} strokeWidth={active ? 2.3 : 1.85} color={active ? colors.link : colors.secondary} />
+        <Icon size={metrics.icon[23]} strokeWidth={active ? 2.3 : 1.85} color={active ? colors.link : colors.secondary} />
         {index === 3 && <BagCount />}
       </Animated.View>
 
@@ -213,8 +214,8 @@ function Tab({ index, active, go }: { index: number; active: boolean; go: () => 
         color={active ? colors.link : colors.secondary}
         style={{
           fontFamily: active ? 'Inter_600SemiBold' : 'Inter_500Medium',
-          fontSize: width < 370 ? 11 : width < 500 ? 12 : 13,
-          lineHeight: 17,
+          fontSize: width < 370 ? metrics.font[11] : width < 500 ? metrics.font[12] : metrics.font[13],
+          lineHeight: metrics.leading[17],
           letterSpacing: -0.18,
         }}
       >
@@ -253,7 +254,7 @@ export function MobileTabs({ index, select }: { index: number; select: (i: numbe
         },
       ]}
     >
-      <View style={{ flexDirection: 'row', minHeight: 64, paddingVertical: 8 }}>
+      <View style={{ flexDirection: 'row', minHeight: 64, paddingVertical: metrics.space[8] }}>
         <Animated.View
           pointerEvents="none"
           style={[

@@ -53,6 +53,7 @@ export default function OrderDetails() {
               <Panel>
                 <T variant="heading">{order.orderNumber}</T>
                 <T>Order {order.orderStatus.replaceAll('_', ' ')}</T>
+                {order.paymentInstrument && <T muted>{order.paymentInstrument === 'netbanking' ? 'Net banking' : order.paymentInstrument.toUpperCase()}</T>}
                 <T muted>Payment: {order.paymentStatus.replaceAll('_', ' ')}</T>
                 <T muted variant="caption">
                   Invoice: {order.invoiceNumber}
@@ -109,7 +110,7 @@ export default function OrderDetails() {
                 title="Download invoice"
                 secondary
                 disabled={busy || !['paid', 'refunded', 'refund_pending'].includes(order.paymentStatus)}
-                onPress={() => void run(() => downloadInvoice(id, order.invoiceNumber))}
+                onPress={() => run(() => downloadInvoice(id, order.invoiceNumber))}
               />
               <Button
                 title="Reorder available pieces"
@@ -118,12 +119,12 @@ export default function OrderDetails() {
                   void run(async () => {
                     const { data } = await api.post(`/orders/${id}/reorder`, {}, mutationHeaders());
                     await queryClient.invalidateQueries({ queryKey: ['bag'] });
-                    if (data.data.unavailable.length)
-                      setMessage(
-                        data.data.unavailable
-                          .map((i: { name: string; reason: string }) => `${i.name}: ${i.reason}`)
-                          .join('. '),
-                      );
+                    const warnings = [
+                      ...data.data.unavailable.map((i: { name: string; reason: string }) => `${i.name}: ${i.reason}`),
+                      ...(data.data.changedPrices || []).map((i: { name: string; previous: number; current: number }) =>
+                        `${i.name} added at ${money(i.current)} (previously ${money(i.previous)})`),
+                    ];
+                    if (warnings.length) setMessage(warnings.join('. '));
                     else router.push('/(tabs)/bag');
                   })
                 }

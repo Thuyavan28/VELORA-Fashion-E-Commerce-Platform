@@ -1,0 +1,148 @@
+{
+  "started": "2026-12-13T14:08:14.231Z",
+  "db": "velora_qa_a06b03e71577ec",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 16655
+    },
+    {
+      "ids": "RC-17 PERF",
+      "status": "PASS",
+      "detail": [
+        {
+          "route": "/products",
+          "n": 12,
+          "errors": 0,
+          "mean": 110,
+          "median": 86.5,
+          "p95": 243,
+          "samples": [
+            67,
+            77,
+            83,
+            83,
+            83,
+            86,
+            87,
+            89,
+            99,
+            111,
+            211,
+            243
+          ]
+        },
+        {
+          "route": "/activity/recently-viewed",
+          "n": 12,
+          "errors": 0,
+          "mean": 251,
+          "median": 236.5,
+          "p95": 395,
+          "samples": [
+            220,
+            222,
+            228,
+            232,
+            232,
+            236,
+            237,
+            239,
+            245,
+            262,
+            266,
+            395
+          ]
+        },
+        {
+          "route": "/recommendations",
+          "n": 12,
+          "errors": 0,
+          "mean": 319,
+          "median": 316.5,
+          "p95": 353,
+          "samples": [
+            284,
+            286,
+            298,
+            299,
+            303,
+            314,
+            319,
+            334,
+            338,
+            348,
+            351,
+            353
+          ]
+        },
+        {
+          "route": "/bag/items",
+          "n": 12,
+          "errors": 0,
+          "mean": 632,
+          "median": 619.5,
+          "p95": 794,
+          "samples": [
+            577,
+            601,
+            601,
+            605,
+            606,
+            606,
+            633,
+            638,
+            639,
+            639,
+            642,
+            794
+          ]
+        },
+        {
+          "route": "/orders",
+          "n": 12,
+          "errors": 0,
+          "mean": 156,
+          "median": 152.5,
+          "p95": 184,
+          "samples": [
+            132,
+            141,
+            141,
+            147,
+            150,
+            152,
+            153,
+            161,
+            163,
+            169,
+            178,
+            184
+          ]
+        }
+      ],
+      "ms": 36311
+    },
+    {
+      "ids": "RC-18",
+      "status": "PASS",
+      "detail": [
+        {
+          "examined": 41,
+          "keys": 41,
+          "returned": 40,
+          "indexed": true
+        },
+        {
+          "examined": 41,
+          "keys": 41,
+          "returned": 40,
+          "indexed": true
+        }
+      ],
+      "ms": 36471
+    }
+  ]
+}

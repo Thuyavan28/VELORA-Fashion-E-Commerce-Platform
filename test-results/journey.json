@@ -1,0 +1,62 @@
+{
+  "started": "2026-12-13T14:21:20.425Z",
+  "db": "velora_qa_34d655c154ffbb",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 11804
+    },
+    {
+      "ids": "OR-01 OR-02",
+      "status": "PASS",
+      "detail": "Checkout opened at 299800 paise",
+      "ms": 40009
+    },
+    {
+      "ids": "OR-03 OR-06 OR-08",
+      "status": "PASS",
+      "detail": {
+        "checkout": 200,
+        "order": "confirmed",
+        "payment": "paid",
+        "total": 299800
+      },
+      "ms": 75275
+    },
+    {
+      "ids": "RV-11 RC-13",
+      "status": "PASS",
+      "detail": "Purchased item excluded from both lists",
+      "ms": 75888
+    },
+    {
+      "ids": "OR-13",
+      "status": "PASS",
+      "detail": "Verification audit record",
+      "ms": 75982
+    },
+    {
+      "ids": "PN-04",
+      "status": "PASS",
+      "detail": [
+        "order_confirmation",
+        "payment_success"
+      ],
+      "ms": 75984
+    },
+    {
+      "ids": "SC-18",
+      "status": "PASS",
+      "detail": "Bag cleared and stock delta 2",
+      "ms": 76108
+    },
+    {
+      "ids": "JOURNEY",
+      "status": "PASS",
+      "detail": "Category to invoice, reorder and cancellation cancelled",
+      "ms": 88497
+    }
+  ]
+}

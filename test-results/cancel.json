@@ -1,0 +1,24 @@
+{
+  "started": "2026-12-13T14:21:47.053Z",
+  "db": "velora_qa_8905dd0a9d70e9",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 11786
+    },
+    {
+      "ids": "OR-01 OR-02",
+      "status": "PASS",
+      "detail": "Checkout opened at 299800 paise",
+      "ms": 24621
+    },
+    {
+      "ids": "OR-05",
+      "status": "PASS",
+      "detail": "Dismissal prompt true returned to /bag",
+      "ms": 39971
+    }
+  ]
+}

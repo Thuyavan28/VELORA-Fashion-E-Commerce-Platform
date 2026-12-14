@@ -1,0 +1,61 @@
+{
+  "started": "2026-12-14T09:48:23.879Z",
+  "db": "velora_qa_574dbb3c8d590d",
+  "events": [
+    {
+      "ids": "ENV",
+      "status": "PASS",
+      "detail": "Fresh Atlas database, 108 products, Express health OK",
+      "ms": 13035
+    },
+    {
+      "ids": "provider",
+      "status": "PASS",
+      "detail": "Two actual Test Mode attempts verified via provider API",
+      "ms": 47141
+    },
+    {
+      "ids": "OR-10",
+      "status": "PASS",
+      "detail": {
+        "invalid": 400
+      },
+      "ms": 56552
+    },
+    {
+      "ids": "signed-raw",
+      "status": "PASS",
+      "detail": {
+        "first": 200,
+        "source": "Public HTTPS, QA-signed body with Razorpay API entity. No provider delivery."
+      },
+      "ms": 58332
+    },
+    {
+      "ids": "OR-11",
+      "status": "PASS",
+      "detail": {
+        "repeats": [
+          200,
+          200,
+          200
+        ],
+        "payments": 1,
+        "events": 1,
+        "orders": 1,
+        "stockDelta": 2
+      },
+      "ms": 60574
+    },
+    {
+      "ids": "OR-12",
+      "status": "PASS",
+      "detail": {
+        "late": 200,
+        "state": "paid",
+        "order": "confirmed"
+      },
+      "ms": 61748
+    }
+  ]
+}

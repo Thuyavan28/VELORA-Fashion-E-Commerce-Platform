@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useState } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
@@ -79,7 +80,7 @@ export function ProductListing({
             setFiltersOpen(true);
           }}
         >
-          <SlidersHorizontal color={colors.text} size={22} />
+          <SlidersHorizontal color={colors.text} size={metrics.icon[22]} />
         </IconButton>
       }
     >

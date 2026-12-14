@@ -1,3 +1,4 @@
+import { useSinglePress } from '../../hooks/useSinglePress';
 import type { PropsWithChildren } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
@@ -29,9 +30,11 @@ export function PressableScale({
   scaleTo = 0.97,
   onPressIn,
   onPressOut,
-  disabled,
+  disabled: unavailable,
+  onPress,
   ...rest
 }: Props) {
+  const { press, blocked: disabled, busy } = useSinglePress(onPress, unavailable);
   const reduced = useReducedMotion();
   const scale = useSharedValue(1);
   const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
@@ -40,12 +43,14 @@ export function PressableScale({
     <AnimatedPressable
       {...rest}
       disabled={disabled}
+      accessibilityState={{ ...rest.accessibilityState, disabled, busy: busy || rest.accessibilityState?.busy }}
+      onPress={onPress ? press : undefined}
       onPressIn={(event) => {
         if (!reduced && !disabled) scale.set(withSpring(scaleTo, animation.spring.press));
         onPressIn?.(event);
       }}
       onPressOut={(event) => {
-        if (!reduced && !disabled) scale.set(withSpring(1, animation.spring.settle));
+        if (!reduced) scale.set(withSpring(1, animation.spring.settle));
         onPressOut?.(event);
       }}
       style={[style, animatedStyle]}

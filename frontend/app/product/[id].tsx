@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useEffect, useRef, useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { Gallery, Purchase, Price } from '../../components/products/Purchase';
@@ -53,14 +54,14 @@ export default function ProductDetails() {
       ) : (
         p && (
           <>
-            <View key={id} style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 40 : 20 }}>
+            <View key={id} style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? metrics.space[40] : metrics.space[20] }}>
               <Gallery
                 product={p}
                 width={wide ? Math.min(pageContentWidth(width) * 0.49, 615) : pageContentWidth(width)}
               />
-              <View style={{ flex: wide ? 1 : undefined, gap: 18, maxWidth: 610 }}>
+              <View style={{ flex: wide ? 1 : undefined, gap: metrics.space[18], maxWidth: 610 }}>
                 <Eyebrow>{p.brand}</Eyebrow>
-                <T variant="display" style={{ fontSize: wide ? 42 : 30, lineHeight: wide ? 48 : 36 }}>
+                <T variant="display" style={{ fontSize: wide ? metrics.font[42] : metrics.font[30], lineHeight: wide ? metrics.leading[48] : metrics.leading[36] }}>
                   {p.name}
                 </T>
                 <Price product={p} />
@@ -73,7 +74,7 @@ export default function ProductDetails() {
                       secondary
                       title={saved ? 'Remove from wishlist' : 'Save to wishlist'}
                       icon={
-                        <Heart size={18} color={colors.onPrimary} fill={saved ? colors.onPrimary : 'transparent'} />
+                        <Heart size={metrics.icon[18]} color={colors.onPrimary} fill={saved ? colors.onPrimary : 'transparent'} />
                       }
                       onPress={() => {
                         void (
@@ -93,14 +94,14 @@ export default function ProductDetails() {
                 )}
                 {error ? <Message error={error} /> : null}
                 <Panel>
-                  <View style={{ flexDirection: 'row', gap: 10 }}>
-                    <Truck size={20} color={colors.link} />
+                  <View style={{ flexDirection: 'row', gap: metrics.space[10] }}>
+                    <Truck size={metrics.icon[20]} color={colors.link} />
                     <T variant="nav" style={{ flex: 1 }}>
                       Free delivery on orders of ₹1,999 or more.
                     </T>
                   </View>
-                  <View style={{ flexDirection: 'row', gap: 10 }}>
-                    <ShieldCheck size={20} color={colors.link} />
+                  <View style={{ flexDirection: 'row', gap: metrics.space[10] }}>
+                    <ShieldCheck size={metrics.icon[20]} color={colors.link} />
                     <T variant="nav" style={{ flex: 1 }}>
                       Secure checkout
                     </T>

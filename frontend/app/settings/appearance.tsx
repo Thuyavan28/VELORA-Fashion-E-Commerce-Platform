@@ -1,3 +1,4 @@
+import { metrics } from '../../theme/metrics';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Sun, Moon, Monitor } from 'lucide-react-native';
@@ -6,11 +7,11 @@ import { useTheme } from '../../context/ThemeContext';
 import { useThemeStore } from '../../stores/theme';
 import { useAuth } from '../../stores/auth';
 
-const choices = [
-  ['light', 'Light mode', Sun],
-  ['dark', 'Dark mode', Moon],
-  ['system', 'Use device setting', Monitor],
-] as const;
+import { themes, themeModes } from '../../theme';
+
+const choices = themeModes.map(mode => mode === 'system'
+  ? [mode, 'Use device setting', Monitor] as const
+  : [mode, themes[mode].label, themes[mode].isDark ? Moon : Sun] as const);
 
 export default function Appearance() {
   const { colors, spacing } = useTheme();
@@ -30,10 +31,10 @@ export default function Appearance() {
             key={value}
             title={title}
             secondary={mode !== value}
-            icon={<Icon size={20} color={colors.onPrimary} />}
+            icon={<Icon size={metrics.icon[20]} color={colors.onPrimary} />}
             onPress={() => {
               setError(undefined);
-              void useThemeStore.getState().select(value, !!user).catch(setError);
+              void useThemeStore.getState().select(value, user?._id).catch(setError);
             }}
           />
         ))}
