@@ -6,6 +6,7 @@ const { rateLimit } = require('express-rate-limit');
 const mongoose = require('mongoose');
 function createApp({ initialize } = {}) {
   const app = express();
+  let nextMaintenance = 0;
   const origins = (process.env.CORS_ORIGINS || 'http://localhost:8081').split(',').map(v => v.trim());
   app.disable('x-powered-by');
   if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
@@ -26,6 +27,12 @@ function createApp({ initialize } = {}) {
       console.error('API initialization failed', error.name, error.code);
       return res.status(503).json({ status: 'service_unavailable' });
     }
+    if (req.method === 'GET' && req.path.startsWith('/api/v1/') && process.env.VERCEL === '1' &&
+        process.env.CRON_SECRET && Date.now() >= nextMaintenance) {
+      nextMaintenance = Date.now() + 60000;
+      require('@vercel/functions').waitUntil(require('./jobs').runScheduled()
+        .catch(() => console.error('Background maintenance failed')));
+    }
     if (['POST', 'PATCH', 'DELETE'].includes(req.method)) {
       res.once('finish', () => {
         if (res.statusCode < 300) {
@@ -38,6 +45,12 @@ function createApp({ initialize } = {}) {
     next();
   });
   app.get('/', (_req, res) => res.json({ service: 'VELORA API', health: '/health' }));
+  if (initialize) app.get('/api/maintenance', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    if (!process.env.CRON_SECRET || req.get('authorization') !== 'Bearer ' + process.env.CRON_SECRET)
+      return res.sendStatus(401);
+    res.json({ ran: await require('./jobs').runScheduled() });
+  });
   app.post('/api/v1/payments/webhook', express.raw({ type: 'application/json', limit: '256kb' }), require('./routes/Paymentroutes').webhook);
   app.use(express.json({ limit: '100kb' }), cookieParser());
   app.use((req, res, next) => {

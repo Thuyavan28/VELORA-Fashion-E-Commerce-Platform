@@ -46,6 +46,26 @@ beforeAll(async () => {
 });
 afterAll(async () => { sockets?.close(); server?.close(); await mongoose.disconnect(); await repl?.stop(); });
 
+test('Vercel maintenance requires the cron secret and runs once across concurrent instances', async () => {
+  const original = process.env.CRON_SECRET;
+  const instance = createApp({ initialize: async () => {} });
+  try {
+    delete process.env.CRON_SECRET;
+    await request(instance).get('/api/maintenance').expect(401);
+    process.env.CRON_SECRET = key();
+    await request(instance).get('/api/maintenance').set('Authorization', 'Bearer wrong').expect(401);
+    const run = () => request(instance).get('/api/maintenance')
+      .set('Authorization', 'Bearer ' + process.env.CRON_SECRET).expect(200);
+    const results = await Promise.all([run(), run(), run()]);
+    expect(results.filter(r => r.body.ran)).toHaveLength(1);
+    await mongoose.connection.collection('job_leases').updateOne({ _id: 'maintenance' }, { $set: { until: new Date(0) } });
+    expect((await run()).body.ran).toBe(true);
+  } finally {
+    if (original === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = original;
+  }
+});
+
 test('invalid JSON never echoes submitted fragments', async () => {
   const result = await request(app).post('/api/v1/auth/register').type('json').send('{"email":"private-example" ');
   expect(result.status).toBe(400);

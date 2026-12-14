@@ -17,17 +17,37 @@ async function abandonedCarts() {
     });
   }
 }
+async function maintenance() {
+  const results = await Promise.allSettled([expireReservations(), abandonedCarts(), processReceipts()]);
+  if (results.some(r => r.status === 'rejected')) throw new Error('Maintenance did not finish');
+}
+
+// Vercel can run multiple instances at once. Claim the minute in Atlas
+// before processing receipts or enqueuing reminders.
+async function runScheduled() {
+  const leases = Order.db.collection('job_leases');
+  const now = new Date();
+  try {
+    await leases.updateOne({ _id: 'maintenance', until: { $lte: now } },
+      { $set: { until: new Date(now.getTime() + 60000) } }, { upsert: true });
+  } catch (error) {
+    if (error.code === 11000) return false;
+    throw error;
+  }
+  try {
+    await maintenance();
+  } finally {
+    await processNotifications();
+  }
+  return true;
+}
 function startJobs() {
   const schedule = (interval, run) => cron.schedule(interval, async () => {
     try { await run(); }
     catch (error) { console.error('Job failed:', error.message); }
   }, { noOverlap: true });
   const dispatch = schedule('*/5 * * * * *', processNotifications);
-  const maintenance = schedule('* * * * *', async () => {
-    await expireReservations();
-    await abandonedCarts();
-    await processReceipts();
-  });
-  return { stop() { dispatch.stop(); maintenance.stop(); } };
+  const upkeep = schedule('* * * * *', maintenance);
+  return { stop() { dispatch.stop(); upkeep.stop(); } };
 }
-module.exports = { abandonedCarts, startJobs };
+module.exports = { abandonedCarts, startJobs, runScheduled };
